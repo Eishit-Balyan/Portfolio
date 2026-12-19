@@ -9,51 +9,54 @@ interface Props {
 }
 
 const baseBtn =
-  'flex h-5.5 w-5.5 sm:h-5 sm:w-5 items-center justify-center rounded-xs border border-border/70 bg-panel/40 text-text-dim transition-all duration-75 ease-out cursor-pointer active:scale-90 focus-visible:outline-none'
+  'flex h-6 w-6 items-center justify-center rounded border border-transparent text-text-dim transition-colors duration-100 cursor-pointer hover:bg-white/5 hover:text-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent'
 
 export function WindowControls({ onMinimize, onMaximize, onClose, isMaximized }: Props) {
   const playSound = useSound()
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div
+      className="flex items-center gap-1"
+      onPointerDown={(e) => e.stopPropagation()}
+    >
       <button
         type="button"
         aria-label="Minimize window"
         title="Minimize"
-        className={`${baseBtn} hover:border-amber-400 hover:text-amber-400 hover:bg-amber-400/10 active:bg-amber-400/25 active:border-amber-400 focus-visible:border-amber-400`}
+        className={baseBtn}
         onClick={(e) => {
           e.stopPropagation()
           playSound('minimize')
           onMinimize()
         }}
       >
-        <Minus size={12} strokeWidth={2.5} />
+        <Minus size={13} strokeWidth={2} />
       </button>
       <button
         type="button"
         aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
         title={isMaximized ? 'Restore' : 'Maximize'}
-        className={`${baseBtn} hover:border-accent hover:text-accent hover:bg-accent/10 active:bg-accent/25 active:border-accent focus-visible:border-accent`}
+        className={baseBtn}
         onClick={(e) => {
           e.stopPropagation()
           playSound(isMaximized ? 'restore' : 'maximize')
           onMaximize()
         }}
       >
-        <Square size={10} strokeWidth={2.5} />
+        <Square size={11} strokeWidth={2} />
       </button>
       <button
         type="button"
         aria-label="Close window"
-        title="Close (cut)"
-        className={`${baseBtn} hover:border-red-400 hover:text-red-400 hover:bg-red-400/15 active:bg-red-500/30 active:border-red-500 active:text-red-300 focus-visible:border-red-400`}
+        title="Close"
+        className={`${baseBtn} hover:text-red-400 hover:bg-red-500/10`}
         onClick={(e) => {
           e.stopPropagation()
           playSound('windowClose')
           onClose()
         }}
       >
-        <X size={12} strokeWidth={2.5} />
+        <X size={13} strokeWidth={2} />
       </button>
     </div>
   )

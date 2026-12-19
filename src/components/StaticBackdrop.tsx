@@ -1,24 +1,11 @@
 import { useRef, useEffect } from 'react'
 
-/**
- * Animated old-TV static (white-noise snow) rendered on a low-res <canvas>.
- * Scaled up with `image-rendering: pixelated` for a chunky CRT look.
- * Tinted with the active theme colour via mix-blend-mode.
- *
- * Two usage modes:
- *  1. **Backdrop** (default) — fixed overlay behind a maximised window.
- *     Dark base, 30 % noise opacity, pointer-events forwarded via onClick.
- *  2. **Ambient** — subtle always-on background inside the CRT screen.
- *     No dark base, lower noise opacity, pointer-events: none.
- */
-
 const W = 320
 const H = 180
 const TARGET_FPS = 20
 const FRAME_MS = 1000 / TARGET_FPS
 const NUM_CACHED_FRAMES = 8
 
-// Pre-generate static noise frames once to avoid 200k+ Math.random() calls per frame on the main thread
 let cachedFrames: ImageData[] | null = null
 
 function getCachedNoiseFrames(ctx: CanvasRenderingContext2D): ImageData[] {
@@ -32,7 +19,6 @@ function getCachedNoiseFrames(ctx: CanvasRenderingContext2D): ImageData[] {
     const buf32 = new Uint32Array(imgData.data.buffer)
     for (let i = 0; i < buf32.length; i++) {
       const v = (Math.random() * 256) | 0
-      // Little-endian RGBA packing: 0xAABBGGRR
       buf32[i] = 0xff000000 | (v << 16) | (v << 8) | v
     }
     frames.push(imgData)
@@ -43,17 +29,14 @@ function getCachedNoiseFrames(ctx: CanvasRenderingContext2D): ImageData[] {
 
 interface Props {
   onClick?: () => void
-  /** CSS classes for the wrapper div (default: 'fixed inset-0 z-30') */
   className?: string
-  /** Show dark bg-bg/80 base layer (default: true) */
   darkBase?: boolean
-  /** Noise canvas opacity (default: 0.3) */
   noiseOpacity?: number
 }
 
 export function StaticBackdrop({
   onClick,
-  className = 'fixed inset-0 z-30',
+  className = 'fixed inset-0 z-40',
   darkBase = true,
   noiseOpacity = 0.3,
 }: Props) {
@@ -68,6 +51,12 @@ export function StaticBackdrop({
 
     const frames = getCachedNoiseFrames(ctx)
     let frameIdx = (Math.random() * NUM_CACHED_FRAMES) | 0
+    ctx.putImageData(frames[frameIdx], 0, 0)
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
     let rafId = 0
     let last = 0
 
@@ -91,10 +80,8 @@ export function StaticBackdrop({
       className={className}
       style={{ pointerEvents: onClick ? 'auto' : 'none' }}
     >
-      {/* Dark base so the noise doesn't wash out the screen */}
       {darkBase && <div className="absolute inset-0 bg-bg/80" />}
 
-      {/* Noise canvas – low-res, scaled up pixelated */}
       <canvas
         ref={canvasRef}
         width={W}
@@ -110,7 +97,6 @@ export function StaticBackdrop({
         }}
       />
 
-      {/* Theme-colour tint via a colour overlay + mix-blend-mode */}
       <div
         className="absolute inset-0 bg-accent"
         style={{

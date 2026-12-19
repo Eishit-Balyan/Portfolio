@@ -1,63 +1,93 @@
-import { type ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { type ReactNode, useEffect, useState } from 'react'
+import { motion, useDragControls, useReducedMotion } from 'framer-motion'
 import { WindowControls } from './WindowControls'
 import { StaticBackdrop } from './StaticBackdrop'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
 import type { WindowStatus } from '../types'
 
-let hasBooted = false
-setTimeout(() => {
-  hasBooted = true
-}, 800)
-
 interface Props {
   id: string
   title: string
   status: WindowStatus
   children: ReactNode
-  /** global index of window to calculate stagger delay on initial boot */
-  index?: number
-  /** rendered at a larger scale when maximized — pass true to opt in */
-  scalesOnMaximize?: boolean
 }
 
-export function Window({ id, title, status, index, children }: Props) {
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  return isDesktop
+}
+
+export function Window({ id, title, status, children }: Props) {
   const close = useWindowStore((s) => s.close)
   const minimize = useWindowStore((s) => s.minimize)
   const maximize = useWindowStore((s) => s.maximize)
   const restore = useWindowStore((s) => s.restore)
+  const focus = useWindowStore((s) => s.focus)
+  const zIndex = useWindowStore((s) => {
+    const idx = s.zOrder.indexOf(id)
+    return idx === -1 ? 10 : 10 + idx
+  })
+  const layoutVersion = useWindowStore((s) => s.layoutVersion)
+
   const playSound = useSound()
+  const dragControls = useDragControls()
+  const isDesktop = useIsDesktop()
+  const prefersReducedMotion = useReducedMotion()
 
   if (status === 'closed' || status === 'minimized') return null
 
   const isMaximized = status === 'maximized'
-
-  // Snappy boot staggering, zero delay after initial boot
-  const delay = !hasBooted && index !== undefined ? 0.08 + index * 0.04 : 0
+  const canDrag = isDesktop && !isMaximized
 
   const frame = (
     <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{
-        opacity: 0,
-        scale: 0.95,
-        transition: { duration: 0.1, delay: 0, ease: 'easeIn' },
-      }}
-      transition={{ duration: 0.15, delay, ease: [0.16, 1, 0.3, 1] }}
+      key={`${id}-${layoutVersion}`}
+      layout={!prefersReducedMotion && !canDrag}
+      drag={canDrag}
+      dragControls={dragControls}
+      dragListener={false}
+      dragMomentum={false}
+      dragElastic={0}
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1, ...(isMaximized ? { x: 0, y: 0 } : {}) }}
+      exit={
+        prefersReducedMotion
+          ? { opacity: 0 }
+          : { opacity: 0, scale: 0.97, transition: { duration: 0.1 } }
+      }
+      transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+      onPointerDown={() => focus(id)}
+      style={{ zIndex: isMaximized ? 50 : zIndex }}
       className={
         isMaximized
-          ? 'fixed top-20 bottom-6 left-4 right-4 z-50 flex flex-col glass-panel shadow-[0_0_50px_-5px_rgba(88,224,127,0.35)] md:left-10 md:right-10 md:bottom-10'
-          : 'flex h-full flex-1 flex-col glass-panel'
+          ? 'fixed inset-x-3 top-16 bottom-4 z-50 flex flex-col window-surface md:inset-x-8 md:top-20 md:bottom-8 lg:inset-x-12'
+          : 'relative flex h-full flex-1 flex-col window-surface'
       }
     >
-      <div className="flex shrink-0 items-center justify-between border-b border-accent/20 bg-accent/5 px-3.5 py-2.5">
-        <span className="truncate text-xs text-text-dim flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-accent/80 animate-pulse shadow-[0_0_8px_var(--color-accent)]" />
-          C:\&gt; <span className="text-text font-medium">{title}</span>
-        </span>
+      <div
+        onPointerDown={(e) => {
+          if (canDrag) {
+            focus(id)
+            dragControls.start(e)
+          }
+        }}
+        onDoubleClick={() => (isMaximized ? restore(id) : maximize(id))}
+        className={`flex shrink-0 items-center justify-between border-b border-border bg-surface-elevated/60 px-4 py-2.5 select-none rounded-t-[7px] ${
+          canDrag ? 'cursor-grab active:cursor-grabbing' : ''
+        }`}
+      >
+        <span className="truncate text-xs font-medium text-text-dim">{title}</span>
         <WindowControls
           isMaximized={isMaximized}
           onMinimize={() => minimize(id)}
@@ -65,21 +95,15 @@ export function Window({ id, title, status, index, children }: Props) {
           onClose={() => close(id)}
         />
       </div>
+
       <div
         className={
           isMaximized
-            ? 'flex-1 overflow-auto p-8 text-lg md:p-14 md:text-xl'
-            : 'flex-1 overflow-auto p-6 md:p-7 lg:p-8'
+            ? 'flex-1 overflow-auto p-5 sm:p-8 lg:p-10'
+            : 'flex-1 overflow-auto p-5 sm:p-6'
         }
       >
-        <motion.div
-          initial={delay > 0 ? { opacity: 0 } : false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.12 }}
-          className="h-full"
-        >
-          {children}
-        </motion.div>
+        {children}
       </div>
     </motion.div>
   )
@@ -88,6 +112,7 @@ export function Window({ id, title, status, index, children }: Props) {
     return (
       <>
         <StaticBackdrop
+          className="fixed inset-0 z-40"
           onClick={() => {
             playSound('restore')
             restore(id)

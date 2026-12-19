@@ -1,72 +1,18 @@
 @import 'tailwindcss';
 
-/* --- Fonts ---------------------------------------------------------- */
-/* Drop your Quera .ttf/.otf files in /public/fonts/ and point src at them. */
-@font-face {
-  font-family: 'Quera';
-  src: url('/fonts/Quera-Regular.woff2') format('woff2'),
-    url('/fonts/Quera-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-display: swap;
-}
-
 @theme {
-  --font-display: 'Quera', 'JetBrains Mono', monospace;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-bg: #040806;
-  --color-panel: rgba(10, 16, 12, 0.75);
-  --color-border: rgba(47, 95, 63, 0.35);
-  --color-accent: #58e07f;
-  --color-accent-dim: #2f5f3f;
-  --color-text: #e6f7ec;
-  --color-text-dim: #8ba594;
-}
-
-/* --- Cool-Retro-Term Phosphor Theme Variables ------------------------ */
-:root,
-[data-theme="green"] {
-  --color-bg: #040806;
-  --color-panel: rgba(10, 16, 12, 0.78);
-  --color-border: rgba(47, 95, 63, 0.4);
-  --color-accent: #58e07f;
-  --color-accent-dim: #2f5f3f;
-  --color-text: #e6f7ec;
-  --color-text-dim: #8ba594;
-  --color-phosphor-glow: rgba(88, 224, 127, 0.55);
-}
-
-[data-theme="amber"] {
-  --color-bg: #0d0902;
-  --color-panel: rgba(22, 15, 6, 0.78);
-  --color-border: rgba(110, 75, 20, 0.45);
-  --color-accent: #ffb000;
-  --color-accent-dim: #805800;
-  --color-text: #fff3db;
-  --color-text-dim: #c4a366;
-  --color-phosphor-glow: rgba(255, 176, 0, 0.55);
-}
-
-[data-theme="cyan"] {
-  --color-bg: #02090d;
-  --color-panel: rgba(6, 17, 24, 0.78);
-  --color-border: rgba(20, 85, 110, 0.45);
-  --color-accent: #00f0ff;
-  --color-accent-dim: #007880;
-  --color-text: #dbf9ff;
-  --color-text-dim: #66b5c4;
-  --color-phosphor-glow: rgba(0, 240, 255, 0.55);
-}
-
-[data-theme="white"] {
-  --color-bg: #0a0a0a;
-  --color-panel: rgba(22, 22, 22, 0.8);
-  --color-border: rgba(90, 90, 90, 0.45);
-  --color-accent: #f0f0f0;
-  --color-accent-dim: #707070;
-  --color-text: #ffffff;
-  --color-text-dim: #a8a8a8;
-  --color-phosphor-glow: rgba(240, 240, 240, 0.5);
+  --color-bg: #0b0d0c;
+  --color-surface: #121514;
+  --color-surface-elevated: #181c1a;
+  --color-border: #242a27;
+  --color-border-strong: #323a35;
+  --color-accent: #4d9e6d;
+  --color-accent-dim: #2e5940;
+  --color-text: #ededeb;
+  --color-text-dim: #8e9691;
 }
 
 /* --- Base ------------------------------------------------------------ */
@@ -77,363 +23,62 @@ body,
 }
 
 body {
-  background-color: #000000; /* Pure black to hide corners when monitor curves */
+  background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-mono);
-  position: relative;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-/* --- Cool-Retro-Term Bloom & Cursor Utilities ----------------------- */
-.crt-text-glow {
-  text-shadow: 
-    0 0 4px var(--color-accent),
-    0 0 10px var(--color-phosphor-glow),
-    0 0 18px var(--color-phosphor-glow);
-}
-
-.crt-box-glow {
-  box-shadow: 
-    0 0 15px var(--color-phosphor-glow),
-    inset 0 0 10px var(--color-phosphor-glow);
-}
-
-/* Blinking terminal solid block cursor */
-@keyframes crt-blink-cursor {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.crt-cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.15em;
-  vertical-align: -0.18em;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 8px var(--color-accent);
-  animation: crt-blink-cursor 0.9s infinite;
-}
-
-/* CRT Screen Burn-In Watermark */
-.crt-burnin-watermark {
-  position: fixed;
-  bottom: 10px;
-  left: 16px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: var(--color-accent);
-  opacity: 0.05;
-  pointer-events: none;
-  z-index: 88;
-  user-select: none;
-}
-
-
-/* faint vignette so the grid doesn't fight with content */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 30%, var(--color-bg) 90%);
-  z-index: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--color-accent-dim);
+  color: var(--color-text);
 }
 
-/* thin, terminal-flavoured scrollbar */
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(4, 8, 6, 0.5);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent-dim);
-  border-radius: 4px;
+  background: var(--color-border-strong);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+  background: var(--color-text-dim);
 }
 
-/* --- Glassmorphism & Figma Effects ----------------------------------- */
-.glass-panel {
-  background: rgba(10, 16, 12, 0.72);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(88, 224, 127, 0.22);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 
-    0 12px 36px -10px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 20px 0 rgba(88, 224, 127, 0.04);
-  transition: border-color 0.12s ease-out, box-shadow 0.12s ease-out;
+/* --- Window & Navigation Surfaces ------------------------------------ */
+.window-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.15s ease;
 }
 
-.glass-panel:hover {
-  border-color: rgba(88, 224, 127, 0.45);
-  box-shadow: 
-    0 16px 40px -10px rgba(0, 0, 0, 0.75),
-    0 0 25px -4px rgba(88, 224, 127, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+.window-surface:hover {
+  border-color: var(--color-border-strong);
 }
 
-.glass-nav {
-  background: rgba(8, 14, 10, 0.85);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(88, 224, 127, 0.25);
-  box-shadow: 
-    0 4px 24px rgba(0, 0, 0, 0.6),
-    inset 0 -1px 0 0 rgba(88, 224, 127, 0.1);
-}
-
-/* --- CRT Monitor Frame ----------------------------------------------- */
-
-/*
- * Architecture (inside → outside):
- *   .crt-monitor-bezel          – outer casing
- *     .crt-monitor-depth        – sloped 3D inset frame (new)
- *       .crt-monitor-screen     – the "glass" viewport
- */
-
-/* 1. Bezel — outer casing */
-.crt-monitor-bezel {
-  position: relative;
-  flex: 1;
-  background:
-    linear-gradient(160deg, #151515 0%, #0a0a0a 40%, #050505 100%);
-  border-radius: 24px;
-  padding: 12px;
-  box-shadow:
-    0 0 0 2px rgba(60, 60, 60, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* 2. Depth — sloped inward bevel frame */
-.crt-monitor-depth {
-  position: relative;
-  flex: 1;
-  border-radius: 16px;
-  /* Thick borders create the diagonal 3D inset miter effect */
-  border-style: solid;
-  border-width: 35px 35px 45px 35px; /* bottom is slightly thicker */
-  border-color: #030303 #1a1a1a #2a2a2a #0a0a0a; 
-  box-shadow: 
-    0 0 15px rgba(0, 0, 0, 0.9),
-    inset 0 0 20px rgba(0, 0, 0, 1);
-  display: flex;
-  flex-direction: column;
-  background-color: #080808; /* Dark backing for clipped corners */
-}
-
-/* 3. Barrel Distortion Wrappers (creates true curved screen edges) */
-.crt-barrel-v {
-  position: relative;
-  flex: 1;
-  border-radius: 50% / 1.75%; /* continuous arc on top and bottom edges (reduced by 50%) */
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.crt-barrel-h {
-  position: relative;
-  flex: 1;
-  border-radius: 1.25% / 50%; /* continuous arc on left and right edges (reduced by 50%) */
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* 4. Screen — the "glass" area */
-.crt-monitor-screen {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  background-color: var(--color-bg);
-  transform: perspective(1800px) scale(1);
-  box-shadow:
-    inset 0 0 80px 10px rgba(0, 0, 0, 0.95),
-    inset 0 0 20px 4px rgba(88, 224, 127, 0.08);
-}
-
-/* 4a. Barrel-distortion vignette */
-.crt-monitor-screen::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 95;
-  background:
-    radial-gradient(ellipse 70% 25% at 50% 0%,
-      rgba(255, 255, 255, 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 85% 85% at 50% 50%,
-      transparent 55%,
-      rgba(0, 0, 0, 0.3) 75%,
-      rgba(0, 0, 0, 0.7) 95%,
-      rgba(0, 0, 0, 0.9) 100%);
-}
-
-/* 4b. Phosphor edge-glow */
-.crt-monitor-screen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 94;
-  box-shadow:
-    inset 0 0 50px 10px var(--color-phosphor-glow),
-    inset 0 0 120px 2px rgba(0, 0, 0, 0.5);
-  opacity: 0.15;
-}
-
-/* 5. Scanlines (absolute inside screen) */
-.crt-scanlines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1; /* Moved behind the main UI (z-10) */
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 0, 0, 0.25) 2px,
-    rgba(0, 0, 0, 0.25) 4px
-  );
-  opacity: 0.45;
-}
-
-/* 6. Static / grain noise (absolute inside screen) */
-.crt-static-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1; /* Moved behind the main UI (z-10) */
-  /* Luminous, highly visible static TV snow */
-  opacity: 0.18; 
-  mix-blend-mode: screen; 
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  animation: crt-grain-shift 0.2s steps(4) infinite;
-}
-
-@keyframes crt-grain-shift {
-  0%   { background-position: 0 0; }
-  25%  { background-position: -30px 25px; }
-  50%  { background-position: 45px -35px; }
-  75%  { background-position: -60px 50px; }
-  100% { background-position: 35px -55px; }
-}
-
-/* 6. Ambient screen phosphor flicker (absolute inside screen) */
-.crt-flicker-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-  z-index: 96;
-  opacity: 0;
-  transition: opacity 0.04s ease-in-out;
-}
-
-.crt-flickering {
-  opacity: 1 !important;
-}
-
-/* CRT Power-On / Boot Sequence Styles */
-.crt-boot-line-expand {
-  animation: scanline-expand 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes scanline-expand {
-  0% {
-    transform: translateY(-50%) scaleX(0.02) scaleY(1);
-    opacity: 1;
-  }
-  45% {
-    transform: translateY(-50%) scaleX(1) scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-50%) scaleX(1) scaleY(500);
-    opacity: 0;
-  }
-}
-
-/* Ambient Figma lighting animations */
-@keyframes float-glow {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -30px) scale(1.15); }
-}
-
-.animate-float-slow {
-  animation: float-glow 14s ease-in-out infinite;
-}
-
-.animate-float-reverse {
-  animation: float-glow 18s ease-in-out infinite reverse;
-}
-
-/* --- LABS Boot Log Timeline ------------------------------------------- */
-@keyframes labs-boot-scroll {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
-}
-
-.labs-boot-track {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  animation: labs-boot-scroll 24s linear infinite;
-  will-change: transform;
-}
-
-.labs-boot-track:hover,
-.labs-boot-track:focus-within {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .labs-boot-track {
-    animation: none !important;
-    transform: none !important;
-  }
-  .labs-boot-duplicate {
-    display: none !important;
-  }
-  .labs-scroll-viewport {
-    overflow-y: auto !important;
-  }
+.nav-surface {
+  background-color: rgba(11, 13, 12, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* --- Accessibility --------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .crt-static-grain {
-    animation: none !important;
-  }
-  .crt-flicker-overlay {
-    display: none !important;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

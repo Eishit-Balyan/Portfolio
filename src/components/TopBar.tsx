@@ -1,103 +1,101 @@
 import { useState } from 'react'
+import { Menu, RotateCcw, X } from 'lucide-react'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
 import { ContactPopup } from './ContactPopup'
 
 const NAV_ITEMS = [
-  { id: 'hero', label: 'home' },
-  { id: 'portrait', label: 'about' },
-  { id: 'skills', label: 'skills' },
-  { id: 'projects', label: 'projects' },
-  { id: 'experience', label: 'experience' },
-  { id: 'certifications', label: 'certifications' },
-  { id: 'labs', label: 'labs' },
-  { id: 'contact', label: 'contact' },
-]
-
-const THEMES = [
-  { id: 'green', label: 'IBM-3270', color: '#58e07f' },
-  { id: 'amber', label: 'ZENITH-AMBER', color: '#ffb000' },
-  { id: 'cyan', label: 'C64-CYAN', color: '#00f0ff' },
-  { id: 'white', label: 'VT220-WHITE', color: '#f0f0f0' },
+  { id: 'hero', label: 'Overview' },
+  { id: 'portrait', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'labs', label: 'Labs' },
 ]
 
 export function TopBar() {
   const reopen = useWindowStore((s) => s.reopen)
+  const resetAll = useWindowStore((s) => s.resetAll)
   const statuses = useWindowStore((s) => s.statuses)
   const isContactOpen = useWindowStore((s) => s.isContactOpen)
   const toggleContact = useWindowStore((s) => s.toggleContact)
-  const [currentTheme, setCurrentTheme] = useState('green')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const playSound = useSound()
+
+  const hasHiddenWindows = Object.values(statuses).some(
+    (s) => s === 'closed' || s === 'minimized',
+  )
 
   const handleNavClick = (id: string) => {
     playSound('click')
     reopen(id)
+    setMobileMenuOpen(false)
     setTimeout(() => {
       const el = document.getElementById(`window-${id}`)
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       }
-    }, 20)
-  }
-
-  const handleThemeChange = (themeId: string, index: number) => {
-    playSound('themeSwitch', { themeIndex: index })
-    setCurrentTheme(themeId)
-    document.documentElement.setAttribute('data-theme', themeId)
+    }, 30)
   }
 
   return (
-    <header className="sticky top-0 z-40 glass-nav">
-      <div className="mx-auto flex max-w-[1440px] w-full items-center justify-between gap-4 px-6 py-3">
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="flex h-3 w-3 items-center justify-center">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse shadow-[0_0_10px_var(--color-accent)]" />
-          </div>
-          <span style={{ fontFamily: 'var(--font-display)' }} className="text-sm font-semibold tracking-wide text-text crt-text-glow">
-            C:\&gt; joshua_dev
+    <header className="sticky top-0 z-40 nav-surface">
+      <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        {/* Brand */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+          <span className="text-sm font-semibold tracking-tight text-text">
+            Joshua
+          </span>
+          <span className="hidden sm:inline font-mono text-[11px] text-text-dim">
+            / dev
           </span>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-1.5 overflow-x-auto text-xs text-text-dim">
-          {NAV_ITEMS.map((item, i) => {
-            const isOpen = statuses[item.id] === 'open' || statuses[item.id] === 'maximized'
+        {/* Desktop & Tablet Navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex flex-wrap items-center gap-1 text-xs"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isOpen =
+              statuses[item.id] === 'open' || statuses[item.id] === 'maximized'
             return (
               <button
                 key={item.id}
                 type="button"
                 onMouseEnter={() => playSound('hover')}
                 onClick={() => handleNavClick(item.id)}
-                className={
+                className={`rounded px-2.5 py-1.5 transition-colors duration-100 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
                   isOpen
-                    ? 'border border-accent/60 bg-accent/15 px-3 py-1.5 text-accent shadow-[0_0_12px_-2px_var(--color-phosphor-glow)] transition-all duration-100 hover:bg-accent/25 active:scale-95 cursor-pointer'
-                    : 'border border-border/40 bg-panel/40 px-3 py-1.5 transition-all duration-100 hover:border-accent/40 hover:text-accent hover:bg-accent/5 active:scale-95 cursor-pointer'
-                }
+                    ? 'bg-surface-elevated text-text border border-border-strong'
+                    : 'text-text-dim border border-transparent hover:text-text hover:bg-surface/60'
+                }`}
               >
-                [{String(i + 1).padStart(2, '0')}] {item.label}
+                {item.label}
               </button>
             )
           })}
         </nav>
 
-        {/* CRT Phosphor Theme Picker & Contact Button */}
+        {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden sm:flex items-center gap-1 border border-border/40 bg-panel/40 px-2 py-1 text-[10px] rounded">
-            <span className="text-text-dim mr-1">CRT:</span>
-            {THEMES.map((t, idx) => (
-              <button
-                key={t.id}
-                type="button"
-                onMouseEnter={() => playSound('hover')}
-                onClick={() => handleThemeChange(t.id, idx)}
-                title={`Switch to ${t.label} Phosphor`}
-                className={`h-3 w-3 rounded-full border transition-all duration-75 cursor-pointer active:scale-90 ${currentTheme === t.id
-                    ? 'border-text scale-125 shadow-[0_0_8px_currentColor]'
-                    : 'border-transparent opacity-60 hover:opacity-100'
-                  }`}
-                style={{ backgroundColor: t.color, color: t.color }}
-              />
-            ))}
-          </div>
+          {hasHiddenWindows && (
+            <button
+              type="button"
+              onClick={() => {
+                playSound('restore')
+                resetAll()
+              }}
+              title="Restore all windows"
+              aria-label="Restore all windows"
+              className="hidden sm:flex items-center gap-1.5 rounded border border-border px-2.5 py-1.5 text-xs text-text-dim transition-colors hover:border-border-strong hover:text-text cursor-pointer"
+            >
+              <RotateCcw size={12} />
+              <span>Reset</span>
+            </button>
+          )}
 
           <div className="relative">
             <button
@@ -107,23 +105,72 @@ export function TopBar() {
                 playSound(isContactOpen ? 'windowClose' : 'windowOpen')
                 toggleContact()
               }}
-              aria-label="Toggle contact details popup"
+              aria-label="Toggle contact details"
               aria-expanded={isContactOpen}
-              className={`border px-4 py-1.5 text-xs font-medium shadow-[0_0_15px_-3px_var(--color-phosphor-glow)] transition-all duration-100 active:scale-95 cursor-pointer ${
+              className={`rounded border px-3 py-1.5 text-xs font-medium transition-colors duration-100 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
                 isContactOpen
-                  ? 'border-accent bg-accent/30 text-accent font-bold ring-1 ring-accent'
-                  : 'border border-accent bg-accent/15 text-accent hover:bg-accent/30'
+                  ? 'border-accent bg-accent/15 text-text'
+                  : 'border-accent/60 bg-accent/10 text-text hover:bg-accent/20'
               }`}
             >
-              [ CONTACT.ME ]
+              Contact
             </button>
 
             <ContactPopup />
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className="flex md:hidden h-8 w-8 items-center justify-center rounded border border-border bg-surface text-text-dim hover:text-text cursor-pointer"
+          >
+            {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-border bg-surface px-4 py-3 flex flex-wrap gap-2"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isOpen =
+              statuses[item.id] === 'open' || statuses[item.id] === 'maximized'
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`rounded px-3 py-1.5 text-xs transition-colors cursor-pointer ${
+                  isOpen
+                    ? 'bg-surface-elevated text-text border border-border-strong'
+                    : 'text-text-dim border border-border/60 hover:text-text'
+                }`}
+              >
+                {item.label}
+              </button>
+            )
+          })}
+          {hasHiddenWindows && (
+            <button
+              type="button"
+              onClick={() => {
+                resetAll()
+                setMobileMenuOpen(false)
+              }}
+              className="flex items-center gap-1 rounded border border-border px-3 py-1.5 text-xs text-text-dim hover:text-text cursor-pointer"
+            >
+              <RotateCcw size={12} />
+              <span>Reset windows</span>
+            </button>
+          )}
+        </nav>
+      )}
     </header>
   )
 }
-
-

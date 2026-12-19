@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import { ROW_COUNT, WINDOWS } from '../data/layout'
 import { useWindowStore } from '../store/windowStore'
 import { Window } from './Window'
@@ -27,7 +27,7 @@ export function WindowManager() {
   const statuses = useWindowStore((s) => s.statuses)
 
   return (
-    <div className="relative z-10 mx-auto flex max-w-[1440px] w-full flex-col gap-5 px-6 py-8">
+    <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-4 px-4 py-6 sm:px-6 lg:gap-5 lg:py-8">
       {Array.from({ length: ROW_COUNT }, (_, row) => {
         const rowWindows = WINDOWS.filter((w) => w.row === row)
         const visible = rowWindows.filter(
@@ -36,37 +36,23 @@ export function WindowManager() {
         if (visible.length === 0) return null
 
         return (
-          <div key={row} className="flex flex-col gap-5 md:flex-row">
+          <div key={row} className="flex flex-col gap-4 md:flex-row md:flex-wrap lg:flex-nowrap lg:gap-5">
             <AnimatePresence mode="popLayout">
               {rowWindows.map((w) => {
                 const Content = CONTENT[w.id]
                 const status = statuses[w.id]
                 if (status === 'closed' || status === 'minimized') return null
                 return (
-                  <motion.div
+                  <div
                     key={w.id}
                     id={`window-${w.id}`}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{
-                      opacity: 0,
-                      scale: 0.94,
-                      transition: { duration: 0.1, ease: 'easeIn' },
-                    }}
-                    transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
                     style={{ flexGrow: w.weight ?? 1, flexBasis: 0 }}
-                    className="flex scroll-mt-20"
+                    className="flex min-w-0 md:min-w-[300px] lg:min-w-0 scroll-mt-20"
                   >
-                    <Window 
-                      id={w.id} 
-                      title={w.title} 
-                      status={status}
-                      index={WINDOWS.findIndex(x => x.id === w.id)}
-                    >
+                    <Window id={w.id} title={w.title} status={status}>
                       <Content />
                     </Window>
-                  </motion.div>
+                  </div>
                 )
               })}
             </AnimatePresence>

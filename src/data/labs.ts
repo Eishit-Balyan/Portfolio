@@ -2,16 +2,14 @@ import type { Lab } from '../types'
 
 /**
  * ============================================================================
- * CYBERSECURITY LAB LOGS (BOOT-LOG TIMELINE)
+ * CYBERSECURITY LABS (PLACEHOLDER ENTRIES)
  * ============================================================================
- * 
- * HOW TO ADD OR EDIT LABS:
- * 1. Add new entries at the top of the LABS array (newest first).
- * 2. Ensure date follows 'YYYY-MM' format.
- * 3. Platform must be: 'HTB' | 'THM' | 'PortSwigger' | 'Splunk' | 'HomeLab' | 'Other'
- * 4. Difficulty must be: 'Easy' | 'Medium' | 'Hard' | 'N/A'
- * 5. Status must be: 'OK' (completed) or 'IN_PROGRESS'
- * 6. SECURITY: NEVER store active flags, real passwords, or private exploits.
+ * Add new entries at the top of the LABS array (newest first).
+ * - date: 'YYYY-MM'
+ * - platform: 'HTB' | 'THM' | 'PortSwigger' | 'Splunk' | 'HomeLab' | 'Other'
+ * - difficulty: 'Easy' | 'Medium' | 'Hard' | 'N/A'
+ * - status: 'OK' | 'IN_PROGRESS'
+ * Never include active flags, passwords, or private exploit payloads.
  * ============================================================================
  */
 
@@ -21,19 +19,19 @@ export const LABS: Lab[] = [
     id: 'lab-kerberos-ad',
     date: '2026-02',
     platform: 'HTB',
-    title: 'Active Directory Kerberos & Delegation Lab',
+    title: 'Active Directory Kerberos & Delegation',
     difficulty: 'Medium',
     status: 'IN_PROGRESS',
     skills: ['AD', 'Network', 'Identity'],
     tools: ['BloodHound', 'impacket', 'nmap', 'PowerView'],
-    summary: 'Emulating lateral movement paths via unconstrained delegation and Kerberoasting against a virtualized enterprise domain.',
+    summary: 'Practiced auditing unconstrained delegation and Kerberoasting paths in a virtual Windows domain.',
     steps: [
-      'Port enumeration & LDAP reconnaissance',
-      'BloodHound domain relationship & ACL mapping',
-      'Targeting service accounts with weak SPN encryption',
-      'Configuring gMSA least-privilege mitigation',
+      'Enumerated domain controllers and LDAP services',
+      'Mapped group memberships and ACLs with BloodHound',
+      'Checked service accounts using weak SPN encryption',
+      'Reviewed gMSA least-privilege configuration',
     ],
-    lesson: 'Defenders should disable legacy RC4 Kerberos encryption, audit Event ID 4769 ticket requests, and enforce tiered administrative boundaries.',
+    lesson: 'Disable legacy RC4 Kerberos encryption, monitor Event ID 4769 ticket requests, and separate admin tiers.',
     url: 'https://app.hackthebox.com/',
   },
 
@@ -42,19 +40,19 @@ export const LABS: Lab[] = [
     id: 'lab-splunk-botsv1',
     date: '2026-01',
     platform: 'Splunk',
-    title: 'Boss of the SOC (BOTS) v1 - Web Intrusion Analysis',
+    title: 'BOTS v1 — Web Intrusion Investigation',
     difficulty: 'Medium',
     status: 'OK',
     skills: ['Detection', 'Forensics', 'SIEM'],
     tools: ['Splunk', 'Suricata', 'Sigma'],
-    summary: 'Investigated an end-to-end web compromise and reverse shell payload delivery from Apache access logs and Windows Sysmon.',
+    summary: 'Traced a web server intrusion and payload delivery across Apache access logs and Windows Sysmon.',
     steps: [
-      'Triaged brute-force spikes on Joomla CMS endpoints',
-      'Correlated Sysmon Event ID 1 process creations with ingress HTTP requests',
-      'Traced PowerShell outbound beaconing to an external staging IP',
-      'Authored Sigma detection rules for anomalous child process spawning',
+      'Identified brute-force spikes targeting CMS login paths',
+      'Correlated Sysmon Event ID 1 process spawns with HTTP requests',
+      'Followed outbound PowerShell connections to a staging host',
+      'Wrote Sigma rules for suspicious child process chains',
     ],
-    lesson: 'Correlating web application proxy logs directly with host-level Sysmon telemetry significantly accelerates root-cause triage.',
+    lesson: 'Correlating web proxy logs with host-level Sysmon events makes root-cause analysis much faster.',
     url: 'https://www.splunk.com/',
   },
 
@@ -63,19 +61,19 @@ export const LABS: Lab[] = [
     id: 'lab-portswigger-sqli-oast',
     date: '2025-11',
     platform: 'PortSwigger',
-    title: 'Blind SQL Injection via Out-of-Band (OAST) DNS',
+    title: 'Blind SQL Injection with Out-of-Band DNS',
     difficulty: 'Hard',
     status: 'OK',
     skills: ['Web', 'AppSec'],
     tools: ['Burp', 'DNS'],
-    summary: 'Practiced blind SQL injection exploitation leveraging asynchronous DNS exfiltration through Collaborator interactions.',
+    summary: 'Tested blind SQL injection using asynchronous DNS lookups when responses return no visible output.',
     steps: [
-      'Identified tracking cookie injection vector resistant to in-band responses',
-      'Constructed database-specific XML/DNS lookup triggers',
-      'Captured exfiltrated cryptographic tokens via asynchronous DNS logs',
-      'Remediated backend query logic using parameterized prepared statements',
+      'Located an injection point in a tracking cookie',
+      'Crafted database-specific DNS lookup payloads',
+      'Observed query results via Collaborator DNS logs',
+      'Verified parameterized queries as the fix',
     ],
-    lesson: 'Input sanitization alone is fragile; database queries must mandate parameterized statements and strict egress filtering on database hosts.',
+    lesson: 'Use parameterized prepared statements and restrict outbound DNS/network access from database hosts.',
     url: 'https://portswigger.net/web-security',
   },
 
@@ -84,19 +82,19 @@ export const LABS: Lab[] = [
     id: 'lab-homelab-malware-sandbox',
     date: '2025-10',
     platform: 'HomeLab',
-    title: 'Isolated Malware Analysis Sandbox Architecture',
+    title: 'Isolated Malware Analysis Lab Setup',
     difficulty: 'Medium',
     status: 'OK',
     skills: ['Forensics', 'Network', 'Sandboxing'],
     tools: ['Wireshark', 'Procmon', 'INetSim', 'x64dbg'],
-    summary: 'Architected dual-homed pfSense virtual sandbox with INetSim network simulation for safe dynamic behavioral analysis.',
+    summary: 'Built an isolated virtual network with pfSense and INetSim to observe sample behavior safely.',
     steps: [
-      'Configured non-routable host-only network segments on Proxmox hypervisor',
-      'Provisioned fake DNS, HTTP, and SMTP sinkholes via INetSim daemon',
-      'Captured baseline snapshots and differential registry tracking using RegShot',
-      'Dissected live payload execution and C2 beacon handshake patterns',
+      'Set up host-only network segments on Proxmox',
+      'Configured fake DNS, HTTP, and SMTP responses with INetSim',
+      'Took clean snapshots and compared registry changes',
+      'Captured local traffic in Wireshark during execution',
     ],
-    lesson: 'Modern malware probes hypervisor artifacts before execution; hardening guest environments is vital to circumvent anti-analysis checks.',
+    lesson: 'Samples often check for VM artifacts; snapshot isolation and network sinkholing keep testing safe.',
     url: 'https://github.com',
   },
 
@@ -105,19 +103,19 @@ export const LABS: Lab[] = [
     id: 'lab-thm-zeek-traffic',
     date: '2025-08',
     platform: 'THM',
-    title: 'Network Traffic Analysis - Zeek & Wireshark Deep Dive',
+    title: 'Packet Analysis with Zeek & Wireshark',
     difficulty: 'Easy',
     status: 'OK',
     skills: ['Network', 'Forensics', 'Detection'],
     tools: ['Wireshark', 'Zeek', 'tshark'],
-    summary: 'Dissected packet captures from an Emotet infection to extract malicious payloads, TLS fingerprints, and DNS beaconing.',
+    summary: 'Reviewed packet captures to extract transferred files, TLS fingerprints, and periodic beacons.',
     steps: [
-      'Extracted executable payloads transmitted over unencrypted HTTP flows',
-      'Analyzed JA3/JA3S TLS fingerprint anomalies across suspicious sessions',
-      'Parsed Zeek conn.log and dns.log for high-frequency low-jitter beacons',
-      'Documented indicators of compromise (IOCs) into structured formats',
+      'Extracted HTTP file transfers from PCAP captures',
+      'Checked JA3/JA3S TLS fingerprints across sessions',
+      'Filtered Zeek conn.log and dns.log for regular intervals',
+      'Compiled observed indicators into a short report',
     ],
-    lesson: 'TLS client fingerprinting and beacon jitter calculations expose malicious tunnels even when underlying session payloads are encrypted.',
+    lesson: 'TLS fingerprints and connection timing patterns help spot beaconing even inside encrypted traffic.',
     url: 'https://tryhackme.com/',
   },
 
@@ -126,19 +124,19 @@ export const LABS: Lab[] = [
     id: 'lab-htb-linux-privesc',
     date: '2025-06',
     platform: 'HTB',
-    title: 'Linux Privilege Escalation via SUID & POSIX Capabilities',
+    title: 'Linux Privilege Escalation & Capabilities',
     difficulty: 'Medium',
     status: 'OK',
     skills: ['Linux', 'PrivEsc'],
     tools: ['nmap', 'LinPEAS', 'bash'],
-    summary: 'Audited custom Linux binaries with misconfigured POSIX file capabilities enabling arbitrary root file modifications.',
+    summary: 'Audited Linux binaries with misconfigured POSIX capabilities and SUID permissions.',
     steps: [
-      'Obtained initial low-privilege shell through exposed diagnostic portal',
-      'Automated permission auditing of setuid binaries and getcap attributes',
-      'Identified cap_setuid capability assigned to custom service binary',
-      'Constructed targeted execution flow to inherit elevated administrative context',
+      'Enumerated local user permissions and running services',
+      'Scanned setuid binaries and getcap attributes',
+      'Found a custom binary granted cap_setuid',
+      'Documented the least-privilege permission fix',
     ],
-    lesson: 'Audit binary capabilities regularly with getcap -r / and avoid granting CAP_SETUID to multi-purpose operational scripts.',
+    lesson: 'Audit capabilities regularly with getcap -r / and avoid assigning CAP_SETUID to general utilities.',
     url: 'https://app.hackthebox.com/',
   },
 
@@ -147,19 +145,19 @@ export const LABS: Lab[] = [
     id: 'lab-other-wef-pipeline',
     date: '2025-04',
     platform: 'Other',
-    title: 'Enterprise Windows Event Forwarding (WEF) Deployment',
+    title: 'Windows Event Forwarding Pipeline',
     difficulty: 'Medium',
     status: 'OK',
     skills: ['Detection', 'AD', 'Endpoint'],
     tools: ['Sysmon', 'PowerShell', 'GPO'],
-    summary: 'Configured centralized Windows Event Forwarding (WEF) subscription pipeline for enterprise endpoint threat hunting.',
+    summary: 'Configured centralized Windows Event Forwarding and Sysmon telemetry for endpoint monitoring.',
     steps: [
-      'Deployed hardened Sysmon modular schema via Group Policy Object (GPO)',
-      'Established Kerberos-authenticated Windows Event Collector (WEC) server',
-      'Authored XPath subscription filters for LSASS memory access (Event ID 10)',
-      'Validated end-to-end ingestion latency with Atomic Red Team unit tests',
+      'Deployed a modular Sysmon config via Group Policy',
+      'Set up a Windows Event Collector over Kerberos',
+      'Filtered subscriptions for LSASS access (Event ID 10)',
+      'Tested log delivery with Atomic Red Team checks',
     ],
-    lesson: 'Forwarding targeted, high-fidelity security events directly over Kerberos HTTP yields high detection signal without infrastructure bloat.',
+    lesson: 'Filtering event subscriptions at the source keeps log volume manageable while preserving high-value alerts.',
     url: 'https://learn.microsoft.com/',
   },
 
@@ -168,19 +166,19 @@ export const LABS: Lab[] = [
     id: 'lab-portswigger-ssrf-metadata',
     date: '2025-02',
     platform: 'PortSwigger',
-    title: 'Server-Side Request Forgery (SSRF) to Cloud Metadata',
+    title: 'SSRF Against Cloud Instance Metadata',
     difficulty: 'Easy',
     status: 'OK',
     skills: ['Web', 'Cloud', 'AppSec'],
     tools: ['Burp', 'curl'],
-    summary: 'Exploited an unvalidated remote avatar import endpoint to query internal cloud instance metadata services (IMDSv1).',
+    summary: 'Tested an unvalidated URL import feature to demonstrate access to internal metadata endpoints.',
     steps: [
-      'Fuzzed user profile image ingestion handler with internal IP notations',
-      'Bypassed naive regex blacklist using DNS rebinding and decimal IP encodings',
-      'Queried IMDSv1 endpoints to demonstrate temporary credential exposure',
-      'Implemented IMDSv2 session-token enforcement and strict egress ACLs',
+      'Tested the remote image fetch parameter with internal addresses',
+      'Bypassed a basic host blocklist using alternative IP encoding',
+      'Confirmed IMDSv1 metadata endpoint reachability',
+      'Recommended IMDSv2 token enforcement and egress rules',
     ],
-    lesson: 'Enforcing IMDSv2 (requiring PUT token headers with hop count 1) completely neutralizes SSRF vectors aimed at AWS instance metadata.',
+    lesson: 'Requiring IMDSv2 session tokens and strict outbound allowlists mitigates metadata-targeted SSRF.',
     url: 'https://portswigger.net/web-security',
   },
 ]

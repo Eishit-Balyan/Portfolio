@@ -2,15 +2,22 @@ import { SKILLS } from '../data/skills'
 
 export function SkillsWindow() {
   return (
-    <div className="flex flex-wrap items-center justify-around gap-8 py-4">
-      {SKILLS.map((s) => (
-        <div key={s.name} className="flex flex-col items-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center border border-border text-accent">
-            {s.name.slice(0, 2).toUpperCase()}
-          </div>
-          <span className="text-xs text-text-dim">{s.name}</span>
-        </div>
-      ))}
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <p className="text-xs text-text-dim">Core technologies used across recent work.</p>
+        <span className="font-mono text-[11px] text-text-dim">{SKILLS.length} items</span>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {SKILLS.map((skill) => (
+          <span
+            key={skill.name}
+            className="rounded border border-border bg-surface-elevated/50 px-3 py-1.5 font-mono text-xs text-text transition-colors hover:border-accent/50"
+          >
+            {skill.name}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
