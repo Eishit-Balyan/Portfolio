@@ -1,10 +1,16 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useAudioStore } from '../store/audioStore'
+import { useSound } from '../audio/useSound'
 
 type BootStage = 'off' | 'ignition' | 'expansion' | 'ready'
 
 export function RetroOverlay() {
   const [bootStage, setBootStage] = useState<BootStage>('off')
   const [isFlickering, setIsFlickering] = useState(false)
+  const [promptDismissed, setPromptDismissed] = useState(false)
+  const enabled = useAudioStore((s) => s.enabled)
+  const enableAudio = useAudioStore((s) => s.enable)
+  const playSound = useSound()
 
   // CRT Power-On / Boot Sequence
   const triggerBootSequence = useCallback(() => {
@@ -26,6 +32,29 @@ export function RetroOverlay() {
     return cleanup
   }, [triggerBootSequence])
 
+  // Listen for keyboard 'Y' / 'N' during initial boot
+  useEffect(() => {
+    if (enabled || promptDismissed) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't intercept if user is typing in an input field
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
+
+      if (e.key === 'y' || e.key === 'Y') {
+        e.preventDefault()
+        enableAudio()
+        setPromptDismissed(true)
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault()
+        setPromptDismissed(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [enabled, promptDismissed, enableAudio])
+
   // Ambient Screen Phosphor Flicker (every 3–8s, 80ms flash)
   useEffect(() => {
     let timeoutId: ReturnType<typeof setTimeout>
@@ -46,7 +75,10 @@ export function RetroOverlay() {
     }
 
     scheduleFlicker()
-    return () => { active = false; clearTimeout(timeoutId) }
+    return () => {
+      active = false
+      clearTimeout(timeoutId)
+    }
   }, [])
 
   return (
@@ -59,6 +91,30 @@ export function RetroOverlay() {
           {bootStage === 'expansion' && (
             <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-accent shadow-[0_0_25px_#58e07f,0_0_50px_#ffffff] crt-boot-line-expand" />
           )}
+        </div>
+      )}
+
+      {/* Subtle Boot Audio Prompt [ ENABLE AUDIO? Y/N ] */}
+      {!enabled && !promptDismissed && bootStage === 'ready' && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[99] flex items-center gap-2.5 rounded-sm border border-accent/60 bg-bg/95 px-3 py-1 text-xs font-mono text-accent shadow-[0_0_15px_var(--color-phosphor-glow)] backdrop-blur-md animate-pulse">
+          <span>&gt; ENABLE CRT AUDIO?</span>
+          <button
+            type="button"
+            onClick={() => {
+              enableAudio()
+              setPromptDismissed(true)
+            }}
+            className="border border-accent bg-accent/20 px-2 py-0.5 text-accent font-bold hover:bg-accent/40 active:scale-90 cursor-pointer"
+          >
+            [ Y ]
+          </button>
+          <button
+            type="button"
+            onClick={() => setPromptDismissed(true)}
+            className="border border-border/60 bg-panel/40 px-2 py-0.5 text-text-dim hover:text-text active:scale-90 cursor-pointer"
+          >
+            [ N ]
+          </button>
         </div>
       )}
 
@@ -86,9 +142,12 @@ export function RetroOverlay() {
       {/* CRT Reboot button */}
       <button
         type="button"
-        onClick={triggerBootSequence}
+        onClick={() => {
+          playSound('reboot')
+          triggerBootSequence()
+        }}
         title="Re-boot CRT Monitor"
-        className="fixed bottom-4 right-4 z-[98] flex items-center gap-1.5 rounded border border-accent/40 bg-panel/80 px-2.5 py-1 text-[10px] font-mono text-accent/80 backdrop-blur hover:border-accent hover:text-accent hover:bg-accent/20 transition-all shadow-[0_0_12px_var(--color-phosphor-glow)]"
+        className="fixed bottom-4 right-4 z-[98] flex items-center gap-1.5 rounded border border-accent/40 bg-panel/80 px-2.5 py-1 text-[10px] font-mono text-accent/80 backdrop-blur hover:border-accent hover:text-accent hover:bg-accent/20 transition-all duration-100 active:scale-95 shadow-[0_0_12px_var(--color-phosphor-glow)] cursor-pointer"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
         CRT REBOOT

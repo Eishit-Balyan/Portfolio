@@ -1,13 +1,15 @@
 import { type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { WindowControls } from './WindowControls'
+import { StaticBackdrop } from './StaticBackdrop'
 import { useWindowStore } from '../store/windowStore'
+import { useSound } from '../audio/useSound'
 import type { WindowStatus } from '../types'
 
 let hasBooted = false
 setTimeout(() => {
   hasBooted = true
-}, 2500)
+}, 800)
 
 interface Props {
   id: string
@@ -25,21 +27,26 @@ export function Window({ id, title, status, index, children }: Props) {
   const minimize = useWindowStore((s) => s.minimize)
   const maximize = useWindowStore((s) => s.maximize)
   const restore = useWindowStore((s) => s.restore)
+  const playSound = useSound()
 
   if (status === 'closed' || status === 'minimized') return null
 
   const isMaximized = status === 'maximized'
 
-  // Only apply boot staggering sequence if the site just loaded
-  const delay = !hasBooted && index !== undefined ? 0.7 + index * 0.15 : 0
+  // Snappy boot staggering, zero delay after initial boot
+  const delay = !hasBooted && index !== undefined ? 0.08 + index * 0.04 : 0
 
   const frame = (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.25, delay, ease: 'easeOut' }}
+      exit={{
+        opacity: 0,
+        scale: 0.95,
+        transition: { duration: 0.1, delay: 0, ease: 'easeIn' },
+      }}
+      transition={{ duration: 0.15, delay, ease: [0.16, 1, 0.3, 1] }}
       className={
         isMaximized
           ? 'fixed top-20 bottom-6 left-4 right-4 z-50 flex flex-col glass-panel shadow-[0_0_50px_-5px_rgba(88,224,127,0.35)] md:left-10 md:right-10 md:bottom-10'
@@ -68,7 +75,7 @@ export function Window({ id, title, status, index, children }: Props) {
         <motion.div
           initial={delay > 0 ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: delay > 0 ? delay + 0.3 : 0 }}
+          transition={{ duration: 0.12 }}
           className="h-full"
         >
           {children}
@@ -80,9 +87,11 @@ export function Window({ id, title, status, index, children }: Props) {
   if (isMaximized) {
     return (
       <>
-        <div
-          className="fixed inset-0 z-30 bg-bg/80 backdrop-blur-sm"
-          onClick={() => restore(id)}
+        <StaticBackdrop
+          onClick={() => {
+            playSound('restore')
+            restore(id)
+          }}
         />
         {frame}
       </>

@@ -2,6 +2,7 @@ import { TopBar } from './components/TopBar'
 import { StatusBar } from './components/StatusBar'
 import { WindowManager } from './components/WindowManager'
 import { RetroOverlay } from './components/RetroOverlay'
+import { StaticBackdrop } from './components/StaticBackdrop'
 
 export default function App() {
   return (
@@ -13,6 +14,11 @@ export default function App() {
               <div className="crt-barrel-v h-full min-h-0">
                 <div className="crt-barrel-h h-full min-h-0">
                   <div className="crt-monitor-screen relative flex h-full flex-col overflow-x-hidden text-text min-h-0">
+                    <StaticBackdrop
+                      className="absolute inset-0 z-[2]"
+                      darkBase={true}
+                      noiseOpacity={0.3}
+                    />
                     <RetroOverlay />
                     <TopBar />
                     <main className="relative z-10 flex-1 overflow-y-auto min-h-0">

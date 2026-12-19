@@ -1,4 +1,4 @@
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ROW_COUNT, WINDOWS } from '../data/layout'
 import { useWindowStore } from '../store/windowStore'
 import { Window } from './Window'
@@ -10,6 +10,7 @@ import { ProjectsWindow } from '../windows/ProjectsWindow'
 import { CertificationsWindow } from '../windows/CertificationsWindow'
 import { ExperienceWindow } from '../windows/ExperienceWindow'
 import { ContactWindow } from '../windows/ContactWindow'
+import { LabsWindow } from '../windows/LabsWindow'
 
 const CONTENT: Record<string, React.ComponentType> = {
   hero: HeroWindow,
@@ -19,6 +20,7 @@ const CONTENT: Record<string, React.ComponentType> = {
   certifications: CertificationsWindow,
   experience: ExperienceWindow,
   contact: ContactWindow,
+  labs: LabsWindow,
 }
 
 export function WindowManager() {
@@ -41,9 +43,18 @@ export function WindowManager() {
                 const status = statuses[w.id]
                 if (status === 'closed' || status === 'minimized') return null
                 return (
-                  <div
+                  <motion.div
                     key={w.id}
                     id={`window-${w.id}`}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.94,
+                      transition: { duration: 0.1, ease: 'easeIn' },
+                    }}
+                    transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
                     style={{ flexGrow: w.weight ?? 1, flexBasis: 0 }}
                     className="flex scroll-mt-20"
                   >
@@ -55,7 +66,7 @@ export function WindowManager() {
                     >
                       <Content />
                     </Window>
-                  </div>
+                  </motion.div>
                 )
               })}
             </AnimatePresence>

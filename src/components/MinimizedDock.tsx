@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { WINDOWS } from '../data/layout'
 import { useWindowStore } from '../store/windowStore'
+import { useSound } from '../audio/useSound'
 
 function useSlideshow(images: string[] | undefined, active: boolean) {
   const [index, setIndex] = useState(0)
@@ -22,17 +23,24 @@ function DockChip({ id, title }: { id: string; title: string }) {
   const [hovered, setHovered] = useState(false)
   const slideIndex = useSlideshow(meta?.previewImages, hovered)
   const images = meta?.previewImages ?? []
+  const playSound = useSound()
 
   return (
     <div
       className="relative"
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => {
+        playSound('hover')
+        setHovered(true)
+      }}
       onMouseLeave={() => setHovered(false)}
     >
       <button
         type="button"
-        onClick={() => restore(id)}
-        className="glass-panel px-3.5 py-1.5 text-xs text-text-dim transition-all duration-200 hover:border-accent hover:text-accent hover:shadow-[0_0_15px_rgba(88,224,127,0.3)]"
+        onClick={() => {
+          playSound('windowOpen')
+          restore(id)
+        }}
+        className="glass-panel px-3.5 py-1.5 text-xs text-text-dim transition-all duration-100 hover:border-accent hover:text-accent hover:shadow-[0_0_15px_rgba(88,224,127,0.3)] active:scale-95 cursor-pointer"
       >
         C:\&gt; {title}
       </button>

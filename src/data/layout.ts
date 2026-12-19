@@ -15,6 +15,8 @@ export const WINDOWS: WindowMeta[] = [
 
   { id: 'experience', title: 'experience.exe', row: 3, weight: 5 },
   { id: 'contact', title: 'lets_build.exe', row: 3, weight: 4 },
+
+  { id: 'labs', title: 'labs.exe', row: 4, weight: 1 },
 ]
 
 export const ROW_COUNT = Math.max(...WINDOWS.map((w) => w.row)) + 1

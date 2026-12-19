@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Mail } from 'lucide-react'
+import { useSound } from '../audio/useSound'
 
 const SOCIALS = [
   { label: 'GH', href: '#', name: 'GitHub' },
@@ -7,18 +8,25 @@ const SOCIALS = [
   { label: 'TW', href: '#', name: 'Twitter' },
 ]
 
-const WORDS = ['Joshua', 'a Developer', 'a Creator', 'a Problem Solver']
+const WORDS = ['Eishit', 'a Developer', 'a Cyber Enthusiast', 'a Problem Solver']
 
 export function HeroWindow() {
   const [text, setText] = useState('')
   const [wordIndex, setWordIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
+  const playSound = useSound()
+
+  useEffect(() => {
+    if (text && !isDeleting) {
+      playSound('typeTick')
+    }
+  }, [text, isDeleting, playSound])
 
   useEffect(() => {
     const currentWord = WORDS[wordIndex % WORDS.length]
 
     if (!isDeleting && text === currentWord) {
-      const pauseTimer = setTimeout(() => setIsDeleting(true), 1800)
+      const pauseTimer = setTimeout(() => setIsDeleting(true), 1200)
       return () => clearTimeout(pauseTimer)
     }
 
@@ -36,7 +44,7 @@ export function HeroWindow() {
             : currentWord.slice(0, prev.length + 1),
         )
       },
-      isDeleting ? 70 : 130,
+      isDeleting ? 45 : 85,
     )
 
     return () => clearTimeout(timer)

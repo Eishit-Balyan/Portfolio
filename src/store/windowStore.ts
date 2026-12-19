@@ -4,6 +4,10 @@ import type { WindowStatus } from '../types'
 
 interface WindowStore {
   statuses: Record<string, WindowStatus>
+  isContactOpen: boolean
+  openContact: () => void
+  closeContact: () => void
+  toggleContact: () => void
   close: (id: string) => void
   minimize: (id: string) => void
   maximize: (id: string) => void
@@ -19,6 +23,11 @@ const initialStatuses: Record<string, WindowStatus> = Object.fromEntries(
 
 export const useWindowStore = create<WindowStore>((set) => ({
   statuses: initialStatuses,
+  isContactOpen: false,
+
+  openContact: () => set({ isContactOpen: true }),
+  closeContact: () => set({ isContactOpen: false }),
+  toggleContact: () => set((s) => ({ isContactOpen: !s.isContactOpen })),
 
   close: (id) =>
     set((s) => ({ statuses: { ...s.statuses, [id]: 'closed' } })),
@@ -35,5 +44,5 @@ export const useWindowStore = create<WindowStore>((set) => ({
   reopen: (id) =>
     set((s) => ({ statuses: { ...s.statuses, [id]: 'open' } })),
 
-  resetAll: () => set({ statuses: initialStatuses }),
+  resetAll: () => set({ statuses: initialStatuses, isContactOpen: false }),
 }))

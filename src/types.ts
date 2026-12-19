@@ -16,3 +16,23 @@ export interface WindowMeta {
 export interface WindowRuntimeState {
   status: WindowStatus
 }
+
+export type LabPlatform = 'HTB' | 'THM' | 'PortSwigger' | 'Splunk' | 'HomeLab' | 'Other'
+export type LabDifficulty = 'Easy' | 'Medium' | 'Hard' | 'N/A'
+export type LabStatus = 'OK' | 'IN_PROGRESS'
+
+export interface Lab {
+  id: string
+  date: string // YYYY-MM
+  platform: LabPlatform
+  title: string
+  difficulty: LabDifficulty
+  status: LabStatus
+  skills: string[]
+  tools: string[]
+  summary: string
+  steps: string[]
+  lesson: string
+  url?: string
+}
+

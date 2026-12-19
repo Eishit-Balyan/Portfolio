@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useWindowStore } from '../store/windowStore'
+import { useSound } from '../audio/useSound'
+import { ContactPopup } from './ContactPopup'
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'home' },
@@ -8,6 +10,7 @@ const NAV_ITEMS = [
   { id: 'projects', label: 'projects' },
   { id: 'experience', label: 'experience' },
   { id: 'certifications', label: 'certifications' },
+  { id: 'labs', label: 'labs' },
   { id: 'contact', label: 'contact' },
 ]
 
@@ -21,19 +24,24 @@ const THEMES = [
 export function TopBar() {
   const reopen = useWindowStore((s) => s.reopen)
   const statuses = useWindowStore((s) => s.statuses)
+  const isContactOpen = useWindowStore((s) => s.isContactOpen)
+  const toggleContact = useWindowStore((s) => s.toggleContact)
   const [currentTheme, setCurrentTheme] = useState('green')
+  const playSound = useSound()
 
   const handleNavClick = (id: string) => {
+    playSound('click')
     reopen(id)
     setTimeout(() => {
       const el = document.getElementById(`window-${id}`)
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       }
-    }, 60)
+    }, 20)
   }
 
-  const handleThemeChange = (themeId: string) => {
+  const handleThemeChange = (themeId: string, index: number) => {
+    playSound('themeSwitch', { themeIndex: index })
     setCurrentTheme(themeId)
     document.documentElement.setAttribute('data-theme', themeId)
   }
@@ -57,11 +65,12 @@ export function TopBar() {
               <button
                 key={item.id}
                 type="button"
+                onMouseEnter={() => playSound('hover')}
                 onClick={() => handleNavClick(item.id)}
                 className={
                   isOpen
-                    ? 'border border-accent/60 bg-accent/15 px-3 py-1.5 text-accent shadow-[0_0_12px_-2px_var(--color-phosphor-glow)] transition-all duration-200 hover:bg-accent/25'
-                    : 'border border-border/40 bg-panel/40 px-3 py-1.5 transition-all duration-200 hover:border-accent/40 hover:text-accent hover:bg-accent/5'
+                    ? 'border border-accent/60 bg-accent/15 px-3 py-1.5 text-accent shadow-[0_0_12px_-2px_var(--color-phosphor-glow)] transition-all duration-100 hover:bg-accent/25 active:scale-95 cursor-pointer'
+                    : 'border border-border/40 bg-panel/40 px-3 py-1.5 transition-all duration-100 hover:border-accent/40 hover:text-accent hover:bg-accent/5 active:scale-95 cursor-pointer'
                 }
               >
                 [{String(i + 1).padStart(2, '0')}] {item.label}
@@ -74,29 +83,43 @@ export function TopBar() {
         <div className="flex items-center gap-2 shrink-0">
           <div className="hidden sm:flex items-center gap-1 border border-border/40 bg-panel/40 px-2 py-1 text-[10px] rounded">
             <span className="text-text-dim mr-1">CRT:</span>
-            {THEMES.map((t) => (
+            {THEMES.map((t, idx) => (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => handleThemeChange(t.id)}
+                onMouseEnter={() => playSound('hover')}
+                onClick={() => handleThemeChange(t.id, idx)}
                 title={`Switch to ${t.label} Phosphor`}
-                className={`h-3 w-3 rounded-full border transition-all ${
-                  currentTheme === t.id
+                className={`h-3 w-3 rounded-full border transition-all duration-75 cursor-pointer active:scale-90 ${currentTheme === t.id
                     ? 'border-text scale-125 shadow-[0_0_8px_currentColor]'
                     : 'border-transparent opacity-60 hover:opacity-100'
-                }`}
+                  }`}
                 style={{ backgroundColor: t.color, color: t.color }}
               />
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleNavClick('contact')}
-            className="border border-accent bg-accent/15 px-4 py-1.5 text-xs text-accent font-medium shadow-[0_0_15px_-3px_var(--color-phosphor-glow)] hover:bg-accent/30 transition-all duration-200"
-          >
-            [ CONTACT.ME ]
-          </button>
+          <div className="relative">
+            <button
+              type="button"
+              onMouseEnter={() => playSound('hover')}
+              onClick={() => {
+                playSound(isContactOpen ? 'windowClose' : 'windowOpen')
+                toggleContact()
+              }}
+              aria-label="Toggle contact details popup"
+              aria-expanded={isContactOpen}
+              className={`border px-4 py-1.5 text-xs font-medium shadow-[0_0_15px_-3px_var(--color-phosphor-glow)] transition-all duration-100 active:scale-95 cursor-pointer ${
+                isContactOpen
+                  ? 'border-accent bg-accent/30 text-accent font-bold ring-1 ring-accent'
+                  : 'border border-accent bg-accent/15 text-accent hover:bg-accent/30'
+              }`}
+            >
+              [ CONTACT.ME ]
+            </button>
+
+            <ContactPopup />
+          </div>
         </div>
       </div>
     </header>
