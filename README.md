@@ -28,8 +28,15 @@ All copy/data lives in `src/data/*.ts`, separate from layout/components:
 
 - `layout.ts` — which windows exist, which row they sit in, and their
   relative width (`weight`). Reorder or resize sections here.
-- `skills.ts`, `projects.ts`, `certifications.ts`, `experience.ts` — the
-  actual content.
+- `projects.ts`, `certifications.ts`, `experience.ts` — the actual content.
+- `technologies.ts` — the 20 technologies in the Skills showcase: category,
+  description, which row they scroll in, and `usedIn` links to your projects
+  and labs. Only link work that is true; an empty list shows "No linked work
+  yet." There are no proficiency ratings by design.
+- `technologyIcons.ts` — maps each technology id to its logo in
+  `public/icons/technologies/` (sources and licences in the README there).
+  Set `plate: true` for a logo whose brand colour is too dark for the
+  charcoal background.
 
 Each window's visual content is in `src/windows/*.tsx` — one file per
 section, no shared "God component."

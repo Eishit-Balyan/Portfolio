@@ -21,7 +21,7 @@ The application immerses users in an authentic **Cool-Retro-Term / IBM 3270 / VT
         ├── WindowManager (Declarative Row Tiling, Zustand Store Sync, Framer Motion)
         │     ├── HeroWindow (Typewriter Effect, Socials, CTA Buttons)
         │     ├── PortraitWindow (Code Card, Avatar Container)
-        │     ├── SkillsWindow (Tech Stack Badge Grid)
+        │     ├── SkillsWindow (TechShowcase: two counter-scrolling logo rows + details popup)
         │     ├── ProjectsWindow (Interactive Carousel, Tag Pills, Details)
         │     ├── CertificationsWindow (External Verification Links)
         │     ├── ExperienceWindow (Timeline Tree Node Layout)
@@ -112,6 +112,11 @@ src/
 │   ├── TopBar.tsx               # Top header, navigation buttons, theme picker, contact button
 │   ├── WindowManager.tsx        # Tiling layout grid manager & window renderer
 │   ├── Window.tsx               # Reusable window shell with titlebar & maximized state
+│   ├── TechShowcase.tsx         # Skills showcase container, status line, popup state
+│   ├── TechMarqueeRow.tsx       # One looping row (two duplicated tracks)
+│   ├── TechTile.tsx             # Logo + caption control
+│   ├── TechPopup.tsx            # Floating terminal-style details popup
+│   ├── useMarquee.ts            # Transform-based loop: easing, drag, wheel, focus reveal
 │   ├── WindowControls.tsx       # Minimize / Maximize / Close action buttons
 │   ├── MinimizedDock.tsx        # Bottom dock strip with image preview popups
 │   ├── RetroOverlay.tsx         # CRT boot sequence, scanlines, static grain, phosphor flicker
@@ -123,11 +128,12 @@ src/
 │   ├── projects.ts              # Portfolio project items & tech tags
 │   ├── experience.ts            # Work experience timeline data
 │   ├── certifications.ts        # Certifications data & external links
-│   └── skills.ts                # Technical skill badges
+│   ├── technologies.ts          # Showcase technologies, rows, descriptions, linked work
+│   └── technologyIcons.ts       # Technology id -> local SVG path map
 ├── windows/
 │   ├── HeroWindow.tsx           # Intro section with typewriter text & CTAs
 │   ├── PortraitWindow.tsx       # Developer portrait & TypeScript code snippet card
-│   ├── SkillsWindow.tsx         # Grid of skill badges
+│   ├── SkillsWindow.tsx         # Hosts the TechShowcase
 │   ├── ProjectsWindow.tsx       # Featured project showcase carousel
 │   ├── CertificationsWindow.tsx # Certifications list with external link targets
 │   ├── ExperienceWindow.tsx     # Work experience timeline tree node component

@@ -71,6 +71,201 @@ body {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* --- Tech showcase ----------------------------------------------------- */
+.tech-showcase {
+  --tech-logo: 34px;
+  --tech-slot: 84px;
+}
+@media (min-width: 640px) {
+  .tech-showcase {
+    --tech-logo: 40px;
+    --tech-slot: 100px;
+  }
+}
+.tech-showcase[data-size='lg'] {
+  --tech-logo: 44px;
+  --tech-slot: 108px;
+}
+@media (min-width: 640px) {
+  .tech-showcase[data-size='lg'] {
+    --tech-logo: 54px;
+    --tech-slot: 132px;
+  }
+}
+
+/* Dark inset panel with a minimal grid. */
+.tech-frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: rgba(11, 13, 12, 0.75);
+  background-image:
+    linear-gradient(to right, rgba(77, 158, 109, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 158, 109, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* `clip` (not `hidden`) so focusing a logo can never scroll the row natively;
+   the row only ever moves through its transform. */
+.tech-viewport {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  padding: 4px 0 6px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+.tech-viewport:active {
+  cursor: grabbing;
+}
+.tech-strip {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.tech-track {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech-track > li {
+  flex: none;
+}
+
+.tech-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: var(--tech-slot);
+  padding: 12px 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.tech-caption {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+}
+.tech-logo-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--tech-logo);
+  height: var(--tech-logo);
+}
+/* Brand colours too dark for the charcoal background sit on a light plate. */
+.tech-logo-box[data-plate] {
+  padding: 15%;
+  border-radius: 9px;
+  background: #e6eae7;
+}
+.tech-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: brightness(0.93);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.18s ease;
+}
+@media (hover: hover) {
+  .tech-tile:hover {
+    border-color: var(--color-border-strong);
+    background-color: rgba(24, 28, 26, 0.7);
+    color: var(--color-text);
+  }
+  .tech-tile:hover .tech-logo {
+    transform: scale(1.1);
+    filter: brightness(1.1) saturate(1.05);
+  }
+}
+.tech-tile:focus-visible,
+.tech-tile[data-active] {
+  outline: none;
+  border-color: rgba(77, 158, 109, 0.6);
+  background-color: rgba(77, 158, 109, 0.07);
+  color: var(--color-text);
+}
+.tech-tile:focus-visible .tech-logo,
+.tech-tile[data-active] .tech-logo {
+  transform: scale(1.1);
+  filter: brightness(1.1) saturate(1.05);
+}
+
+/* Fine ruler: tick marks over a hairline. */
+.tech-ruler {
+  height: 5px;
+  background:
+    linear-gradient(var(--color-border), var(--color-border)) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--color-border-strong) 0 1px, transparent 1px 8px);
+}
+
+.tech-popup {
+  position: fixed;
+  z-index: 80;
+  width: min(21rem, calc(100vw - 1.5rem));
+  overflow: hidden;
+  border: 1px solid rgba(77, 158, 109, 0.38);
+  border-radius: 6px;
+  background-color: rgba(14, 17, 16, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.75);
+  outline: none;
+}
+.tech-popup::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(77, 158, 109, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 158, 109, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000, transparent 60%);
+}
+.tech-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid rgba(77, 158, 109, 0.7);
+}
+.tech-corner-tl {
+  top: 4px;
+  left: 4px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.tech-corner-br {
+  right: 4px;
+  bottom: 4px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
 /* --- Accessibility --------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
