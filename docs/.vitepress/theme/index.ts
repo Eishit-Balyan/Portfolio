@@ -9,10 +9,12 @@ const Layout = {
     return () =>
       h(DefaultTheme.Layout, null, {
         'doc-before': () =>
-          h('a', { class: 'fn-mobile-back', href: '/', 'aria-label': 'Back to portfolio' }, [
+          h('a', { class: 'fn-mobile-back', href: '/docs/', 'aria-label': 'Back to all notes' }, [
             h('span', { 'aria-hidden': 'true' }, '‹'),
             'All notes',
           ]),
+        'nav-bar-content-after': () =>
+          h('a', { class: 'fn-portfolio-link', href: '/', 'aria-label': 'Return to portfolio' }, '← Portfolio'),
       })
   },
 }
