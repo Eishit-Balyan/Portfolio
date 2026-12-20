@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, BookOpen, Menu, RotateCcw, X } from 'lucide-react'
+import { ArrowUpRight, Menu, RotateCcw, X } from 'lucide-react'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
 import { openWindow } from '../lib/navigate'
@@ -8,6 +8,7 @@ import { ContactPopup } from './ContactPopup'
 import { Pixels } from './Pixels'
 import { EB_MARK } from '../data/pixelArt'
 import { ThemeSwitch } from './ThemeSwitch'
+import { WriteupsLauncher } from './WriteupsLauncher'
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'overview' },
@@ -70,14 +71,7 @@ export function TopBar() {
               <RotateCcw size={12} aria-hidden="true" /> reset
             </button>
           )}
-          <a href={WRITEUPS_URL} className="writeups-launcher" aria-label="Read My Writeups & Docs" onClick={() => playSound('windowOpen')}>
-            <span className="writeups-launcher__icon" aria-hidden="true"><BookOpen size={18} strokeWidth={1.8} /></span>
-            <span className="writeups-launcher__copy">
-              <span className="writeups-launcher__title">Read My Writeups &amp; Docs</span>
-              <span className="writeups-launcher__subtitle">Technical Notes <i>·</i> Project Docs <i>·</i> Manuals</span>
-            </span>
-            <span className="writeups-launcher__arrow" aria-hidden="true"><ArrowUpRight size={17} strokeWidth={2} /></span>
-          </a>
+          <WriteupsLauncher />
           <div className="relative">
             <button type="button" onMouseEnter={() => playSound('hover')} onClick={() => { playSound(isContactOpen ? 'windowClose' : 'windowOpen'); toggleContact() }} aria-label="Toggle contact details" aria-expanded={isContactOpen} className="btn btn-primary !py-1.5">
               contact
