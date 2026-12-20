@@ -16,6 +16,8 @@ const LINES: { text: string; ok?: boolean }[] = [
 const STEP_MS = 380
 
 function shouldBoot(): boolean {
+  // The terminal boot sequence is part of the desktop workstation, not the mobile site.
+  if (window.matchMedia('(max-width: 767px)').matches) return false
   try {
     if (sessionStorage.getItem(SEEN)) return false
   } catch {

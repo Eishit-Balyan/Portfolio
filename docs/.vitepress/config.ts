@@ -64,7 +64,6 @@ export default defineConfig({
           { text: 'Malware Sandbox', link: '/labs/malware-sandbox' },
         ],
       },
-      { text: '← Portfolio', link: '/', target: '_self' },
     ],
 
     sidebar: [
