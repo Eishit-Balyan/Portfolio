@@ -72,7 +72,7 @@ export function Window({ id, title, status, children }: Props) {
       className={
         isMaximized
           ? 'fixed inset-x-3 top-16 bottom-4 z-50 flex flex-col window-surface md:inset-x-8 md:top-20 md:bottom-8 lg:inset-x-12'
-          : 'relative flex h-full flex-1 flex-col window-surface'
+          : 'relative flex h-full min-w-0 flex-1 flex-col window-surface'
       }
     >
       <div

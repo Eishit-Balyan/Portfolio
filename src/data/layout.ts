@@ -7,7 +7,7 @@ export const WINDOWS: WindowMeta[] = [
   { id: 'hero', title: 'Overview', row: 0, weight: 5 },
   { id: 'portrait', title: 'About', row: 0, weight: 4 },
 
-  { id: 'skills', title: 'Skills', row: 1, weight: 1 },
+  { id: 'skills', title: 'Skills', row: 1, weight: 1, maxWidth: 860 },
 
   { id: 'projects', title: 'Projects', row: 2, weight: 5 },
   { id: 'certifications', title: 'Certifications', row: 2, weight: 4 },

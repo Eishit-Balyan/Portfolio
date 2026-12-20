@@ -46,7 +46,11 @@ export function WindowManager() {
                   <div
                     key={w.id}
                     id={`window-${w.id}`}
-                    style={{ flexGrow: w.weight ?? 1, flexBasis: 0 }}
+                    style={{
+                      flexGrow: w.weight ?? 1,
+                      flexBasis: 0,
+                      ...(w.maxWidth ? { maxWidth: w.maxWidth, marginInline: 'auto', width: '100%' } : {}),
+                    }}
                     className="flex min-w-0 md:min-w-[300px] lg:min-w-0 scroll-mt-20"
                   >
                     <Window id={w.id} title={w.title} status={status}>

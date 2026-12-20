@@ -73,6 +73,8 @@ body {
 
 /* --- Tech showcase ----------------------------------------------------- */
 .tech-showcase {
+  /* Size from the window, never from the scrolling strip inside it. */
+  contain: inline-size;
   --tech-logo: 34px;
   --tech-slot: 84px;
 }
@@ -105,27 +107,31 @@ body {
   background-size: 24px 24px;
 }
 
-/* `clip` (not `hidden`) so focusing a logo can never scroll the row natively;
-   the row only ever moves through its transform. */
+/* The viewport clips the strip so it can never widen its window. */
 .tech-viewport {
   position: relative;
+  max-width: 100%;
   overflow: hidden;
-  overflow: clip;
+  contain: layout paint;
   padding: 4px 0 6px;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
-.tech-viewport:active {
-  cursor: grabbing;
-}
+/* Two identical tracks; sliding by half the strip is exactly one track, so the
+   loop restarts invisibly. Rows with data-reverse run the other way. */
 .tech-strip {
   display: flex;
   width: max-content;
   will-change: transform;
+  animation: tech-scroll var(--tech-dur, 52s) linear infinite;
+}
+.tech-strip[data-reverse] {
+  animation-direction: reverse;
+}
+@keyframes tech-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 .tech-track {
   display: flex;
@@ -136,6 +142,45 @@ body {
 }
 .tech-track > li {
   flex: none;
+}
+
+/* Pause while the pointer is over a row, a logo has focus, a popup is open,
+   or the pause button is on. */
+.tech-showcase[data-paused] .tech-strip,
+.tech-viewport:focus-within .tech-strip {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .tech-viewport:hover .tech-strip {
+    animation-play-state: paused;
+  }
+}
+
+/* Touch screens: no animation. One copy of each logo in a row you swipe. */
+@media (hover: none), (pointer: coarse) {
+  .tech-viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+  .tech-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .tech-strip {
+    animation: none;
+  }
+  [data-dup] {
+    display: none;
+  }
+  .tech-pause-btn {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-strip {
+    animation: none;
+  }
 }
 
 .tech-tile {

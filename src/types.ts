@@ -9,6 +9,8 @@ export interface WindowMeta {
   row: number
   /** flex-grow weight relative to siblings in the same row (default 1) */
   weight?: number
+  /** cap the window width in px; the window is then centred in its row */
+  maxWidth?: number
   /** PNGs shown as a slideshow in the minimized-dock hover preview */
   previewImages?: string[]
 }

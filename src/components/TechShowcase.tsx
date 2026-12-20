@@ -5,7 +5,6 @@ import { TECHNOLOGIES, TECH_ROWS, getTechnology, type Technology } from '../data
 import { TechMarqueeRow } from './TechMarqueeRow'
 import { TechPopup, type PopupAnchor } from './TechPopup'
 import { TechTile } from './TechTile'
-import type { PauseReason } from './useMarquee'
 
 interface ActivePopup {
   tech: Technology
@@ -16,19 +15,12 @@ interface ActivePopup {
   large: boolean
 }
 
-const REASON_TEXT: Record<PauseReason, string> = {
-  hover: 'paused (pointer)',
-  focus: 'paused (keyboard)',
-  drag: 'dragging',
-}
-
 export function TechShowcase({ large = false }: { large?: boolean }) {
   const reduced = useReducedMotion()
   const [opened, setOpened] = useState<ActivePopup | null>(null)
   // Maximising or restoring the window moves every logo, so that closes the popup.
   const active = opened && opened.large === large ? opened : null
   const [userPaused, setUserPaused] = useState(false)
-  const [reasons, setReasons] = useState<Record<string, PauseReason | null>>({})
 
   const close = useCallback(() => setOpened(null), [])
 
@@ -50,32 +42,22 @@ export function TechShowcase({ large = false }: { large?: boolean }) {
     [large],
   )
 
-  const setReason = useCallback((rowId: string, reason: PauseReason | null) => {
-    setReasons((prev) => (prev[rowId] === reason ? prev : { ...prev, [rowId]: reason }))
-  }, [])
-
-  const current = Object.values(reasons)
-  const reasonNow: PauseReason | null = current.includes('drag')
-    ? 'drag'
-    : current.includes('focus')
-      ? 'focus'
-      : current.includes('hover')
-        ? 'hover'
-        : null
-
   let status: string
   let running = false
   if (reduced) status = 'auto-scroll off (reduced motion)'
   else if (active) status = 'paused (details open)'
   else if (userPaused) status = 'paused'
-  else if (reasonNow) status = REASON_TEXT[reasonNow]
   else {
     status = 'auto-scroll on'
     running = true
   }
 
   return (
-    <div className="tech-showcase flex flex-col gap-3" data-size={large ? 'lg' : undefined}>
+    <div
+      className="tech-showcase flex min-w-0 max-w-full flex-col gap-3"
+      data-size={large ? 'lg' : undefined}
+      data-paused={userPaused || active ? '' : undefined}
+    >
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs text-text-dim">Languages, frameworks and tools. Select a logo for details.</p>
         <span className="shrink-0 font-mono text-[11px] text-text-dim">{TECHNOLOGIES.length} technologies</span>
@@ -99,12 +81,9 @@ export function TechShowcase({ large = false }: { large?: boolean }) {
               {i > 0 && <div className="tech-ruler" aria-hidden="true" />}
               <TechMarqueeRow
                 row={row}
+                copies={large ? 3 : 2}
                 activeId={active?.tech.id ?? null}
-                paused={userPaused}
-                frozen={active !== null}
-                startAt={i === 0 ? 0 : 0.37}
                 onSelect={select}
-                onReasonChange={setReason}
               />
             </div>
           ))
@@ -123,7 +102,7 @@ export function TechShowcase({ large = false }: { large?: boolean }) {
               type="button"
               aria-pressed={userPaused}
               onClick={() => setUserPaused((p) => !p)}
-              className="flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              className="tech-pause-btn flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
             >
               {userPaused ? <Play size={10} aria-hidden="true" /> : <Pause size={10} aria-hidden="true" />}
               {userPaused ? 'play' : 'pause'}
