@@ -39,6 +39,7 @@
     <a class="fn-mobile-note" href="/docs/labs/sample-filing"><span class="fn-mobile-note-mark">SF</span><span><strong>Sample Filing</strong><small>Labs · Reference template</small></span><span class="fn-mobile-chevron">›</span></a>
   </div>
   <a class="fn-mobile-back-to-site" href="/">Return to portfolio ↗</a>
+</div>
 
 # Engineering Field Notes
 
@@ -68,4 +69,4 @@ This documentation space collects technical write-ups, architecture notes, and c
 - **Search** (`Ctrl+K` / `Cmd+K` or the top search bar) indexes all articles locally without external requests.
 - **Return to Portfolio** in the top navigation switches back to the dark workstation interface at `/`.
 
-</div>
+
