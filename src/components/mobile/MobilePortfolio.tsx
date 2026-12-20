@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Mail, X } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS, type Project } from '../../data/projects'
@@ -136,8 +136,8 @@ export function MobilePortfolio() {
           <p className="mobile-body-copy">For internships, collaboration or a technical conversation, reach out.</p>
           <a className="mobile-contact-email" href={`mailto:${CONTACT_INFO.email}`}><Mail size={18}/>{CONTACT_INFO.email}<ArrowUpRight size={16}/></a>
           <div className="mobile-social-links">
-            <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a>
-            <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a>
+            <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer"><ArrowUpRight size={15}/> GitHub</a>
+            <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer"><ArrowUpRight size={15}/> LinkedIn</a>
           </div>
         </section>
       </main>
