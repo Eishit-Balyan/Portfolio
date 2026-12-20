@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, X } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
@@ -10,6 +10,25 @@ import { OrganicCardSmall } from '../ui/organic-card-small'
 export function MobilePortfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [activeSection, setActiveSection] = useState('home')
+
+  useEffect(() => {
+    const sections = ['home', 'work', 'stack', 'experience', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+    if (!('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActiveSection(visible.target.id)
+      },
+      { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.2, 0.45, 0.7] },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   const jumpTo = (id: string) => {
     setActiveSection(id)
