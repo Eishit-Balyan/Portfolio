@@ -372,3 +372,272 @@ body {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Mobile notes-app experience
+   Desktop keeps the three-column documentation architecture; mobile becomes
+   a notes library + focused reading surface.
+   ========================================================================== */
+.fn-mobile-home { display:none; }
+.fn-portfolio-link { display:inline-flex; margin-left:12px; padding:5px 10px; border:1px solid rgba(47,107,76,.3); border-radius:5px; color:var(--vp-c-brand-1); background:rgba(47,107,76,.06); font: .78rem var(--vp-font-family-mono); text-decoration:none; }
+.fn-mobile-back { display:none; }
+
+@media (max-width: 767px) {
+  :root {
+    --vp-nav-height: 56px;
+    --vp-sidebar-width: min(86vw, 320px);
+  }
+  body {
+    background-color:#f7f6f1;
+    background-image:none;
+    overscroll-behavior-x:none;
+  }
+  .VPNavBar {
+    height:56px;
+    background:rgba(250,249,245,.96) !important;
+    border-bottom:1px solid #e5e0d5 !important;
+    box-shadow:0 2px 12px rgba(35,32,24,.035);
+  }
+  .VPNavBarTitle .title {
+    font-family:var(--fn-font-serif);
+    font-size:1.05rem;
+    font-weight:600;
+  }
+  .VPNavBar .content {
+    padding-right:12px;
+  }
+  .VPNavBarHamburger {
+    color:#365b43;
+  }
+  .VPNavBarSearch {
+    padding-right:6px;
+  }
+  .VPSidebar {
+    top:56px !important;
+    bottom:0 !important;
+    width:min(86vw,320px) !important;
+    padding:18px 14px calc(24px + env(safe-area-inset-bottom)) !important;
+    border-right:1px solid #e1dacb !important;
+    background:#f1eee6 !important;
+    box-shadow:14px 0 35px rgba(30,27,20,.08);
+  }
+  .VPSidebar.open {
+    box-shadow:14px 0 40px rgba(30,27,20,.13);
+  }
+  .VPSidebarItem.level-0 > .item > .text {
+    font-size:.68rem;
+  }
+  .VPContent {
+    padding-top:0 !important;
+  }
+  .VPDoc {
+    padding:0 0 44px !important;
+  }
+  .VPDoc .container {
+    padding:0 !important;
+  }
+  .VPDoc .content {
+    padding:0 19px !important;
+  }
+  .VPDoc .content-container {
+    max-width:none !important;
+  }
+  .VPDocAside {
+    display:none !important;
+  }
+  .fn-mobile-back {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin:18px 19px 0;
+    color:#42664b;
+    font-family:var(--vp-font-family-mono);
+    font-size:11px;
+    text-decoration:none;
+  }
+  .fn-mobile-back span {
+    font-size:20px;
+    line-height:1;
+  }
+  .vp-doc {
+    padding-bottom:24px;
+    font-size:15px;
+    line-height:1.78;
+  }
+  .vp-doc h1 {
+    margin-top:17px;
+    font-size:2rem;
+    line-height:1.13;
+  }
+  .vp-doc h2 {
+    margin-top:2rem;
+    padding-top:1.15rem;
+    font-size:1.4rem;
+  }
+  .vp-doc h3 { font-size:1.04rem; }
+  .vp-doc p { overflow-wrap:anywhere; }
+  .vp-doc pre {
+    max-width:calc(100vw - 38px);
+    overflow-x:auto;
+    border-radius:10px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .vp-doc div[class*='language-'] { border-radius:10px; }
+  .vp-doc table {
+    display:block;
+    max-width:100%;
+    overflow-x:auto;
+    white-space:nowrap;
+    -webkit-overflow-scrolling:touch;
+  }
+  .fn-article-meta {
+    margin:0.45rem 0 1.4rem;
+    padding-bottom:.9rem;
+  }
+  .fn-article-meta-row { font-size:.68rem; }
+  .fn-meta-tag { font-size:.64rem; }
+
+  /* Notes inbox shown instead of the desktop documentation landing page. */
+  .fn-mobile-home {
+    display:block;
+    min-height:calc(100svh - 56px);
+    padding:0 19px 36px;
+    color:#26251f;
+  }
+  .vp-doc > :not(.fn-mobile-home) { display:none !important; }
+  .fn-portfolio-link { margin-left:4px; padding:4px 7px; font-size:9px; }
+  .fn-mobile-home-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:17px 0 30px;
+  }
+  .fn-mobile-home-top a {
+    color:#376448;
+    font:11px var(--vp-font-family-mono);
+    text-decoration:none;
+  }
+  .fn-mobile-home-top > span {
+    color:#928b7e;
+    font:9px var(--vp-font-family-mono);
+    letter-spacing:.1em;
+  }
+  .fn-mobile-eyebrow {
+    margin:0 0 7px !important;
+    color:#6b806d !important;
+    font:9px var(--vp-font-family-mono) !important;
+    letter-spacing:.13em;
+  }
+  .fn-mobile-home h1 {
+    margin:0 !important;
+    color:#24241f;
+    font:500 42px/1.05 var(--fn-font-serif);
+    letter-spacing:-.04em;
+  }
+  .fn-mobile-intro {
+    max-width:33rem;
+    margin:10px 0 28px !important;
+    color:#777266 !important;
+    font-size:13px !important;
+    line-height:1.65 !important;
+  }
+  .fn-mobile-folder-heading {
+    display:flex;
+    justify-content:space-between;
+    margin:0 0 9px;
+    color:#999284;
+    font:9px var(--vp-font-family-mono);
+    letter-spacing:.13em;
+  }
+  .fn-mobile-folder {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:66px;
+    padding:10px 2px;
+    border-bottom:1px solid #e5dfd3;
+    color:#292820;
+    text-decoration:none;
+  }
+  .fn-mobile-folder-icon {
+    display:grid;
+    width:38px;
+    height:38px;
+    flex:0 0 38px;
+    place-items:center;
+    border-radius:11px;
+    background:#e7eadf;
+    color:#43684b;
+    font:18px var(--fn-font-serif);
+  }
+  .fn-mobile-folder > span:nth-child(2),
+  .fn-mobile-note > span:nth-child(2) {
+    display:flex;
+    min-width:0;
+    flex:1;
+    flex-direction:column;
+    gap:4px;
+  }
+  .fn-mobile-folder strong,
+  .fn-mobile-note strong {
+    overflow:hidden;
+    color:#302f28;
+    font-size:13px;
+    font-weight:600;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .fn-mobile-folder small,
+  .fn-mobile-note small {
+    overflow:hidden;
+    color:#8b8579;
+    font-size:10px;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .fn-mobile-folder-count {
+    color:#9a9488;
+    font:10px var(--vp-font-family-mono);
+  }
+  .fn-mobile-chevron { color:#a19b90; font-size:21px; }
+  .fn-mobile-recent-heading { margin-top:31px; }
+  .fn-mobile-note-list {
+    overflow:hidden;
+    border:1px solid #e5dfd3;
+    border-radius:13px;
+    background:#fbfaf6;
+  }
+  .fn-mobile-note {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:66px;
+    padding:10px 11px;
+    border-bottom:1px solid #eee9df;
+    color:inherit;
+    text-decoration:none;
+  }
+  .fn-mobile-note:last-child { border-bottom:0; }
+  .fn-mobile-note:active { background:#f0eee7; }
+  .fn-mobile-note-mark {
+    display:grid;
+    width:31px;
+    height:31px;
+    flex:0 0 31px;
+    place-items:center;
+    border-radius:9px;
+    background:#edf0e8;
+    color:#4b6b50;
+    font:9px var(--vp-font-family-mono);
+  }
+  .fn-mobile-back-to-site {
+    display:inline-flex;
+    margin-top:22px;
+    color:#47704f;
+    font:10px var(--vp-font-family-mono);
+    text-decoration:none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fn-mobile-folder,.fn-mobile-note { scroll-behavior:auto; }
+}
