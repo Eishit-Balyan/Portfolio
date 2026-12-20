@@ -379,7 +379,7 @@ body {
    a notes library + focused reading surface.
    ========================================================================== */
 .fn-mobile-home { display:none; }
-.fn-desktop-home { display:block; }
+.fn-portfolio-link { display:inline-flex; margin-left:12px; padding:5px 10px; border:1px solid rgba(47,107,76,.3); border-radius:5px; color:var(--vp-c-brand-1); background:rgba(47,107,76,.06); font: .78rem var(--vp-font-family-mono); text-decoration:none; }
 .fn-mobile-back { display:none; }
 
 @media (max-width: 767px) {
@@ -504,7 +504,8 @@ body {
     padding:0 19px 36px;
     color:#26251f;
   }
-  .fn-desktop-home { display:none; }
+  .vp-doc > :not(.fn-mobile-home) { display:none !important; }
+  .fn-portfolio-link { margin-left:4px; padding:4px 7px; font-size:9px; }
   .fn-mobile-home-top {
     display:flex;
     align-items:center;
