@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:docs": "vitepress dev docs",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vitepress build docs",
     "lint": "oxlint",
     "preview": "vite preview",
     "build:docs": "vitepress build docs"

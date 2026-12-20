@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Menu, RotateCcw, X } from 'lucide-react'
+import { ArrowUpRight, Menu, RotateCcw, X } from 'lucide-react'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
 import { openWindow } from '../lib/navigate'
@@ -8,6 +8,7 @@ import { ContactPopup } from './ContactPopup'
 import { Pixels } from './Pixels'
 import { EB_MARK } from '../data/pixelArt'
 import { ThemeSwitch } from './ThemeSwitch'
+import { WriteupsLauncher } from './WriteupsLauncher'
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'overview' },
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { id: 'certifications', label: 'credentials' },
   { id: 'terminal', label: 'terminal' },
 ]
+const WRITEUPS_URL = '/docs/'
 
 export function TopBar() {
   const resetAll = useWindowStore((s) => s.resetAll)
@@ -27,7 +29,6 @@ export function TopBar() {
   const toggleContact = useWindowStore((s) => s.toggleContact)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const playSound = useSound()
-
   const hasHiddenWindows = Object.values(statuses).some((s) => s === 'closed' || s === 'minimized')
 
   const handleNavClick = (id: string) => {
@@ -60,76 +61,34 @@ export function TopBar() {
           <Pixels rows={EB_MARK} className="h-[14px] w-auto text-accent" title={CONTACT_INFO.name} />
           <span className="font-mono text-xs text-text">eishit-os</span>
         </div>
-
         <nav aria-label="Primary navigation" className="hidden items-center md:flex">
           {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
         </nav>
-
         <div className="flex shrink-0 items-center gap-3">
           <ThemeSwitch />
-
           {hasHiddenWindows && (
-            <button
-              type="button"
-              onClick={() => {
-                playSound('restore')
-                resetAll()
-              }}
-              title="Restore all windows"
-              aria-label="Restore all windows"
-              className="btn hidden !px-2 !py-1.5 sm:inline-flex"
-            >
-              <RotateCcw size={12} aria-hidden="true" />
-              reset
+            <button type="button" onClick={() => { playSound('restore'); resetAll() }} title="Restore all windows" aria-label="Restore all windows" className="btn hidden !px-2 !py-1.5 sm:inline-flex">
+              <RotateCcw size={12} aria-hidden="true" /> reset
             </button>
           )}
-
+          <WriteupsLauncher />
           <div className="relative">
-            <button
-              type="button"
-              onMouseEnter={() => playSound('hover')}
-              onClick={() => {
-                playSound(isContactOpen ? 'windowClose' : 'windowOpen')
-                toggleContact()
-              }}
-              aria-label="Toggle contact details"
-              aria-expanded={isContactOpen}
-              className="btn btn-primary !py-1.5"
-            >
+            <button type="button" onMouseEnter={() => playSound('hover')} onClick={() => { playSound(isContactOpen ? 'windowClose' : 'windowOpen'); toggleContact() }} aria-label="Toggle contact details" aria-expanded={isContactOpen} className="btn btn-primary !py-1.5">
               contact
             </button>
             <ContactPopup />
           </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            className="btn !p-1.5 md:hidden"
-          >
+          <button type="button" onClick={() => setMobileMenuOpen((v) => !v)} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen} className="btn !p-1.5 md:hidden">
             {mobileMenuOpen ? <X size={14} /> : <Menu size={14} />}
           </button>
         </div>
       </div>
-
       {mobileMenuOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="flex flex-wrap gap-x-1 gap-y-1 border-t border-dashed border-border-strong bg-surface px-4 py-3 md:hidden"
-        >
+        <nav aria-label="Mobile navigation" className="flex flex-wrap gap-x-1 gap-y-1 border-t border-dashed border-border-strong bg-surface px-4 py-3 md:hidden">
           {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
+          <a href={WRITEUPS_URL} className="writeups-mobile-link">Read My Writeups &amp; Docs <ArrowUpRight size={12} /></a>
           {hasHiddenWindows && (
-            <button
-              type="button"
-              onClick={() => {
-                resetAll()
-                setMobileMenuOpen(false)
-              }}
-              className="cursor-pointer px-2 py-1 font-mono text-xs text-accent"
-            >
-              reset windows
-            </button>
+            <button type="button" onClick={() => { resetAll(); setMobileMenuOpen(false) }} className="cursor-pointer px-2 py-1 font-mono text-xs text-accent">reset windows</button>
           )}
         </nav>
       )}

@@ -10,10 +10,11 @@ overlays it fullscreen with larger type.
 ```
 npm install
 npm run dev       # http://localhost:5173
-npm run build     # outputs to /dist
+npm run dev:docs  # VitePress docs preview
+npm run build     # portfolio + docs, outputs to /dist
 ```
 
-## Drop in your own assets
+## Documentation\n\nThe notebook-themed VitePress site lives in `docs/` and is deployed at `/docs/` on the same domain as the portfolio. The floating **Read My Writeups & Docs** launcher links directly to `/docs/`. Write articles as Markdown under `docs/`; navigation, the left sidebar and the right-side article outline are configured in `docs/.vitepress/config.ts`.\n\n## Drop in your own assets
 
 - `public/fonts/Quera-Regular.woff2` (+ `.otf` fallback) — your Quera font
   file. Not on any CDN (personal-use license), so it has to be self-hosted.

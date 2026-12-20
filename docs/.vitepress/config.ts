@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'Joshua — Field Notes',
-  description: 'Engineering documentation, architecture notes, and security lab logs.',
+  title: 'Eishit Balyan — Field Notes',
+  description: 'Engineering documentation, architecture notes, and cybersecurity lab write-ups.',
   base: '/docs/',
   outDir: '../dist/docs',
   cleanUrls: true,
