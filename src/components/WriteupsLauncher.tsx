@@ -1,4 +1,5 @@
 import { useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import { useSound } from '../audio/useSound'
 
@@ -32,7 +33,7 @@ export function WriteupsLauncher() {
     '--writeups-origin-y': `${origin.y}px`,
   } as CSSProperties
 
-  return (
+  return createPortal(
     <>
       <a
         ref={anchorRef}
@@ -65,6 +66,7 @@ export function WriteupsLauncher() {
           }}
         />
       )}
-    </>
+    </>,
+    document.body,
   )
 }
