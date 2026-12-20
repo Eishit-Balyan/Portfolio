@@ -602,3 +602,21 @@ body {
 @media (prefers-reduced-motion:reduce) {
   .writeups-launcher { animation:none; opacity:1; transform:translateX(-50%); }
 }
+
+.writeups-reveal {
+  position: fixed;
+  z-index: 150;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--writeups-origin-x) var(--writeups-origin-y), rgba(255,255,255,.96), transparent 22rem),
+    #f5f2e8;
+  clip-path: circle(0 at var(--writeups-origin-x) var(--writeups-origin-y));
+  animation: writeups-circle-reveal .72s cubic-bezier(.22,.8,.2,1) forwards;
+}
+@keyframes writeups-circle-reveal {
+  to { clip-path: circle(150vmax at var(--writeups-origin-x) var(--writeups-origin-y)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .writeups-reveal { animation-duration: .01ms; }
+}
