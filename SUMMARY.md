@@ -1,4 +1,4 @@
-# Joshua Dev Portfolio — Technical Architecture & Effects Summary
+# Eishit Balyan Portfolio — Technical Architecture & Effects Summary
 
 ## Overview
 

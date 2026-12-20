@@ -1,4 +1,4 @@
-# Joshua Dev — Portfolio
+# Eishit Balyan — Portfolio
 
 Terminal/OS-style portfolio. Content sections are rendered as window
 "popups" in a tiling layout — closing one lets its row-siblings expand,

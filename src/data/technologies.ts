@@ -1,4 +1,3 @@
-import { LABS } from './labs'
 import { PROJECTS } from './projects'
 import type { TechId } from './technologyIcons'
 
@@ -11,10 +10,11 @@ import type { TechId } from './technologyIcons'
  * - `usedIn` links a technology to work you can point to. Only add an entry
  *   when it is true. An empty list is shown honestly as "no linked work yet".
  *     { kind: 'project', ref: <name in projects.ts> }
- *     { kind: 'lab',     ref: <id in labs.ts> }
- *     { kind: 'site',    note: <short text> }   // work that has no entry elsewhere
- *   Project and lab entries are looked up at render time, so titles stay in
- *   sync with their own data files.
+ *     { kind: 'work',    note: <short text> }   // internship or similar
+ *     { kind: 'site',    note: <short text> }   // this portfolio
+ *     { kind: 'listed',  note: <short text> }   // named on the resume, no project yet
+ *   Project entries are looked up at render time, so titles stay in sync with
+ *   projects.ts.
  * ============================================================================
  */
 
@@ -30,8 +30,9 @@ export type TechCategory =
 
 export type TechUsage =
   | { kind: 'project'; ref: string }
-  | { kind: 'lab'; ref: string }
+  | { kind: 'work'; note: string }
   | { kind: 'site'; note: string }
+  | { kind: 'listed'; note: string }
 
 export interface Technology {
   id: TechId
@@ -48,7 +49,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'language',
     description:
       'Compiled general-purpose language with direct control over memory. Used for systems software, game engines and performance-critical code.',
-    usedIn: [],
+    usedIn: [
+      { kind: 'listed', note: 'Listed under Technical Skills on my resume' },
+    ],
   },
   {
     id: 'java',
@@ -56,7 +59,10 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'language',
     description:
       'Statically typed, object-oriented language that runs on the JVM. Common in enterprise back ends and Android development.',
-    usedIn: [],
+    usedIn: [
+      { kind: 'project', ref: 'finance-manager' },
+      { kind: 'listed', note: 'Listed under Technical Skills on my resume' },
+    ],
   },
   {
     id: 'python',
@@ -64,7 +70,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'language',
     description:
       'Readable high-level language used for scripting, automation, web back ends, data work and security tooling.',
-    usedIn: [],
+    usedIn: [
+      { kind: 'project', ref: 'topicguesser' },
+    ],
   },
   {
     id: 'javascript',
@@ -72,7 +80,10 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'language',
     description:
       'The language of the browser, also used on servers. It drives page behaviour and interactivity.',
-    usedIn: [],
+    usedIn: [
+      { kind: 'project', ref: 'videosync' },
+      { kind: 'listed', note: 'Listed under Technical Skills on my resume' },
+    ],
   },
   {
     id: 'typescript',
@@ -81,8 +92,7 @@ export const TECHNOLOGIES: Technology[] = [
     description:
       'JavaScript with static types. Catches many mistakes at compile time and makes larger codebases easier to maintain.',
     usedIn: [
-      { kind: 'project', ref: 'Weatherly' },
-      { kind: 'site', note: 'This portfolio' },
+      { kind: 'site', note: 'This portfolio is written in TypeScript' },
     ],
   },
   {
@@ -92,8 +102,7 @@ export const TECHNOLOGIES: Technology[] = [
     description:
       'Component-based JavaScript library for building user interfaces out of small, reusable pieces.',
     usedIn: [
-      { kind: 'project', ref: 'Weatherly' },
-      { kind: 'site', note: 'This portfolio' },
+      { kind: 'site', note: 'This portfolio is built with React' },
     ],
   },
   {
@@ -102,7 +111,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'backend',
     description:
       'JavaScript runtime outside the browser. Used for servers, APIs, command-line tools and build tooling.',
-    usedIn: [{ kind: 'site', note: 'Build tooling for this portfolio (Vite, npm)' }],
+    usedIn: [
+      { kind: 'site', note: 'Build tooling for this portfolio (Vite, npm)' },
+    ],
   },
   {
     id: 'fastapi',
@@ -126,7 +137,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'mobile',
     description:
       "Google's UI toolkit for building mobile, web and desktop apps from a single Dart codebase.",
-    usedIn: [],
+    usedIn: [
+      { kind: 'listed', note: 'Listed under Technical Skills on my resume' },
+    ],
   },
   {
     id: 'postgresql',
@@ -142,7 +155,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'database',
     description:
       'Serverless SQL database stored in a single file. Used for local storage, prototypes and embedded applications.',
-    usedIn: [],
+    usedIn: [
+      { kind: 'project', ref: 'finance-manager' },
+    ],
   },
   {
     id: 'git',
@@ -150,7 +165,10 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'tooling',
     description:
       'Distributed version control system for tracking changes, branching and merging code.',
-    usedIn: [{ kind: 'site', note: 'Version history for this portfolio' }],
+    usedIn: [
+      { kind: 'site', note: 'Version history for this portfolio' },
+      { kind: 'listed', note: 'Listed under Technical Skills on my resume' },
+    ],
   },
   {
     id: 'github',
@@ -158,7 +176,10 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'tooling',
     description:
       'Hosts Git repositories and adds pull requests, code review and workflow automation on top.',
-    usedIn: [{ kind: 'site', note: 'Hosts the source of this portfolio' }],
+    usedIn: [
+      { kind: 'site', note: 'Hosts the source of this portfolio' },
+      { kind: 'listed', note: 'Listed under Technical Skills on my resume' },
+    ],
   },
   {
     id: 'linux',
@@ -166,7 +187,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'os',
     description:
       'Open-source operating-system kernel behind most servers and a large share of development and security environments.',
-    usedIn: [{ kind: 'lab', ref: 'lab-htb-linux-privesc' }],
+    usedIn: [
+      { kind: 'work', note: 'EduLinkUp internship, Linux-based lab environments' },
+    ],
   },
   {
     id: 'kalilinux',
@@ -182,10 +205,7 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'security',
     description:
       'Packet analyzer for capturing network traffic and inspecting it protocol by protocol.',
-    usedIn: [
-      { kind: 'lab', ref: 'lab-thm-zeek-traffic' },
-      { kind: 'lab', ref: 'lab-homelab-malware-sandbox' },
-    ],
+    usedIn: [],
   },
   {
     id: 'burpsuite',
@@ -194,8 +214,7 @@ export const TECHNOLOGIES: Technology[] = [
     description:
       'Web security testing toolkit built around an intercepting proxy for inspecting and modifying HTTP traffic.',
     usedIn: [
-      { kind: 'lab', ref: 'lab-portswigger-sqli-oast' },
-      { kind: 'lab', ref: 'lab-portswigger-ssrf-metadata' },
+      { kind: 'work', note: 'EduLinkUp internship, Linux-based lab environments' },
     ],
   },
   {
@@ -205,8 +224,7 @@ export const TECHNOLOGIES: Technology[] = [
     description:
       'Network scanner for discovering hosts, open ports and the services running on them.',
     usedIn: [
-      { kind: 'lab', ref: 'lab-kerberos-ad' },
-      { kind: 'lab', ref: 'lab-htb-linux-privesc' },
+      { kind: 'work', note: 'EduLinkUp internship, Linux-based lab environments' },
     ],
   },
   {
@@ -215,7 +233,9 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'security',
     description:
       'Penetration-testing framework for developing and running exploits against systems you are authorised to test.',
-    usedIn: [],
+    usedIn: [
+      { kind: 'work', note: 'EduLinkUp internship, Linux-based lab environments' },
+    ],
   },
 ]
 
@@ -285,15 +305,10 @@ export function resolveUsage(tech: Technology): ResolvedUsage[] {
   const out: ResolvedUsage[] = []
   for (const u of tech.usedIn) {
     if (u.kind === 'project') {
-      const p = PROJECTS.find((x) => x.name === u.ref)
-      if (p) out.push({ key: `project:${p.name}`, kind: 'project', label: p.name })
-    } else if (u.kind === 'lab') {
-      const l = LABS.find((x) => x.id === u.ref)
-      if (l) {
-        out.push({ key: `lab:${l.id}`, kind: 'lab', label: l.title, detail: `${l.platform} ${l.date}` })
-      }
+      const p = PROJECTS.find((x) => x.id === u.ref)
+      if (p) out.push({ key: `project:${p.id}`, kind: 'project', label: p.name, detail: p.tagline })
     } else {
-      out.push({ key: `site:${u.note}`, kind: 'site', label: u.note })
+      out.push({ key: `${u.kind}:${u.note}`, kind: u.kind, label: u.note })
     }
   }
   return out

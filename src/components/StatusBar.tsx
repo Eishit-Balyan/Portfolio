@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import { useAudioStore } from '../store/audioStore'
+import { CONTACT_INFO } from '../data/contact'
+import { Pixels } from './Pixels'
+import { EB_MARK } from '../data/pixelArt'
 
 export function StatusBar() {
   const [time, setTime] = useState(() => new Date())
@@ -16,10 +19,11 @@ export function StatusBar() {
   }, [])
 
   return (
-    <footer className="relative z-20 border-t border-border bg-bg px-4 py-3 text-xs text-text-dim sm:px-6">
+    <footer className="relative z-20 border-t border-border-strong bg-bg px-4 py-2 text-xs text-text-dim sm:px-6">
       <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
-          <span className="font-mono text-[11px]">
+          <Pixels rows={EB_MARK} className="h-[11px] w-auto text-accent" />
+          <span className="font-mono text-[11px] tabular-nums text-text">
             {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </span>
 
@@ -40,7 +44,7 @@ export function StatusBar() {
               onClick={toggle}
               aria-label={enabled ? 'Mute audio' : 'Enable audio'}
               aria-pressed={enabled}
-              className={`flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer ${
+              className={`flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer ${
                 enabled
                   ? 'border-accent/60 bg-accent/10 text-text'
                   : 'border-border bg-surface text-text-dim hover:text-text'
@@ -51,7 +55,7 @@ export function StatusBar() {
             </button>
 
             {showSlider && enabled && (
-              <div className="absolute bottom-full left-0 mb-2 flex items-center gap-2 rounded border border-border bg-surface-elevated px-3 py-2 shadow-lg">
+              <div className="absolute bottom-full left-0 mb-2 flex items-center gap-2 border border-border-strong bg-surface-elevated px-3 py-2 shadow-[3px_3px_0_0_rgba(0,0,0,0.6)]">
                 <span className="font-mono text-[10px] text-text-dim">Vol</span>
                 <input
                   type="range"
@@ -70,8 +74,11 @@ export function StatusBar() {
           </div>
         </div>
 
-        <span className="text-[11px] text-text-dim">
-          © {new Date().getFullYear()} Joshua Dev
+        <span className="font-mono text-[11px] text-text-dim">
+          © {new Date().getFullYear()} {CONTACT_INFO.name} ·{' '}
+          <a className="link" href={CONTACT_INFO.repo} target="_blank" rel="noopener noreferrer">
+            source
+          </a>
         </span>
       </div>
     </footer>

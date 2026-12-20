@@ -59,7 +59,7 @@ export function TechShowcase({ large = false }: { large?: boolean }) {
       data-paused={userPaused || active ? '' : undefined}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs text-text-dim">Languages, frameworks and tools. Select a logo for details.</p>
+        <p className="text-xs text-text-dim">Pick a logo. Each popup lists only work I can point to, so some say "no linked work yet".</p>
         <span className="shrink-0 font-mono text-[11px] text-text-dim">{TECHNOLOGIES.length} technologies</span>
       </div>
 

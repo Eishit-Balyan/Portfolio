@@ -1,16 +1,20 @@
 {
-  "name": "joshua-portfolio",
+  "name": "eishit-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "dev:docs": "vitepress dev docs",
-    "build": "tsc -b && vite build && vitepress build docs",
+    "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:docs": "vitepress build docs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "framer-motion": "^13.2.0",
     "lucide-react": "^1.42.0",
     "react": "^19.2.8",

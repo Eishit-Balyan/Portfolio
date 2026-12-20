@@ -2,20 +2,25 @@ import { useState } from 'react'
 import { Menu, RotateCcw, X } from 'lucide-react'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
+import { openWindow } from '../lib/navigate'
+import { CONTACT_INFO } from '../data/contact'
 import { ContactPopup } from './ContactPopup'
+import { Pixels } from './Pixels'
+import { EB_MARK } from '../data/pixelArt'
+import { ThemeSwitch } from './ThemeSwitch'
 
 const NAV_ITEMS = [
-  { id: 'hero', label: 'Overview' },
-  { id: 'portrait', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'labs', label: 'Labs' },
+  { id: 'hero', label: 'overview' },
+  { id: 'portrait', label: 'about' },
+  { id: 'skills', label: 'stack' },
+  { id: 'projects', label: 'projects' },
+  { id: 'experience', label: 'history' },
+  { id: 'security', label: 'security' },
+  { id: 'certifications', label: 'credentials' },
+  { id: 'terminal', label: 'terminal' },
 ]
 
 export function TopBar() {
-  const reopen = useWindowStore((s) => s.reopen)
   const resetAll = useWindowStore((s) => s.resetAll)
   const statuses = useWindowStore((s) => s.statuses)
   const isContactOpen = useWindowStore((s) => s.isContactOpen)
@@ -23,64 +28,46 @@ export function TopBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const playSound = useSound()
 
-  const hasHiddenWindows = Object.values(statuses).some(
-    (s) => s === 'closed' || s === 'minimized',
-  )
+  const hasHiddenWindows = Object.values(statuses).some((s) => s === 'closed' || s === 'minimized')
 
   const handleNavClick = (id: string) => {
     playSound('click')
-    reopen(id)
+    openWindow(id)
     setMobileMenuOpen(false)
-    setTimeout(() => {
-      const el = document.getElementById(`window-${id}`)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      }
-    }, 30)
+  }
+
+  const navBtn = (id: string, label: string) => {
+    const isOpen = statuses[id] === 'open' || statuses[id] === 'maximized'
+    return (
+      <button
+        key={id}
+        type="button"
+        onMouseEnter={() => playSound('hover')}
+        onClick={() => handleNavClick(id)}
+        className={`cursor-pointer px-2 py-1 font-mono text-xs transition-colors duration-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-dashed focus-visible:outline-accent ${
+          isOpen ? 'text-text hover:bg-accent hover:text-[var(--accent-ink)]' : 'text-text-dim/60 line-through decoration-border-strong hover:bg-accent hover:text-[var(--accent-ink)] hover:no-underline'
+        }`}
+      >
+        {label}
+      </button>
+    )
   }
 
   return (
-    <header className="sticky top-0 z-40 nav-surface">
-      <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        {/* Brand */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-          <span className="text-sm font-semibold tracking-tight text-text">
-            Joshua
-          </span>
-          <span className="hidden sm:inline font-mono text-[11px] text-text-dim">
-            / dev
-          </span>
+    <header className="sticky top-0 z-40 nav-surface border-b border-border-strong">
+      <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
+        <div className="flex shrink-0 items-center gap-2.5">
+          <Pixels rows={EB_MARK} className="h-[14px] w-auto text-accent" title={CONTACT_INFO.name} />
+          <span className="font-mono text-xs text-text">eishit-os</span>
         </div>
 
-        {/* Desktop & Tablet Navigation */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex flex-wrap items-center gap-1 text-xs"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isOpen =
-              statuses[item.id] === 'open' || statuses[item.id] === 'maximized'
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onMouseEnter={() => playSound('hover')}
-                onClick={() => handleNavClick(item.id)}
-                className={`rounded px-2.5 py-1.5 transition-colors duration-100 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
-                  isOpen
-                    ? 'bg-surface-elevated text-text border border-border-strong'
-                    : 'text-text-dim border border-transparent hover:text-text hover:bg-surface/60'
-                }`}
-              >
-                {item.label}
-              </button>
-            )
-          })}
+        <nav aria-label="Primary navigation" className="hidden items-center md:flex">
+          {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-3">
+          <ThemeSwitch />
+
           {hasHiddenWindows && (
             <button
               type="button"
@@ -90,10 +77,10 @@ export function TopBar() {
               }}
               title="Restore all windows"
               aria-label="Restore all windows"
-              className="hidden sm:flex items-center gap-1.5 rounded border border-border px-2.5 py-1.5 text-xs text-text-dim transition-colors hover:border-border-strong hover:text-text cursor-pointer"
+              className="btn hidden !px-2 !py-1.5 sm:inline-flex"
             >
-              <RotateCcw size={12} />
-              <span>Reset</span>
+              <RotateCcw size={12} aria-hidden="true" />
+              reset
             </button>
           )}
 
@@ -107,55 +94,31 @@ export function TopBar() {
               }}
               aria-label="Toggle contact details"
               aria-expanded={isContactOpen}
-              className={`rounded border px-3 py-1.5 text-xs font-medium transition-colors duration-100 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
-                isContactOpen
-                  ? 'border-accent bg-accent/15 text-text'
-                  : 'border-accent/60 bg-accent/10 text-text hover:bg-accent/20'
-              }`}
+              className="btn btn-primary !py-1.5"
             >
-              Contact
+              contact
             </button>
-
             <ContactPopup />
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="flex md:hidden h-8 w-8 items-center justify-center rounded border border-border bg-surface text-text-dim hover:text-text cursor-pointer"
+            className="btn !p-1.5 md:hidden"
           >
-            {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+            {mobileMenuOpen ? <X size={14} /> : <Menu size={14} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-border bg-surface px-4 py-3 flex flex-wrap gap-2"
+          className="flex flex-wrap gap-x-1 gap-y-1 border-t border-dashed border-border-strong bg-surface px-4 py-3 md:hidden"
         >
-          {NAV_ITEMS.map((item) => {
-            const isOpen =
-              statuses[item.id] === 'open' || statuses[item.id] === 'maximized'
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                className={`rounded px-3 py-1.5 text-xs transition-colors cursor-pointer ${
-                  isOpen
-                    ? 'bg-surface-elevated text-text border border-border-strong'
-                    : 'text-text-dim border border-border/60 hover:text-text'
-                }`}
-              >
-                {item.label}
-              </button>
-            )
-          })}
+          {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
           {hasHiddenWindows && (
             <button
               type="button"
@@ -163,10 +126,9 @@ export function TopBar() {
                 resetAll()
                 setMobileMenuOpen(false)
               }}
-              className="flex items-center gap-1 rounded border border-border px-3 py-1.5 text-xs text-text-dim hover:text-text cursor-pointer"
+              className="cursor-pointer px-2 py-1 font-mono text-xs text-accent"
             >
-              <RotateCcw size={12} />
-              <span>Reset windows</span>
+              reset windows
             </button>
           )}
         </nav>

@@ -2,11 +2,34 @@ export interface Certification {
   name: string
   issuer: string
   year: string
-  link: string
+  /** Add a verification link (Credly, issuer page) when you have one. */
+  link?: string
+}
+
+export interface LearningPath {
+  name: string
+  platform: string
+  status: 'ongoing'
+}
+
+export interface Achievement {
+  text: string
 }
 
 export const CERTIFICATIONS: Certification[] = [
-  { name: 'Meta Frontend Developer', issuer: 'Meta', year: '2024', link: '#' },
-  { name: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', year: '2023', link: '#' },
-  { name: 'MongoDB Associate', issuer: 'MongoDB', year: '2023', link: '#' },
+  { name: 'Cybersecurity Essentials', issuer: 'Cisco Networking Academy', year: '2024' },
+]
+
+export const LEARNING_PATHS: LearningPath[] = [
+  { name: 'SOC Level 1', platform: 'TryHackMe', status: 'ongoing' },
+  { name: 'OWASP Top 10', platform: 'TryHackMe', status: 'ongoing' },
+  { name: 'Linux Fundamentals', platform: 'TryHackMe', status: 'ongoing' },
+]
+
+export const ACHIEVEMENTS: Achievement[] = [
+  { text: 'Abstract selected for the IEEE SB JIIT 1st Research Forum publication booklet.' },
+  {
+    text: 'Finalist in the Climate Data Hackathon by EPAM India; selected for the presenting rounds at OSDHACK and Lumina Hackathon.',
+  },
+  { text: '1st prize, Football Competition, Induction Sports (Wish Town Campus).' },
 ]

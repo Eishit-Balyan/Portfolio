@@ -1,18 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'VT323', 'IBM Plex Mono', ui-monospace, monospace;
 
   --color-bg: #0b0d0c;
-  --color-surface: #121514;
-  --color-surface-elevated: #181c1a;
+  --color-surface: #111413;
+  --color-surface-elevated: #171b19;
   --color-border: #242a27;
-  --color-border-strong: #323a35;
+  --color-border-strong: #343d38;
   --color-accent: #4d9e6d;
   --color-accent-dim: #2e5940;
-  --color-text: #ededeb;
-  --color-text-dim: #8e9691;
+  --color-text: #ebece8;
+  --color-text-dim: #8c958f;
+  --color-warn: #c9953c;
+  --color-danger: #b5524a;
+}
+
+/* Text colour that sits on a solid accent fill. */
+:root {
+  --accent-ink: #07110b;
+}
+
+/* Three palettes. The accent is the only thing that changes. */
+html[data-theme='amber'] {
+  --color-accent: #cf9a3f;
+  --color-accent-dim: #6d4f1f;
+  --accent-ink: #140d03;
+}
+html[data-theme='ice'] {
+  --color-accent: #5fb0d4;
+  --color-accent-dim: #2f5b70;
+  --accent-ink: #04121a;
 }
 
 /* --- Base ------------------------------------------------------------ */
@@ -54,14 +74,234 @@ body {
 /* --- Window & Navigation Surfaces ------------------------------------ */
 .window-surface {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.15s ease;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+  box-shadow: 5px 5px 0 0 rgba(0, 0, 0, 0.6);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+/* The focused window gets an accent edge and a tinted shadow; the rest recede. */
+.window-surface[data-focused] {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border-strong));
+  box-shadow: 5px 5px 0 0 color-mix(in srgb, var(--color-accent) 22%, #000);
 }
 
-.window-surface:hover {
-  border-color: var(--color-border-strong);
+.titlebar {
+  display: flex;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-dim);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.titlebar[data-focused] {
+  color: var(--color-text);
+}
+.titlebar-stripes {
+  height: 12px;
+  flex: 1;
+  opacity: 0;
+  background: repeating-linear-gradient(to bottom, var(--color-accent-dim) 0 1px, transparent 1px 3px);
+  transition: opacity 0.15s ease;
+}
+.titlebar[data-focused] .titlebar-stripes {
+  opacity: 1;
+}
+.window-status {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 12px;
+  border-top: 1px dashed var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-dim);
+}
+
+/* --- Small parts used across windows --------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 2px;
+  background-color: var(--color-surface-elevated);
+  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.6);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+.btn:hover {
+  border-color: var(--color-accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.6);
+}
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 0 transparent;
+}
+.btn:focus-visible {
+  outline: 1px dashed var(--color-accent);
+  outline-offset: 3px;
+}
+.btn-primary {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 86%, #fff);
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 2px;
+  color: var(--color-text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* "// label ------" heading used inside windows */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.section-label::before {
+  content: '//';
+  color: var(--color-accent);
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 14px;
+  row-gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.kv dt {
+  color: var(--color-accent);
+}
+.kv dd {
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.link {
+  color: var(--color-text);
+  text-decoration: underline dotted var(--color-text-dim);
+  text-underline-offset: 3px;
+  transition: color 0.12s ease;
+}
+.link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.cursor-block {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.85em;
+  margin-left: 0.12em;
+  background-color: var(--color-accent);
+  vertical-align: baseline;
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-block {
+    animation: none;
+  }
+}
+
+/* Desktop shortcuts */
+.desk-icon {
+  display: flex;
+  width: 80px;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (min-width: 640px) {
+  .desk-icon {
+    width: 88px;
+  }
+}
+.desk-icon-tile {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.6);
+  color: var(--color-accent);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+.desk-icon-label {
+  padding: 1px 5px;
+  background-color: rgba(11, 13, 12, 0.85);
+}
+.desk-icon:hover .desk-icon-tile,
+.desk-icon:focus-visible .desk-icon-tile {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.6);
+  border-color: var(--color-accent);
+}
+.desk-icon:hover .desk-icon-label,
+.desk-icon:focus-visible .desk-icon-label {
+  background-color: var(--color-accent);
+  color: var(--accent-ink);
+}
+.desk-icon:focus-visible {
+  outline: 1px dashed var(--color-accent);
+  outline-offset: 2px;
 }
 
 .nav-surface {
@@ -99,11 +339,11 @@ body {
 .tech-frame {
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: 2px;
   background-color: rgba(11, 13, 12, 0.75);
   background-image:
-    linear-gradient(to right, rgba(77, 158, 109, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(77, 158, 109, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-accent) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 5%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -191,7 +431,7 @@ body {
   width: var(--tech-slot);
   padding: 12px 6px 9px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 2px;
   background: transparent;
   color: var(--color-text-dim);
   cursor: pointer;
@@ -220,7 +460,7 @@ body {
 /* Brand colours too dark for the charcoal background sit on a light plate. */
 .tech-logo-box[data-plate] {
   padding: 15%;
-  border-radius: 9px;
+  border-radius: 3px;
   background: #e6eae7;
 }
 .tech-logo {
@@ -248,8 +488,8 @@ body {
 .tech-tile:focus-visible,
 .tech-tile[data-active] {
   outline: none;
-  border-color: rgba(77, 158, 109, 0.6);
-  background-color: rgba(77, 158, 109, 0.07);
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
   color: var(--color-text);
 }
 .tech-tile:focus-visible .tech-logo,
@@ -271,12 +511,12 @@ body {
   z-index: 80;
   width: min(21rem, calc(100vw - 1.5rem));
   overflow: hidden;
-  border: 1px solid rgba(77, 158, 109, 0.38);
-  border-radius: 6px;
-  background-color: rgba(14, 17, 16, 0.9);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 38%, transparent);
+  border-radius: 3px;
+  background-color: rgba(14, 17, 16, 0.92);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.75);
+  box-shadow: 5px 5px 0 0 rgba(0, 0, 0, 0.6);
   outline: none;
 }
 .tech-popup::before {
@@ -285,8 +525,8 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(77, 158, 109, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(77, 158, 109, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-accent) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 6%, transparent) 1px, transparent 1px);
   background-size: 16px 16px;
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent 60%);
   mask-image: linear-gradient(to bottom, #000, transparent 60%);
@@ -296,7 +536,7 @@ body {
   width: 8px;
   height: 8px;
   pointer-events: none;
-  border: 0 solid rgba(77, 158, 109, 0.7);
+  border: 0 solid color-mix(in srgb, var(--color-accent) 70%, transparent);
 }
 .tech-corner-tl {
   top: 4px;

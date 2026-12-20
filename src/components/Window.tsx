@@ -4,6 +4,7 @@ import { WindowControls } from './WindowControls'
 import { StaticBackdrop } from './StaticBackdrop'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
+import { WINDOWS } from '../data/layout'
 import type { WindowStatus } from '../types'
 
 interface Props {
@@ -11,6 +12,8 @@ interface Props {
   title: string
   status: WindowStatus
   children: ReactNode
+  /** short line for the strip along the bottom edge */
+  statusText?: string
 }
 
 function useIsDesktop() {
@@ -28,7 +31,7 @@ function useIsDesktop() {
   return isDesktop
 }
 
-export function Window({ id, title, status, children }: Props) {
+export function Window({ id, title, status, children, statusText }: Props) {
   const close = useWindowStore((s) => s.close)
   const minimize = useWindowStore((s) => s.minimize)
   const maximize = useWindowStore((s) => s.maximize)
@@ -39,6 +42,7 @@ export function Window({ id, title, status, children }: Props) {
     return idx === -1 ? 10 : 10 + idx
   })
   const layoutVersion = useWindowStore((s) => s.layoutVersion)
+  const focused = useWindowStore((s) => s.zOrder[s.zOrder.length - 1] === id)
 
   const playSound = useSound()
   const dragControls = useDragControls()
@@ -66,7 +70,13 @@ export function Window({ id, title, status, children }: Props) {
           ? { opacity: 0 }
           : { opacity: 0, scale: 0.97, transition: { duration: 0.1 } }
       }
-      transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+      transition={{
+        duration: 0.15,
+        ease: [0.16, 1, 0.3, 1],
+        // windows settle one after another instead of all at once
+        delay: prefersReducedMotion ? 0 : Math.max(0, WINDOWS.findIndex((w) => w.id === id)) * 0.045,
+      }}
+      data-focused={focused ? '' : undefined}
       onPointerDown={() => focus(id)}
       style={{ zIndex: isMaximized ? 50 : zIndex }}
       className={
@@ -83,11 +93,15 @@ export function Window({ id, title, status, children }: Props) {
           }
         }}
         onDoubleClick={() => (isMaximized ? restore(id) : maximize(id))}
-        className={`flex shrink-0 items-center justify-between border-b border-border bg-surface-elevated/60 px-4 py-2.5 select-none rounded-t-[7px] ${
-          canDrag ? 'cursor-grab active:cursor-grabbing' : ''
-        }`}
+        data-focused={focused ? '' : undefined}
+        className={`titlebar ${canDrag ? 'cursor-grab active:cursor-grabbing' : ''}`}
       >
-        <span className="truncate text-xs font-medium text-text-dim">{title}</span>
+        <span
+          aria-hidden="true"
+          className={`size-2 shrink-0 ${focused ? 'bg-accent' : 'border border-text-dim'}`}
+        />
+        <span className="truncate">{title}</span>
+        <span className="titlebar-stripes" aria-hidden="true" />
         <WindowControls
           isMaximized={isMaximized}
           onMinimize={() => minimize(id)}
@@ -100,11 +114,17 @@ export function Window({ id, title, status, children }: Props) {
         className={
           isMaximized
             ? 'flex-1 overflow-auto p-5 sm:p-8 lg:p-10'
-            : 'flex-1 overflow-auto p-5 sm:p-6'
+            : 'flex-1 overflow-auto p-4 sm:p-5'
         }
       >
         {children}
       </div>
+
+      {statusText && (
+        <div className="window-status">
+          <span>{statusText}</span>
+        </div>
+      )}
     </motion.div>
   )
 

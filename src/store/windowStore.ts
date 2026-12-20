@@ -24,7 +24,8 @@ const initialStatuses: Record<string, WindowStatus> = Object.fromEntries(
   WINDOWS.map((w) => [w.id, 'open' as WindowStatus]),
 )
 
-const initialOrder: string[] = WINDOWS.map((w) => w.id)
+// Reversed so the first window (overview) starts focused.
+const initialOrder: string[] = WINDOWS.map((w) => w.id).reverse()
 
 export const useWindowStore = create<WindowStore>((set) => ({
   statuses: initialStatuses,

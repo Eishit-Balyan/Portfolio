@@ -1,92 +1,86 @@
-import { ArrowRight, ExternalLink, Mail } from 'lucide-react'
-import { useWindowStore } from '../store/windowStore'
-import { useSound } from '../audio/useSound'
+import { ArrowRight, Download } from 'lucide-react'
 import { CONTACT_INFO } from '../data/contact'
+import { RESUME_SKILLS } from '../data/skills'
+import { openWindow } from '../lib/navigate'
+import { useSound } from '../audio/useSound'
+import { Pixels } from '../components/Pixels'
+import { EB_MARK } from '../data/pixelArt'
+
+const SWATCHES = ['bg-surface-elevated', 'bg-border-strong', 'bg-text-dim', 'bg-accent-dim', 'bg-accent', 'bg-text']
 
 export function HeroWindow() {
-  const reopen = useWindowStore((s) => s.reopen)
-  const openContact = useWindowStore((s) => s.openContact)
   const playSound = useSound()
-
-  const handleViewProjects = () => {
-    playSound('click')
-    reopen('projects')
-    setTimeout(() => {
-      const el = document.getElementById('window-projects')
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      }
-    }, 30)
-  }
+  const langs = RESUME_SKILLS[0].items.map((l) => (l === 'JavaScript' ? 'JS' : l)).join(' · ')
 
   return (
-    <div className="flex h-full flex-col justify-between gap-6">
-      <div className="space-y-3">
-        <p className="font-mono text-xs text-accent">Software Developer</p>
-        <h1 className="text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-          Joshua
-        </h1>
-        <p className="max-w-md text-sm leading-relaxed text-text-dim">
-          Frontend and full-stack developer working with TypeScript and React,
-          alongside hands-on cybersecurity lab practice.
-        </p>
+    <div className="flex h-full flex-col gap-5">
+      <p className="font-mono text-xs text-text-dim">
+        <span className="text-accent">guest@eishit-os</span>:~$ whoami
+      </p>
+
+      <h1 className="font-display text-[60px] leading-[0.86] text-text sm:text-[88px]">
+        Eishit
+        <br />
+        Balyan
+        <span className="cursor-block" aria-hidden="true" />
+      </h1>
+
+      <p className="max-w-md text-[15px] leading-relaxed text-text-dim">
+        B.Tech CSE student at JIIT Noida, learning offensive and defensive security the slow way: in
+        labs, on purpose. I also build Android apps and the odd browser tool.
+      </p>
+
+      <div className="flex items-start gap-4 border-y border-dashed border-border-strong py-3.5">
+        <Pixels rows={EB_MARK} className="mt-0.5 hidden h-[52px] w-auto shrink-0 text-accent sm:block" />
+        <dl className="kv min-w-0 flex-1">
+          <dt>study</dt>
+          <dd>B.Tech CSE · JIIT Noida · class of 2028</dd>
+          <dt>focus</dt>
+          <dd>cybersecurity, android</dd>
+          <dt>langs</dt>
+          <dd>{langs}</dd>
+          <dt>status</dt>
+          <dd className="flex items-center gap-2">
+            <span aria-hidden="true" className="size-1.5 bg-accent" />
+            {CONTACT_INFO.status}
+          </dd>
+        </dl>
+      </div>
+      <div className="-mt-3 flex gap-1" aria-hidden="true">
+        {SWATCHES.map((c) => (
+          <span key={c} className={`h-2 w-5 border border-black/40 ${c}`} />
+        ))}
       </div>
 
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleViewProjects}
-            className="inline-flex items-center gap-1.5 rounded border border-accent/60 bg-accent/10 px-3.5 py-2 text-xs font-medium text-text transition-colors hover:bg-accent/20 cursor-pointer"
-          >
-            <span>View projects</span>
-            <ArrowRight size={13} className="text-accent" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              playSound('windowOpen')
-              openContact()
-            }}
-            className="rounded border border-border bg-surface-elevated/60 px-3.5 py-2 text-xs font-medium text-text-dim transition-colors hover:border-border-strong hover:text-text cursor-pointer"
-          >
-            Get in touch
-          </button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs text-text-dim">
-          <a
-            href={CONTACT_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playSound('click')}
-            className="inline-flex items-center gap-1 hover:text-text transition-colors"
-          >
-            <span>GitHub</span>
-            <ExternalLink size={11} />
-          </a>
-          <span className="text-border-strong">·</span>
-          <a
-            href={CONTACT_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playSound('click')}
-            className="inline-flex items-center gap-1 hover:text-text transition-colors"
-          >
-            <span>LinkedIn</span>
-            <ExternalLink size={11} />
-          </a>
-          <span className="text-border-strong">·</span>
-          <a
-            href={`mailto:${CONTACT_INFO.email}`}
-            onClick={() => playSound('click')}
-            className="inline-flex items-center gap-1 hover:text-text transition-colors"
-          >
-            <Mail size={11} />
-            <span>Email</span>
-          </a>
-        </div>
+      <div className="mt-auto flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            playSound('click')
+            openWindow('projects')
+          }}
+        >
+          view projects <ArrowRight size={13} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            playSound('windowOpen')
+            openWindow('terminal')
+          }}
+        >
+          open terminal
+        </button>
+        <a
+          className="btn"
+          href={CONTACT_INFO.resume}
+          download="Eishit_Balyan_Resume.pdf"
+          onClick={() => playSound('click')}
+        >
+          <Download size={13} aria-hidden="true" /> resume.pdf
+        </a>
       </div>
     </div>
   )

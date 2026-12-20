@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Mail, Phone, Copy, Check, ExternalLink, X, Send } from 'lucide-react'
+import { Mail, Copy, Check, ExternalLink, X, Send } from 'lucide-react'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
 import { CONTACT_INFO } from '../data/contact'
@@ -12,7 +12,6 @@ export function ContactPopup() {
   const prefersReducedMotion = useReducedMotion()
 
   const [copiedEmail, setCopiedEmail] = useState(false)
-  const [copiedPhone, setCopiedPhone] = useState(false)
 
   useEffect(() => {
     if (!isOpen) return
@@ -29,18 +28,13 @@ export function ContactPopup() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, close, playSound])
 
-  const copyToClipboard = (text: string, type: 'email' | 'phone') => {
+  const copyEmail = () => {
     playSound('click')
     if (navigator?.clipboard?.writeText) {
-      void navigator.clipboard.writeText(text)
+      void navigator.clipboard.writeText(CONTACT_INFO.email)
     }
-    if (type === 'email') {
-      setCopiedEmail(true)
-      setTimeout(() => setCopiedEmail(false), 2000)
-    } else {
-      setCopiedPhone(true)
-      setTimeout(() => setCopiedPhone(false), 2000)
-    }
+    setCopiedEmail(true)
+    setTimeout(() => setCopiedEmail(false), 2000)
   }
 
   return (
@@ -91,7 +85,7 @@ export function ContactPopup() {
             <div className="mb-3 flex items-center justify-between rounded border border-border bg-surface-elevated/60 px-3 py-1.5 font-mono text-[11px]">
               <span className="flex items-center gap-2 text-accent">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                Available
+                {CONTACT_INFO.status}
               </span>
               <span className="text-text-dim">{CONTACT_INFO.location}</span>
             </div>
@@ -107,7 +101,7 @@ export function ContactPopup() {
               </p>
               <div className="flex items-center gap-2">
                 <a
-                  href={`mailto:${CONTACT_INFO.email}?subject=Inquiry%20via%20Portfolio`}
+                  href={`mailto:${CONTACT_INFO.email}?subject=Hello%20from%20your%20portfolio`}
                   onClick={() => playSound('click')}
                   className="flex-1 flex items-center justify-center gap-1.5 rounded border border-accent/60 bg-accent/10 py-1.5 text-xs font-medium text-text transition-colors hover:bg-accent/20"
                 >
@@ -116,48 +110,10 @@ export function ContactPopup() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => copyToClipboard(CONTACT_INFO.email, 'email')}
+                  onClick={() => copyEmail()}
                   className="flex items-center gap-1 rounded border border-border bg-surface px-2.5 py-1.5 font-mono text-[11px] text-text-dim transition-colors hover:border-border-strong hover:text-text cursor-pointer"
                 >
                   {copiedEmail ? (
-                    <>
-                      <Check size={12} className="text-accent" />
-                      <span className="text-accent">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={12} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Phone */}
-            <div className="mb-3 rounded border border-border bg-surface-elevated/40 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-text-dim mb-1">
-                <Phone size={12} className="text-accent" />
-                <span>Phone</span>
-              </div>
-              <p className="font-mono text-xs text-text truncate select-all mb-2.5">
-                {CONTACT_INFO.phone}
-              </p>
-              <div className="flex items-center gap-2">
-                <a
-                  href={`tel:${CONTACT_INFO.phone.replace(/[^+\d]/g, '')}`}
-                  onClick={() => playSound('click')}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded border border-border bg-surface py-1.5 text-xs font-medium text-text-dim transition-colors hover:border-border-strong hover:text-text"
-                >
-                  <Phone size={12} />
-                  Call
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(CONTACT_INFO.phone, 'phone')}
-                  className="flex items-center gap-1 rounded border border-border bg-surface px-2.5 py-1.5 font-mono text-[11px] text-text-dim transition-colors hover:border-border-strong hover:text-text cursor-pointer"
-                >
-                  {copiedPhone ? (
                     <>
                       <Check size={12} className="text-accent" />
                       <span className="text-accent">Copied</span>

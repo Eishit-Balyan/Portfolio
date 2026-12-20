@@ -1,126 +1,75 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { PROJECTS } from '../data/projects'
 import { useSound } from '../audio/useSound'
 
+/** A tiny file-explorer: pick a project on the left, read its README on the right. */
 export function ProjectsWindow() {
-  const [index, setIndex] = useState(0)
-  const [showDetails, setShowDetails] = useState(false)
-  const [imgError, setImgError] = useState<Record<string, boolean>>({})
+  const [selected, setSelected] = useState(PROJECTS[0].id)
   const playSound = useSound()
-
-  const project = PROJECTS[index]
-  const hasMultiple = PROJECTS.length > 1
-  const hasLiveLink = Boolean(project.link && project.link !== '#')
+  const project = PROJECTS.find((p) => p.id === selected) ?? PROJECTS[0]
 
   return (
-    <div className="flex h-full flex-col gap-4">
-      <div className="relative aspect-video w-full overflow-hidden rounded border border-border bg-surface-elevated">
-        {!imgError[project.name] ? (
-          <img
-            src={project.image}
-            alt={`${project.name} preview`}
-            loading="lazy"
-            onError={() => setImgError((prev) => ({ ...prev, [project.name]: true }))}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-4 text-center">
-            <span className="text-sm font-medium text-text">{project.name}</span>
-            <span className="font-mono text-[11px] text-text-dim">
-              {project.tags.join(' · ')}
+    <div className="grid h-full gap-4 md:grid-cols-[190px_1fr]">
+      <ul aria-label="Projects" className="flex flex-col gap-1 md:border-r md:border-dashed md:border-border-strong md:pr-3">
+        {PROJECTS.map((p) => {
+          const on = p.id === selected
+          return (
+            <li key={p.id}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  playSound('click')
+                  setSelected(p.id)
+                }}
+                className={`w-full cursor-pointer border-l-2 px-2.5 py-2 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-dashed focus-visible:outline-accent ${
+                  on
+                    ? 'border-accent bg-accent/10 text-text'
+                    : 'border-transparent text-text-dim hover:bg-surface-elevated hover:text-text'
+                }`}
+              >
+                <span className="block font-mono text-xs">{on ? '▸' : '▹'} {p.id}/</span>
+                <span className="mt-0.5 block pl-3.5 text-[11px] text-text-dim">{p.tagline}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+
+      <article key={project.id} className="min-w-0">
+        <p className="font-mono text-[10px] text-text-dim">{project.id}/README.md</p>
+        <h3 className="mt-1 text-lg font-semibold leading-snug text-text">{project.name}</h3>
+
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {project.stack.map((t) => (
+            <span key={t} className="tag">
+              {t}
             </span>
-          </div>
-        )}
-      </div>
-
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-semibold text-text">{project.name}</h3>
-          <span className="font-mono text-[11px] text-text-dim">
-            {String(index + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-          </span>
+          ))}
         </div>
-        <p className="text-sm leading-relaxed text-text-dim">{project.description}</p>
-      </div>
 
-      <div className="flex flex-wrap gap-1.5">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded border border-border bg-surface-elevated/40 px-2 py-0.5 font-mono text-[11px] text-text-dim"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
+        <ul className="mt-4 flex flex-col gap-2 text-[13px] leading-relaxed text-text-dim">
+          {project.points.map((pt) => (
+            <li key={pt} className="flex gap-2.5">
+              <span aria-hidden="true" className="select-none font-mono text-accent">
+                -
+              </span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
 
-      {showDetails && (
-        <div className="rounded border border-border bg-surface-elevated/50 p-3 text-xs space-y-2">
-          <p className="text-text-dim leading-relaxed">
-            Built with <span className="text-text">{project.tags.join(', ')}</span>.
-          </p>
-          {hasLiveLink ? (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playSound('click')}
-              className="inline-flex items-center gap-1.5 text-accent hover:underline"
-            >
-              <span>Open project</span>
-              <ExternalLink size={12} />
+        <p className="mt-4 border-t border-dashed border-border-strong pt-3 font-mono text-[11px] text-text-dim">
+          {project.link ? (
+            <a className="link inline-flex items-center gap-1.5" href={project.link} target="_blank" rel="noopener noreferrer">
+              source <ExternalLink size={11} aria-hidden="true" />
             </a>
           ) : (
-            <p className="font-mono text-[11px] text-text-dim">
-              Repository link not yet published.
-            </p>
+            'source: not published yet'
           )}
-        </div>
-      )}
-
-      <div className="mt-auto flex items-center justify-between pt-2 border-t border-border">
-        <button
-          type="button"
-          onClick={() => {
-            playSound('click')
-            setShowDetails((v) => !v)
-          }}
-          aria-expanded={showDetails}
-          className="rounded border border-border bg-surface-elevated/60 px-3 py-1.5 text-xs font-medium text-text transition-colors hover:border-accent/60 cursor-pointer"
-        >
-          {showDetails ? 'Hide details' : 'View details'}
-        </button>
-
-        {hasMultiple && (
-          <div className="flex items-center gap-1.5 text-text-dim">
-            <button
-              type="button"
-              aria-label="Previous project"
-              onClick={() => {
-                playSound('click')
-                setShowDetails(false)
-                setIndex((i) => (i - 1 + PROJECTS.length) % PROJECTS.length)
-              }}
-              className="flex h-7 w-7 items-center justify-center rounded border border-border hover:border-border-strong hover:text-text cursor-pointer"
-            >
-              <ChevronLeft size={15} />
-            </button>
-            <button
-              type="button"
-              aria-label="Next project"
-              onClick={() => {
-                playSound('click')
-                setShowDetails(false)
-                setIndex((i) => (i + 1) % PROJECTS.length)
-              }}
-              className="flex h-7 w-7 items-center justify-center rounded border border-border hover:border-border-strong hover:text-text cursor-pointer"
-            >
-              <ChevronRight size={15} />
-            </button>
-          </div>
-        )}
-      </div>
+        </p>
+      </article>
     </div>
   )
 }

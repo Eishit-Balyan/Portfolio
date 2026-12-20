@@ -10,7 +10,11 @@ import { ProjectsWindow } from '../windows/ProjectsWindow'
 import { CertificationsWindow } from '../windows/CertificationsWindow'
 import { ExperienceWindow } from '../windows/ExperienceWindow'
 import { ContactWindow } from '../windows/ContactWindow'
-import { LabsWindow } from '../windows/LabsWindow'
+import { SecurityWindow } from '../windows/SecurityWindow'
+import { TerminalWindow } from '../windows/TerminalWindow'
+import { DesktopIcons } from './DesktopIcons'
+import { PROJECTS } from '../data/projects'
+import { EXPERIENCE } from '../data/experience'
 
 const CONTENT: Record<string, React.ComponentType> = {
   hero: HeroWindow,
@@ -20,14 +24,28 @@ const CONTENT: Record<string, React.ComponentType> = {
   certifications: CertificationsWindow,
   experience: ExperienceWindow,
   contact: ContactWindow,
-  labs: LabsWindow,
+  security: SecurityWindow,
+  terminal: TerminalWindow,
+}
+
+const STATUS: Record<string, string> = {
+  hero: 'guest session',
+  portrait: '1 file',
+  skills: 'hover to pause · click a logo',
+  projects: `${PROJECTS.length} items`,
+  experience: `${EXPERIENCE.length} entries`,
+  terminal: 'type help',
+  security: 'lab environments only',
+  certifications: 'verified entries only',
+  contact: 'utf-8',
 }
 
 export function WindowManager() {
   const statuses = useWindowStore((s) => s.statuses)
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-4 px-4 py-6 sm:px-6 lg:gap-5 lg:py-8">
+    <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-4 px-4 py-5 sm:px-6 lg:gap-5 lg:py-6">
+      <DesktopIcons />
       {Array.from({ length: ROW_COUNT }, (_, row) => {
         const rowWindows = WINDOWS.filter((w) => w.row === row)
         const visible = rowWindows.filter(
@@ -53,7 +71,7 @@ export function WindowManager() {
                     }}
                     className="flex min-w-0 md:min-w-[300px] lg:min-w-0 scroll-mt-20"
                   >
-                    <Window id={w.id} title={w.title} status={status}>
+                    <Window id={w.id} title={w.title} status={status} statusText={STATUS[w.id]}>
                       <Content />
                     </Window>
                   </div>

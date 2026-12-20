@@ -1,4 +1,3 @@
-import { Minus, Square, X } from 'lucide-react'
 import { useSound } from '../audio/useSound'
 
 interface Props {
@@ -9,16 +8,13 @@ interface Props {
 }
 
 const baseBtn =
-  'flex h-6 w-6 items-center justify-center rounded border border-transparent text-text-dim transition-colors duration-100 cursor-pointer hover:bg-white/5 hover:text-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent'
+  'grid size-[18px] cursor-pointer place-items-center border border-border-strong bg-surface font-mono text-[11px] leading-none text-text-dim transition-colors duration-100 hover:border-accent hover:text-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-dashed focus-visible:outline-accent'
 
 export function WindowControls({ onMinimize, onMaximize, onClose, isMaximized }: Props) {
   const playSound = useSound()
 
   return (
-    <div
-      className="flex items-center gap-1"
-      onPointerDown={(e) => e.stopPropagation()}
-    >
+    <div className="flex items-center gap-1" onPointerDown={(e) => e.stopPropagation()}>
       <button
         type="button"
         aria-label="Minimize window"
@@ -30,7 +26,7 @@ export function WindowControls({ onMinimize, onMaximize, onClose, isMaximized }:
           onMinimize()
         }}
       >
-        <Minus size={13} strokeWidth={2} />
+        <span aria-hidden="true">_</span>
       </button>
       <button
         type="button"
@@ -43,20 +39,20 @@ export function WindowControls({ onMinimize, onMaximize, onClose, isMaximized }:
           onMaximize()
         }}
       >
-        <Square size={11} strokeWidth={2} />
+        <span aria-hidden="true">{isMaximized ? '❐' : '□'}</span>
       </button>
       <button
         type="button"
         aria-label="Close window"
         title="Close"
-        className={`${baseBtn} hover:text-red-400 hover:bg-red-500/10`}
+        className={`${baseBtn} hover:border-danger hover:bg-danger/20`}
         onClick={(e) => {
           e.stopPropagation()
           playSound('windowClose')
           onClose()
         }}
       >
-        <X size={13} strokeWidth={2} />
+        <span aria-hidden="true">×</span>
       </button>
     </div>
   )
