@@ -504,7 +504,6 @@ body {
     padding:0 19px 36px;
     color:#26251f;
   }
-  .vp-doc > :not(.fn-mobile-home) { display:none !important; }
   .fn-portfolio-link { margin-left:4px; padding:4px 7px; font-size:9px; }
   .fn-mobile-home-top {
     display:flex;
