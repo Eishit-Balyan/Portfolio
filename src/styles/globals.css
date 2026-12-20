@@ -620,3 +620,34 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .writeups-reveal { animation-duration: .01ms; }
 }
+
+/* Organic small card (mobile portfolio) */
+.organic-card-placeholder {
+  position: relative;
+  overflow: hidden;
+  color: #1d3325;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,.65), transparent 28%),
+    linear-gradient(135deg, #dfe8dc 0%, #c8d6c7 52%, #e9e4d8 100%);
+}
+.organic-card-placeholder::before,
+.organic-card-placeholder::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(35,76,49,.22);
+  border-radius: 50%;
+  width: 190px;
+  height: 190px;
+  right: -48px;
+  top: -62px;
+}
+.organic-card-placeholder::after { width: 140px; height: 140px; right: -22px; top: -36px; }
+.organic-card-placeholder__mark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: .9;
+  letter-spacing: -.05em;
+  color: rgba(31,66,43,.8);
+}
