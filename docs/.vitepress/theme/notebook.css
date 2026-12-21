@@ -774,3 +774,63 @@ body {
 .vp-doc div[class*='language-'] {
   animation: none !important;
 }
+
+
+/* Daily log actions: practical links, not dashboard-style controls. */
+.fn-daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 1.15rem 0 2rem;
+}
+
+.fn-daily-primary,
+.fn-daily-secondary {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 5px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  text-decoration: none !important;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.fn-daily-primary {
+  border-color: #2f6b4c;
+  background: #2f6b4c;
+  color: #fffdf7 !important;
+}
+
+.fn-daily-primary:hover {
+  border-color: #24543b;
+  background: #24543b;
+}
+
+.fn-daily-secondary {
+  background: rgba(255, 255, 255, .45);
+  color: var(--vp-c-text-2) !important;
+}
+
+.fn-daily-secondary:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1) !important;
+}
+
+@media (max-width: 767px) {
+  .fn-daily-actions {
+    align-items: stretch;
+  }
+  .fn-daily-primary,
+  .fn-daily-secondary {
+    width: 100%;
+    min-height: 42px;
+    justify-content: center;
+  }
+}
