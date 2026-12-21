@@ -2368,28 +2368,7 @@ body {
   box-shadow: 0 5px 18px rgba(0, 0, 0, .24);
   font: 600 8px/1 var(--font-mono);
   letter-spacing: .075em;
-  animation: dossier-writeups-notice-lifecycle 5.8s ease-in-out both;
   will-change: opacity, transform;
-}
-
-@keyframes dossier-writeups-notice-lifecycle {
-  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(.97); }
-  7% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  91% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 0; transform: translate3d(0, -7px, 0) scale(.97); }
-}
-
-.dossier-writeups-notification > svg {
-  flex: 0 0 auto;
-  color: #ffffff;
-}
-
-.dossier-writeups-notification-tag {
-  margin-left: 3px;
-  padding-left: 8px;
-  border-left: 1px solid rgba(255, 255, 255, .22);
-  color: #aab4aa;
-  font-size: 7px;
 }
 
 .dossier-featured-resume {
@@ -2445,16 +2424,6 @@ body {
     transition: none !important;
   }
 
-  .dossier-writeups-notification {
-    animation-duration: 5.2s;
-  }
-
-  @keyframes dossier-writeups-notice-lifecycle {
-    0% { opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% { opacity: 0; }
-  }
 }
 
 /* Desktop animated circuit traces sit above the grain layer and below all windows. */
