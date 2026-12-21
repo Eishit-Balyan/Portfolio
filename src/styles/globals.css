@@ -1897,75 +1897,70 @@ body {
 }
 
 
-/* File extraction: a selected folder is pulled from the stack into a focused
-   document surface. The record stays in this overlay instead of extending
-   the page beneath the remaining folder tabs. */
-.dossier-pull-overlay {
-  position: fixed;
-  z-index: 130;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
-  background: rgba(2, 5, 3, .78);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-}
 
-.dossier-pull-sheet {
-  display: flex;
-  width: min(100%, 560px);
-  max-height: min(86svh, 760px);
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #718e73;
-  border-radius: 8px;
-  background: #101712;
-  box-shadow: 0 26px 80px rgba(0, 0, 0, .58), 0 0 0 1px rgba(159, 202, 158, .07);
-  transform-origin: center top;
-}
-
-.dossier-pull-folder {
+/* ==========================================================================
+   Inline pull-up dossier document
+   The selected folder becomes an attached record panel in normal page flow.
+   No modal, backdrop, blur, body lock, or separate-page treatment.
+   ========================================================================== */
+.dossier-inline-document {
   position: relative;
-  z-index: 2;
+  z-index: 4;
+  width: 100%;
+  overflow: hidden;
+  margin: 8px 0 0;
+  border: 1px solid #789979;
+  border-radius: 7px;
+  background:
+    linear-gradient(rgba(141, 169, 139, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(141, 169, 139, .028) 1px, transparent 1px),
+    #101712;
+  background-size: 18px 18px;
+  box-shadow: 0 17px 34px rgba(0, 0, 0, .27), inset 0 1px 0 rgba(220, 238, 216, .04);
+  will-change: height, transform;
+}
+
+.dossier-inline-file-tab {
+  position: relative;
   display: flex;
-  min-height: 54px;
-  flex: 0 0 auto;
+  width: min(82%, 360px);
+  min-height: 43px;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid #718e73;
+  margin: 0 0 0 4%;
+  padding: 8px 11px;
+  border: 1px solid #789979;
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
   background: linear-gradient(180deg, #263a2a, #19271d);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+  color: #f0f5ed;
+  box-shadow: 0 -5px 16px rgba(0, 0, 0, .12);
 }
 
-.dossier-pull-folder .dossier-tab-number {
+.dossier-inline-file-tab .dossier-tab-number {
   color: #b2d2ad;
-  font-size: 10px;
+  font-size: 9px;
 }
 
-.dossier-pull-folder > strong {
+.dossier-inline-file-tab > strong {
   min-width: 0;
   flex: 1;
   color: #f0f5ed;
-  font: 500 13px var(--font-mono);
+  font: 500 11px var(--font-mono);
   letter-spacing: .015em;
 }
 
-.dossier-pull-folder .dossier-tab-code {
+.dossier-inline-file-tab .dossier-tab-code {
   color: #a6c9a4;
-  font: 7px var(--font-mono);
+  font: 6px var(--font-mono);
   letter-spacing: .08em;
 }
 
-.dossier-pull-folder > button {
+.dossier-inline-file-tab > button {
   display: grid;
-  width: 31px;
-  height: 31px;
-  flex: 0 0 31px;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
   place-items: center;
   border: 1px solid rgba(182, 214, 179, .28);
   border-radius: 50%;
@@ -1974,46 +1969,35 @@ body {
   cursor: pointer;
 }
 
-.dossier-pulled-paper {
-  width: 100%;
-  min-height: 0;
-  flex: 1 1 auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-  margin: 0;
-  padding: 17px 15px 15px;
-  border: 0;
+.dossier-inline-paper {
+  position: relative;
+  padding: 16px 14px 14px;
   border-top: 1px solid rgba(159, 202, 158, .17);
-  border-radius: 0;
-  box-shadow: none;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
+  background: rgba(13, 20, 15, .96);
 }
 
-.dossier-pulled-paper .dossier-panel-content {
+.dossier-inline-paper .dossier-panel-content {
   width: 100%;
 }
 
-.dossier-pull-bottom {
+.dossier-inline-footer {
   display: flex;
-  min-height: 37px;
-  flex: 0 0 auto;
+  min-height: 34px;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 12px;
+  padding: 6px 11px;
   border-top: 1px solid rgba(159, 202, 158, .19);
-  background: #0c120e;
+  background: #0b110d;
 }
 
-.dossier-pull-bottom > span {
-  color: #708472;
+.dossier-inline-footer > span {
+  color: #718574;
   font: 6px var(--font-mono);
   letter-spacing: .08em;
 }
 
-.dossier-pull-bottom > button {
+.dossier-inline-footer > button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2026,19 +2010,20 @@ body {
   cursor: pointer;
 }
 
+@media (min-width: 560px) and (max-width: 767px) {
+  .dossier-inline-document { margin-top: 10px; }
+  .dossier-inline-file-tab { min-height: 46px; margin-left: 5%; padding-inline: 14px; }
+  .dossier-inline-paper { padding: 21px 20px 17px; }
+}
+
 @media (max-width: 350px) {
-  .dossier-pull-overlay { padding-inline: 7px; }
-  .dossier-pull-folder { gap: 8px; padding-inline: 9px; }
-  .dossier-pull-folder > strong { font-size: 11px; }
-  .dossier-pull-folder .dossier-tab-code { font-size: 6px; }
-  .dossier-pulled-paper { padding-inline: 11px; }
-  .dossier-pull-bottom > span { font-size: 5px; }
+  .dossier-inline-file-tab { width: 90%; gap: 8px; padding-inline: 8px; }
+  .dossier-inline-file-tab > strong { font-size: 10px; }
+  .dossier-inline-file-tab .dossier-tab-code { font-size: 5px; }
+  .dossier-inline-paper { padding-inline: 11px; }
+  .dossier-inline-footer > span { font-size: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dossier-pull-overlay,
-  .dossier-pull-sheet,
-  .dossier-pull-folder {
-    transition: none !important;
-  }
+  .dossier-inline-document { will-change: auto; }
 }
