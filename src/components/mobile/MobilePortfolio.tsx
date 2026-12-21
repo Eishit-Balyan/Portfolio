@@ -243,6 +243,7 @@ export function MobilePortfolio() {
           initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="dossier-profile-tab"><span>000</span><strong>IDENTITY RECORD</strong><small>PRIMARY FILE</small></div>
           <div className="dossier-profile-content">
             <div className="dossier-profile-photo">
