@@ -10,18 +10,23 @@ const field =
 export function ContactWindow() {
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const playSound = useSound()
 
   const href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
     subject.trim() || 'Hello from your portfolio',
   )}&body=${encodeURIComponent(message)}`
 
-  const copy = () => {
+  const copy = async () => {
     playSound('click')
-    if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(CONTACT_INFO.email)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1800)
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access unavailable')
+      await navigator.clipboard.writeText(CONTACT_INFO.email)
+      setCopyStatus('copied')
+    } catch {
+      setCopyStatus('failed')
+    }
+    window.setTimeout(() => setCopyStatus('idle'), 2200)
   }
 
   return (
@@ -32,12 +37,12 @@ export function ContactWindow() {
           <span className="min-w-0 truncate text-text select-all">{CONTACT_INFO.email}</span>
           <button
             type="button"
-            onClick={copy}
-            aria-label="Copy email address"
+            onClick={() => { void copy() }}
+            aria-label={copyStatus === 'copied' ? 'Email copied' : copyStatus === 'failed' ? 'Copy unavailable' : 'Copy email address'}
             className="flex shrink-0 cursor-pointer items-center gap-1 text-text-dim transition-colors hover:text-text"
           >
-            {copied ? <Check size={12} className="text-accent" /> : <Copy size={12} />}
-            {copied ? 'copied' : 'copy'}
+            {copyStatus === 'copied' ? <Check size={12} className="text-accent" /> : <Copy size={12} />}
+            {copyStatus === 'copied' ? 'copied' : copyStatus === 'failed' ? 'copy unavailable' : 'copy'}
           </button>
         </div>
 

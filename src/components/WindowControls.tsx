@@ -14,7 +14,7 @@ export function WindowControls({ onMinimize, onMaximize, onClose, isMaximized }:
   const playSound = useSound()
 
   return (
-    <div className="flex items-center gap-1" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="flex items-center gap-1" onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>
       <button
         type="button"
         aria-label="Minimize window"

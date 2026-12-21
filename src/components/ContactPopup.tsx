@@ -11,7 +11,7 @@ export function ContactPopup() {
   const playSound = useSound()
   const prefersReducedMotion = useReducedMotion()
 
-  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
     if (!isOpen) return
@@ -28,13 +28,16 @@ export function ContactPopup() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, close, playSound])
 
-  const copyEmail = () => {
+  const copyEmail = async () => {
     playSound('click')
-    if (navigator?.clipboard?.writeText) {
-      void navigator.clipboard.writeText(CONTACT_INFO.email)
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access unavailable')
+      await navigator.clipboard.writeText(CONTACT_INFO.email)
+      setCopyStatus('copied')
+    } catch {
+      setCopyStatus('failed')
     }
-    setCopiedEmail(true)
-    setTimeout(() => setCopiedEmail(false), 2000)
+    window.setTimeout(() => setCopyStatus('idle'), 2200)
   }
 
   return (
@@ -110,13 +113,19 @@ export function ContactPopup() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => copyEmail()}
+                  aria-label={copyStatus === 'copied' ? 'Email copied' : copyStatus === 'failed' ? 'Copy unavailable' : 'Copy email address'}
+                  onClick={() => { void copyEmail() }}
                   className="flex items-center gap-1 rounded border border-border bg-surface px-2.5 py-1.5 font-mono text-[11px] text-text-dim transition-colors hover:border-border-strong hover:text-text cursor-pointer"
                 >
-                  {copiedEmail ? (
+                  {copyStatus === 'copied' ? (
                     <>
                       <Check size={12} className="text-accent" />
                       <span className="text-accent">Copied</span>
+                    </>
+                  ) : copyStatus === 'failed' ? (
+                    <>
+                      <Copy size={12} />
+                      <span>Copy unavailable</span>
                     </>
                   ) : (
                     <>

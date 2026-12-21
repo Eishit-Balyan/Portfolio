@@ -59,15 +59,15 @@ export function TopBar() {
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <div className="flex shrink-0 items-center gap-2.5">
           <Pixels rows={EB_MARK} className="h-[14px] w-auto text-accent" title={CONTACT_INFO.name} />
-          <span className="font-mono text-xs text-text">eishit-os</span>
+          <span className="font-mono text-xs text-text">{CONTACT_INFO.name}</span>
         </div>
-        <nav aria-label="Primary navigation" className="hidden items-center md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
           {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
         </nav>
         <div className="flex shrink-0 items-center gap-3">
           <ThemeSwitch />
           {hasHiddenWindows && (
-            <button type="button" onClick={() => { playSound('restore'); resetAll() }} title="Restore all windows" aria-label="Restore all windows" className="btn hidden !px-2 !py-1.5 sm:inline-flex">
+            <button type="button" onClick={() => { playSound('restore'); resetAll() }} title="Restore all windows" aria-label="Restore all windows" className="btn hidden !px-2 !py-1.5 lg:inline-flex">
               <RotateCcw size={12} aria-hidden="true" /> reset
             </button>
           )}
@@ -78,13 +78,13 @@ export function TopBar() {
             </button>
             <ContactPopup />
           </div>
-          <button type="button" onClick={() => setMobileMenuOpen((v) => !v)} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen} className="btn !p-1.5 md:hidden">
+          <button type="button" onClick={() => setMobileMenuOpen((v) => !v)} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen} className="btn !p-1.5 lg:hidden">
             {mobileMenuOpen ? <X size={14} /> : <Menu size={14} />}
           </button>
         </div>
       </div>
       {mobileMenuOpen && (
-        <nav aria-label="Mobile navigation" className="flex flex-wrap gap-x-1 gap-y-1 border-t border-dashed border-border-strong bg-surface px-4 py-3 md:hidden">
+        <nav aria-label="Mobile navigation" className="flex flex-wrap gap-x-1 gap-y-1 border-t border-dashed border-border-strong bg-surface px-4 py-3 lg:hidden">
           {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
           <a href={WRITEUPS_URL} className="writeups-mobile-link">Read My Writeups &amp; Docs <ArrowUpRight size={12} /></a>
           {hasHiddenWindows && (

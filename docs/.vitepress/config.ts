@@ -42,6 +42,7 @@ export default defineConfig({
 
     nav: [
       { text: 'Overview', link: '/' },
+      { text: 'Daily Log', link: '/daily/' },
       {
         text: 'Architecture',
         items: [
@@ -92,6 +93,13 @@ export default defineConfig({
           { text: 'Web Security (OAST & SSRF)', link: '/labs/web-security' },
           { text: 'Malware Analysis Sandbox', link: '/labs/malware-sandbox' },
           { text: 'Sample Filing', link: '/labs/sample-filing' },
+        ],
+      },
+      {
+        text: 'Daily Log',
+        collapsed: false,
+        items: [
+          { text: 'Daily Journal', link: '/daily/' },
         ],
       },
     ],
