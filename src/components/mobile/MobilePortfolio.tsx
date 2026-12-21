@@ -250,24 +250,26 @@ export function MobilePortfolio() {
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
 
   useEffect(() => {
-    if (reduceMotion) {
-      setShowInternshipStatus(true)
-      setShowWriteupsButton(true)
-      return
-    }
-
-    const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), 2000)
-    const notificationTimer = window.setTimeout(() => setShowWriteupsNotification(true), 2800)
-    const dismissNotificationTimer = window.setTimeout(() => setShowWriteupsNotification(false), 7800)
-    const buttonTimer = window.setTimeout(() => setShowWriteupsButton(true), 8250)
+    const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), reduceMotion ? 0 : 2000)
+    const notificationTimer = window.setTimeout(() => setShowWriteupsNotification(true), reduceMotion ? 0 : 2800)
 
     return () => {
       window.clearTimeout(statusTimer)
       window.clearTimeout(notificationTimer)
-      window.clearTimeout(dismissNotificationTimer)
-      window.clearTimeout(buttonTimer)
     }
   }, [reduceMotion])
+
+  useEffect(() => {
+    if (!showWriteupsNotification) return
+
+    // Fallback dismissal in case CSS animation events are interrupted by a browser.
+    const fallbackTimer = window.setTimeout(() => {
+      setShowWriteupsNotification(false)
+      setShowWriteupsButton(true)
+    }, 5900)
+
+    return () => window.clearTimeout(fallbackTimer)
+  }, [showWriteupsNotification])
 
   useEffect(() => {
     if (!activeFile) return
@@ -352,22 +354,21 @@ export function MobilePortfolio() {
           </div>
         </motion.section>
 
-        <AnimatePresence>
-          {showWriteupsNotification && (
-            <motion.div
-              className="dossier-writeups-notification"
-              role="status"
-              initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -7, scale: 0.97 }}
-              transition={reduceMotion ? { duration: 0.01 } : { duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <NotebookText size={15} strokeWidth={1.8} aria-hidden="true"/>
-              <span>Read My Write-ups</span>
-              <span className="dossier-writeups-notification-tag">FIELD NOTES</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {showWriteupsNotification && (
+          <div
+            className="dossier-writeups-notification"
+            role="status"
+            onAnimationEnd={(event) => {
+              if (event.target !== event.currentTarget || event.animationName !== 'dossier-writeups-notice-lifecycle') return
+              setShowWriteupsNotification(false)
+              setShowWriteupsButton(true)
+            }}
+          >
+            <NotebookText size={15} strokeWidth={1.8} aria-hidden="true"/>
+            <span>Read My Write-ups</span>
+            <span className="dossier-writeups-notification-tag">FIELD NOTES</span>
+          </div>
+        )}
 
         <StarBorder
           className="dossier-featured-resume"
@@ -399,11 +400,15 @@ export function MobilePortfolio() {
             target="_top"
             aria-label="Read My Write-ups and technical notes"
             className="dossier-featured-writeups"
-            initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={reduceMotion ? false : { opacity: 0, clipPath: 'circle(0% at 50% 50%)', scale: 0.96 }}
+            animate={{ opacity: 1, clipPath: 'circle(150% at 50% 50%)', scale: 1 }}
             transition={reduceMotion
               ? { duration: 0.01 }
-              : { type: 'spring', stiffness: 300, damping: 25, mass: 0.8 }}
+              : {
+                  opacity: { duration: 0.24, delay: 0.12 },
+                  clipPath: { duration: 0.78, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.78, ease: [0.22, 1, 0.36, 1] },
+                }}
           >
             <NotebookText size={17} strokeWidth={1.8} aria-hidden="true"/>
             <span>Read My Write-ups</span>
