@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Mail, Menu, X } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS, type Project } from '../../data/projects'
@@ -122,7 +122,7 @@ export function MobilePortfolio() {
         {menuOpen && (
           <nav className="mobile-menu-panel" aria-label="Page navigation">
             {NAV_ITEMS.map((item, index) => (
-              <button type="button" key={item.id} onClick={() => jumpTo(item.id)}>
+              <button type="button" key={item.id} data-active={activeSection === item.id} onClick={() => jumpTo(item.id)}>
                 <span>0{index + 1}</span>{item.label}<ArrowUpRight size={14}/>
               </button>
             ))}
