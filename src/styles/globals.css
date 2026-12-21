@@ -1301,39 +1301,19 @@ body {
   text-decoration: none;
 }
 
-.dossier-wordmark > span {
-  display: grid;
-  width: 29px;
-  height: 29px;
-  place-items: center;
-  border: 1px solid rgba(159, 202, 158, .5);
-  border-radius: 5px;
+.dossier-wordmark-mark {
+  display: block;
+  width: auto;
+  height: 22px;
+  flex: 0 0 auto;
   color: var(--dossier-accent);
-  font: 600 9px var(--font-mono);
+  filter: drop-shadow(0 0 5px rgba(159, 202, 158, .2));
 }
 
 .dossier-wordmark strong {
   color: #d6e0d4;
-  font: 9px var(--font-mono);
+  font: 600 9px var(--font-mono);
   letter-spacing: .1em;
-}
-
-.dossier-header-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #8da18e;
-  font: 7px var(--font-mono);
-  letter-spacing: .08em;
-}
-
-.dossier-header-status i,
-.dossier-status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #9bc69a;
-  box-shadow: 0 0 0 3px rgba(155, 198, 154, .1);
 }
 
 .dossier-main {
@@ -1466,11 +1446,11 @@ body {
   border-radius: 3px;
   background: rgba(159, 202, 158, .065);
   color: #b9d0b6;
-  font: 6px var(--font-mono);
+  font: 600 8px var(--font-mono);
   letter-spacing: .07em;
+  opacity: 0;
+  animation: dossier-status-pop .52s cubic-bezier(.2,.8,.2,1) 2s both;
 }
-
-.dossier-status i { width: 5px; height: 5px; }
 
 .dossier-profile-footer {
   display: grid;
@@ -2271,5 +2251,111 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dossier-dither-background {
     opacity: .58;
+  }
+}
+
+
+/* Dither-safe mobile microtype: clearer weights and slightly larger utility labels. */
+.dossier-topline,
+.dossier-profile-tab > span,
+.dossier-profile-tab > strong,
+.dossier-profile-tab small,
+.dossier-profile-photo > span,
+.dossier-field-label,
+.dossier-profile-footer small,
+.dossier-profile-footer strong,
+.dossier-index-heading > div > span,
+.dossier-index-hint,
+.dossier-tab-number,
+.dossier-tab > strong,
+.dossier-tab-code,
+.dossier-paper-heading > div > span,
+.dossier-paper-stamp,
+.dossier-paper-rule,
+.dossier-field span,
+.dossier-field strong,
+.dossier-record-top,
+.dossier-record-top i,
+.dossier-record > p,
+.dossier-record ul,
+.dossier-tags > span,
+.dossier-subheading,
+.dossier-subheading small,
+.dossier-footnote,
+.dossier-contact-list small,
+.dossier-contact-list strong,
+.dossier-paper-footer,
+.dossier-inline-footer > span,
+.dossier-inline-footer > button,
+.dossier-footer-meta {
+  font-weight: 600;
+}
+
+.dossier-topline,
+.dossier-profile-tab small,
+.dossier-profile-photo > span,
+.dossier-index-heading > div > span,
+.dossier-index-hint,
+.dossier-tab-code,
+.dossier-paper-heading > div > span,
+.dossier-paper-stamp,
+.dossier-paper-rule,
+.dossier-field span,
+.dossier-record-top i,
+.dossier-tags > span,
+.dossier-subheading small,
+.dossier-footnote,
+.dossier-contact-list small,
+.dossier-paper-footer,
+.dossier-inline-footer > span,
+.dossier-footer-meta {
+  font-size: 8px;
+}
+
+.dossier-field-label,
+.dossier-profile-footer small,
+.dossier-record-top,
+.dossier-subheading,
+.dossier-inline-footer > button {
+  font-size: 9px;
+}
+
+.dossier-profile-copy p,
+.dossier-record > p,
+.dossier-record ul,
+.dossier-field strong,
+.dossier-profile-footer strong,
+.dossier-contact-list strong {
+  font-size: 10px;
+}
+
+.dossier-tab > strong {
+  font-weight: 600;
+}
+
+.dossier-status {
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.dossier-footer-resume {
+  align-self: center;
+  margin-inline: auto;
+}
+
+.dossier-contact-list a.star-border.dossier-contact-resume {
+  align-self: center;
+  margin-inline: auto;
+}
+
+@keyframes dossier-status-pop {
+  from { opacity: 0; transform: translateY(9px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dossier-status {
+    opacity: 1;
+    animation: none !important;
   }
 }
