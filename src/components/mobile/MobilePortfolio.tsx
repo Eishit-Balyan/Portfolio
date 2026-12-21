@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, FileText, Mail, X } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Mail, X } from 'lucide-react'
+import StarBorder from '../StarBorder'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS } from '../../data/projects'
@@ -204,7 +205,29 @@ function DossierContents({ id }: { id: DossierFileId }) {
         <a href={`mailto:${CONTACT_INFO.email}`}><span><small>EMAIL</small><strong>{CONTACT_INFO.email}</strong></span><Mail size={16}/></a>
         <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer"><span><small>GITHUB</small><strong>github.com/Eishit-Balyan</strong></span><ArrowUpRight size={16}/></a>
         <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer"><span><small>LINKEDIN</small><strong>Connect professionally</strong></span><ArrowUpRight size={16}/></a>
-        <a href={CONTACT_INFO.resume} download="Eishit_Balyan_Resume.pdf"><span><small>DOCUMENT</small><strong>Download résumé</strong></span><ArrowUpRight size={16}/></a>
+        <StarBorder
+          className="dossier-contact-resume"
+          href={CONTACT_INFO.resume}
+          download="Eishit_Balyan_Resume.pdf"
+          aria-label="Download Eishit Balyan résumé PDF"
+          color="#d9f99d"
+          trailColor="#f4f8ec"
+          duration={4}
+          direction="clockwise"
+          stars={2}
+          trailLength={0.3}
+          thickness={1}
+          radius={12}
+          glow={0.7}
+          hover="lap"
+          sparkle={false}
+          clickPulse
+          theme="dark"
+        >
+          <Download size={16} aria-hidden="true"/>
+          <span>Download résumé</span>
+          <ArrowUpRight size={15} aria-hidden="true"/>
+        </StarBorder>
         <a href="/docs/"><span><small>FIELD NOTES</small><strong>Technical write-ups &amp; lab notes</strong></span><FileText size={16}/></a>
       </div>
       <div className="dossier-field-grid">
@@ -387,9 +410,33 @@ export function MobilePortfolio() {
         </section>
 
         <footer className="dossier-footer">
-          <span>© {new Date().getFullYear()} EISHIT BALYAN</span>
-          <a href={CONTACT_INFO.resume} download="Eishit_Balyan_Resume.pdf">RÉSUMÉ <ArrowUpRight size={12}/></a>
-          <span>END / EB-01</span>
+          <div className="dossier-footer-meta">
+            <span>© {new Date().getFullYear()} EISHIT BALYAN</span>
+            <span>END / EB-01</span>
+          </div>
+          <StarBorder
+            className="dossier-footer-resume"
+            href={CONTACT_INFO.resume}
+            download="Eishit_Balyan_Resume.pdf"
+            aria-label="Download Eishit Balyan résumé PDF"
+            color="#d9f99d"
+            trailColor="#f4f8ec"
+            duration={4}
+            direction="clockwise"
+            stars={2}
+            trailLength={0.3}
+            thickness={1}
+            radius={12}
+            glow={0.7}
+            hover="lap"
+            sparkle={false}
+            clickPulse
+            theme="dark"
+          >
+            <Download size={15} aria-hidden="true"/>
+            Download résumé
+            <ArrowUpRight size={14} aria-hidden="true"/>
+          </StarBorder>
         </footer>
       </main>
     </div>
