@@ -245,19 +245,28 @@ export function MobilePortfolio() {
   const reduceMotion = useReducedMotion()
   const [activeFile, setActiveFile] = useState<DossierFileId | null>(null)
   const [showInternshipStatus, setShowInternshipStatus] = useState(false)
-  const [showNotesShortcut, setShowNotesShortcut] = useState(false)
+  const [showWriteupsPrompt, setShowWriteupsPrompt] = useState(false)
+  const [showWriteupsShortcut, setShowWriteupsShortcut] = useState(false)
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
 
   useEffect(() => {
-    let shortcutTimer: number | undefined
-    const notificationTimer = window.setTimeout(() => {
+    if (reduceMotion) {
       setShowInternshipStatus(true)
-      shortcutTimer = window.setTimeout(() => setShowNotesShortcut(true), 5000)
-    }, reduceMotion ? 0 : 2000)
+      setShowWriteupsShortcut(true)
+      return
+    }
+
+    const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), 2000)
+    const promptTimer = window.setTimeout(() => setShowWriteupsPrompt(true), 2800)
+    const shortcutTimer = window.setTimeout(() => {
+      setShowWriteupsPrompt(false)
+      setShowWriteupsShortcut(true)
+    }, 7800)
 
     return () => {
-      window.clearTimeout(notificationTimer)
-      if (shortcutTimer !== undefined) window.clearTimeout(shortcutTimer)
+      window.clearTimeout(statusTimer)
+      window.clearTimeout(promptTimer)
+      window.clearTimeout(shortcutTimer)
     }
   }, [reduceMotion])
 
@@ -300,21 +309,25 @@ export function MobilePortfolio() {
         />
       </div>
       <AnimatePresence initial={false}>
-        {showNotesShortcut && (
+        {(showWriteupsPrompt || showWriteupsShortcut) && (
           <motion.a
-            layoutId="dossier-notes-shortcut"
+            layoutId="dossier-writeups-shortcut"
             href="/docs/"
-            aria-label="Open Field Notes"
-            title="Open Field Notes"
-            className="dossier-floating-notes"
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.72, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
+            aria-label="Read my write-ups"
+            title="Read my write-ups"
+            target="_top"
+            className={showWriteupsShortcut ? "dossier-floating-notes" : "dossier-floating-notes-prompt"}
+            initial={reduceMotion ? false : { opacity: 0, x: -18, scale: 0.94 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, x: -8 }}
             transition={reduceMotion
               ? { duration: 0.1 }
               : { type: 'spring', stiffness: 360, damping: 25, mass: 0.72 }}
           >
-            <NotebookText size={20} strokeWidth={1.8} aria-hidden="true"/>
+            <NotebookText size={19} strokeWidth={1.8} aria-hidden="true"/>
+            {!showWriteupsShortcut && <span>Read My Write-ups</span>}
+            {showWriteupsShortcut && <span className="sr-only">Read My Write-ups</span>}
+            {!showWriteupsShortcut && <ArrowUpRight size={14} aria-hidden="true"/>}
           </motion.a>
         )}
       </AnimatePresence>
@@ -342,9 +355,8 @@ export function MobilePortfolio() {
               <h1 id="dossier-name">{CONTACT_INFO.name}</h1>
               <p>{CONTACT_INFO.title}</p>
               <AnimatePresence initial={false}>
-                {showInternshipStatus && !showNotesShortcut && (
+                {showInternshipStatus && (
                   <motion.div
-                    layoutId="dossier-notes-shortcut"
                     className="dossier-status"
                     initial={reduceMotion ? false : { opacity: 0, y: 9, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
