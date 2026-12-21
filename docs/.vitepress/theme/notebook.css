@@ -709,3 +709,68 @@ body {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* Small attribution in the lower-left corner, consistent with the notebook UI. */
+.fn-vitepress-credit {
+  position: fixed;
+  z-index: 25;
+  left: 18px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px 6px 6px;
+  border: 1px solid rgba(113, 126, 107, .24);
+  border-radius: 999px;
+  background: rgba(249, 247, 242, .94);
+  color: #7b7a6e;
+  box-shadow: 0 3px 12px rgba(42, 39, 30, .06);
+  font: 9px var(--vp-font-family-mono);
+  text-decoration: none;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.fn-vitepress-credit:hover {
+  border-color: rgba(47, 107, 76, .45);
+  background: #fffef9;
+  color: #2f6b4c;
+}
+
+.fn-vitepress-mark {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7eee4;
+  color: #2f6b4c;
+  font: 600 9px var(--vp-font-family-mono);
+}
+
+@media (max-width: 767px) {
+  .fn-vitepress-credit {
+    left: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 5px;
+    padding: 5px 7px 5px 5px;
+    font-size: 8px;
+  }
+  .fn-vitepress-mark {
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+  }
+}
+
+/* Keep the writing surface calm; motion is reserved for navigation and controls. */
+.vp-doc p,
+.vp-doc ul,
+.vp-doc ol,
+.vp-doc blockquote,
+.vp-doc .custom-block,
+.vp-doc table,
+.vp-doc svg,
+.vp-doc div[class*='language-'] {
+  animation: none !important;
+}
