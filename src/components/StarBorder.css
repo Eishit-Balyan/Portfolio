@@ -71,7 +71,7 @@
   animation: star-border-travel var(--star-border-duration, 4s) linear infinite;
   animation-delay: calc(var(--star-border-duration, 4s) * var(--star-index, 0) / var(--star-count, 1) * -1);
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--star-border-trail, #d9f99d) 85%, transparent));
-  text-shadow: 0 0 8px color-mix(in srgb, var(--star-border-trail, #d9f99d) 75%, transparent);
+  text-shadow: 0 0 calc(4px + 12px * var(--star-border-trail-length, .3)) color-mix(in srgb, var(--star-border-trail, #d9f99d) 75%, transparent);
   pointer-events: none;
 }
 
@@ -129,4 +129,21 @@
     animation: none !important;
     offset-distance: 0%;
   }
+}
+
+.star-border[data-sparkle="true"] .star-border__star {
+  animation-name: star-border-travel, star-border-twinkle;
+  animation-duration: var(--star-border-duration, 4s), .9s;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+.star-border[data-direction="counterclockwise"][data-sparkle="true"] .star-border__star {
+  animation-direction: reverse, alternate;
+}
+
+@keyframes star-border-twinkle {
+  from { opacity: .55; transform: scale(.82); }
+  to { opacity: 1; transform: scale(1.12); }
 }
