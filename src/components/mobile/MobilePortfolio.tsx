@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Download, FileText, Mail, X } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Mail, NotebookText, X } from 'lucide-react'
 import StarBorder from '../StarBorder'
 import Dither from './Dither'
 import { Pixels } from '../Pixels'
@@ -244,7 +244,22 @@ function DossierContents({ id }: { id: DossierFileId }) {
 export function MobilePortfolio() {
   const reduceMotion = useReducedMotion()
   const [activeFile, setActiveFile] = useState<DossierFileId | null>(null)
+  const [showInternshipStatus, setShowInternshipStatus] = useState(false)
+  const [showNotesShortcut, setShowNotesShortcut] = useState(false)
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
+
+  useEffect(() => {
+    let shortcutTimer: number | undefined
+    const notificationTimer = window.setTimeout(() => {
+      setShowInternshipStatus(true)
+      shortcutTimer = window.setTimeout(() => setShowNotesShortcut(true), 5000)
+    }, reduceMotion ? 0 : 2000)
+
+    return () => {
+      window.clearTimeout(notificationTimer)
+      if (shortcutTimer !== undefined) window.clearTimeout(shortcutTimer)
+    }
+  }, [reduceMotion])
 
   useEffect(() => {
     if (!activeFile) return
@@ -256,7 +271,8 @@ export function MobilePortfolio() {
   }, [activeFile])
 
   return (
-    <div className="mobile-portfolio dossier-portfolio">
+    <LayoutGroup id="dossier-availability-notes">
+      <div className="mobile-portfolio dossier-portfolio">
       <div className="dossier-dither-background" aria-hidden="true">
         <Dither
           waveColor="#bcbcbc"
@@ -283,6 +299,26 @@ export function MobilePortfolio() {
           className="dossier-dither-canvas"
         />
       </div>
+      <AnimatePresence initial={false}>
+        {showNotesShortcut && (
+          <motion.a
+            layoutId="dossier-notes-shortcut"
+            href="/docs/"
+            aria-label="Open Field Notes"
+            title="Open Field Notes"
+            className="dossier-floating-notes"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.72, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
+            transition={reduceMotion
+              ? { duration: 0.1 }
+              : { type: 'spring', stiffness: 360, damping: 25, mass: 0.72 }}
+          >
+            <NotebookText size={20} strokeWidth={1.8} aria-hidden="true"/>
+          </motion.a>
+        )}
+      </AnimatePresence>
+
       <header className="dossier-header">
         <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><Pixels rows={EB_MARK} className="dossier-wordmark-mark" title={CONTACT_INFO.name} /><strong>EISHIT / ARCHIVE</strong></a>
       </header>
@@ -305,7 +341,22 @@ export function MobilePortfolio() {
               <span className="dossier-field-label">NAME / SUBJECT</span>
               <h1 id="dossier-name">{CONTACT_INFO.name}</h1>
               <p>{CONTACT_INFO.title}</p>
-              <div className="dossier-status">{CONTACT_INFO.status.toUpperCase()}</div>
+              <AnimatePresence initial={false}>
+                {showInternshipStatus && !showNotesShortcut && (
+                  <motion.div
+                    layoutId="dossier-notes-shortcut"
+                    className="dossier-status"
+                    initial={reduceMotion ? false : { opacity: 0, y: 9, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, y: -4 }}
+                    transition={reduceMotion
+                      ? { duration: 0.1 }
+                      : { type: 'spring', stiffness: 330, damping: 25, mass: 0.75 }}
+                  >
+                    {CONTACT_INFO.status.toUpperCase()}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
           <div className="dossier-profile-footer">
@@ -314,6 +365,30 @@ export function MobilePortfolio() {
             <span><small>DISCIPLINE</small><strong>CS / CYBER</strong></span>
           </div>
         </motion.section>
+
+        <StarBorder
+          className="dossier-featured-resume"
+          href={CONTACT_INFO.resume}
+          download="Eishit_Balyan_Resume.pdf"
+          aria-label="Download Eishit Balyan résumé PDF"
+          color="#d9f99d"
+          trailColor="#f4f8ec"
+          duration={4}
+          direction="clockwise"
+          stars={2}
+          trailLength={0.3}
+          thickness={1}
+          radius={12}
+          glow={0.7}
+          hover="lap"
+          sparkle={false}
+          clickPulse
+          theme="dark"
+        >
+          <Download size={15} aria-hidden="true"/>
+          Download résumé
+          <ArrowUpRight size={14} aria-hidden="true"/>
+        </StarBorder>
 
         <section className="dossier-index" aria-labelledby="dossier-index-title">
           <motion.div
@@ -442,31 +517,10 @@ export function MobilePortfolio() {
             <span>© {new Date().getFullYear()} EISHIT BALYAN</span>
             <span>END / EB-01</span>
           </div>
-          <StarBorder
-            className="dossier-footer-resume"
-            href={CONTACT_INFO.resume}
-            download="Eishit_Balyan_Resume.pdf"
-            aria-label="Download Eishit Balyan résumé PDF"
-            color="#d9f99d"
-            trailColor="#f4f8ec"
-            duration={4}
-            direction="clockwise"
-            stars={2}
-            trailLength={0.3}
-            thickness={1}
-            radius={12}
-            glow={0.7}
-            hover="lap"
-            sparkle={false}
-            clickPulse
-            theme="dark"
-          >
-            <Download size={15} aria-hidden="true"/>
-            Download résumé
-            <ArrowUpRight size={14} aria-hidden="true"/>
-          </StarBorder>
+
         </footer>
       </main>
-    </div>
+      </div>
+    </LayoutGroup>
   )
 }
