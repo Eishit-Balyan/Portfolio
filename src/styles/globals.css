@@ -2368,6 +2368,15 @@ body {
   box-shadow: 0 5px 18px rgba(0, 0, 0, .24);
   font: 600 8px/1 var(--font-mono);
   letter-spacing: .075em;
+  animation: dossier-writeups-notice-lifecycle 5.8s ease-in-out both;
+  will-change: opacity, transform;
+}
+
+@keyframes dossier-writeups-notice-lifecycle {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(.97); }
+  7% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  91% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, -7px, 0) scale(.97); }
 }
 
 .dossier-writeups-notification > svg {
@@ -2398,8 +2407,9 @@ body {
   padding: 11px 14px;
   border: 1px solid rgba(255, 255, 255, .9);
   border-radius: 9px;
-  background: #f5f7f3;
-  color: #101510;
+  background: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000;
   box-shadow: 0 5px 18px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .8);
   font: 700 9px/1 var(--font-mono);
   letter-spacing: .075em;
@@ -2408,9 +2418,15 @@ body {
   transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
+.dossier-featured-writeups,
+.dossier-featured-writeups span {
+  color: #000000 !important;
+}
+
 .dossier-featured-writeups svg {
   flex: 0 0 auto;
-  color: #101510;
+  color: #000000 !important;
+  stroke: currentColor;
 }
 
 .dossier-featured-writeups:hover,
@@ -2427,6 +2443,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dossier-featured-writeups {
     transition: none !important;
+  }
+
+  .dossier-writeups-notification {
+    animation-duration: 5.2s;
+  }
+
+  @keyframes dossier-writeups-notice-lifecycle {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { opacity: 0; }
   }
 }
 
