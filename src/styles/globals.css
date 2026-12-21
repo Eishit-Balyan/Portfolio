@@ -585,6 +585,15 @@ body {
 .writeups-launcher__subtitle i { color:#52775b; font-style:normal; padding:0 2px; }
 .writeups-launcher__arrow { display:grid; width:31px; height:31px; flex:0 0 31px; place-items:center; margin-left:2px; border-radius:50%; background:#244b35; color:#fffdf6; transition:transform .2s ease, background .2s ease; }
 .writeups-launcher:hover .writeups-launcher__arrow { transform:translate(2px,-2px); background:#326346; }
+/* Mobile only: timer-driven dismissal after the pill has been visible for five seconds. */
+.writeups-launcher--leaving {
+  pointer-events: none;
+  animation: writeups-fade-out .6s ease-in forwards;
+}
+@keyframes writeups-fade-out {
+  from { opacity:1; transform:translate(-50%,0) scale(1); }
+  to { opacity:0; transform:translate(-50%,-12px) scale(.97); }
+}
 @keyframes writeups-drop-in {
   0% { opacity:0; transform:translate(-50%,-34px) scale(.94); }
   70% { opacity:1; transform:translate(-50%,3px) scale(1.015); }
@@ -601,6 +610,7 @@ body {
 }
 @media (prefers-reduced-motion:reduce) {
   .writeups-launcher { animation:none; opacity:1; transform:translateX(-50%); }
+  .writeups-launcher.writeups-launcher--leaving { opacity:0; }
 }
 
 .writeups-reveal {
