@@ -309,14 +309,14 @@ export function MobilePortfolio() {
         />
       </div>
       <AnimatePresence initial={false}>
-        {(showWriteupsPrompt || showWriteupsShortcut) && (
+        {showWriteupsPrompt && (
           <motion.a
             layoutId="dossier-writeups-shortcut"
             href="/docs/"
             aria-label="Read my write-ups"
             title="Read my write-ups"
             target="_top"
-            className={showWriteupsShortcut ? "dossier-floating-notes" : "dossier-floating-notes-prompt"}
+            className="dossier-floating-notes-prompt"
             initial={reduceMotion ? false : { opacity: 0, x: -18, scale: 0.94 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, x: -8 }}
@@ -325,9 +325,26 @@ export function MobilePortfolio() {
               : { type: 'spring', stiffness: 360, damping: 25, mass: 0.72 }}
           >
             <NotebookText size={19} strokeWidth={1.8} aria-hidden="true"/>
-            {!showWriteupsShortcut && <span>Read My Write-ups</span>}
-            {showWriteupsShortcut && <span className="sr-only">Read My Write-ups</span>}
-            {!showWriteupsShortcut && <ArrowUpRight size={14} aria-hidden="true"/>}
+            <span>Read My Write-ups</span>
+            <ArrowUpRight size={14} aria-hidden="true"/>
+          </motion.a>
+        )}
+        {showWriteupsShortcut && (
+          <motion.a
+            layoutId="dossier-writeups-shortcut"
+            href="/docs/"
+            aria-label="Read my write-ups"
+            title="Read my write-ups"
+            target="_top"
+            className="dossier-floating-notes"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.72 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82 }}
+            transition={reduceMotion
+              ? { duration: 0.1 }
+              : { type: 'spring', stiffness: 360, damping: 25, mass: 0.72 }}
+          >
+            <NotebookText size={20} strokeWidth={1.8} aria-hidden="true"/>
           </motion.a>
         )}
       </AnimatePresence>
