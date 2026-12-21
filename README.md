@@ -1,70 +1,63 @@
 # Eishit Balyan — Portfolio
 
-Terminal/OS-style portfolio. Content sections are rendered as window
-"popups" in a tiling layout — closing one lets its row-siblings expand,
-minimizing docks it to the bottom strip with a hover preview, maximizing
-overlays it fullscreen with larger type.
+A desktop workstation-style portfolio with movable content windows, plus a separate mobile dossier layout. The same repository contains a VitePress site for technical write-ups and a separate day-to-day journal.
 
-## Run it
+## Run locally
 
-```
+```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run dev:docs  # VitePress docs preview
-npm run build     # portfolio + docs, outputs to /dist
+npm run dev       # Portfolio at http://localhost:5173
+npm run dev:docs  # VitePress docs at http://localhost:5173/docs/
+npm run build     # Type-check, build the portfolio and build the docs
+npm run lint      # Oxlint
 ```
 
-## Documentation\n\nThe notebook-themed VitePress site lives in `docs/` and is deployed at `/docs/` on the same domain as the portfolio. The floating **Read My Writeups & Docs** launcher links directly to `/docs/`. Write articles as Markdown under `docs/`; navigation, the left sidebar and the right-side article outline are configured in `docs/.vitepress/config.ts`.\n\n## Drop in your own assets
+## Write-ups and daily log
 
-- `public/fonts/Quera-Regular.woff2` (+ `.otf` fallback) — your Quera font
-  file. Not on any CDN (personal-use license), so it has to be self-hosted.
-  Referenced already in `src/styles/globals.css` via `@font-face`.
-- `public/portrait.jpg` — your photo for the portrait window.
-- `public/projects/*.png` — project screenshots, referenced from
-  `src/data/projects.ts`.
+The VitePress site lives in `docs/` and is deployed at `/docs/`.
 
-## Editing content
+- **Field Notes** is the main library for finished technical write-ups, project documentation, architecture notes and lab reports.
+- **Daily Log** is a separate journal at `/docs/daily/`. It is intentionally not mixed into the main write-up index.
 
-All copy/data lives in `src/data/*.ts`, separate from layout/components:
+The site is static. There is no database or browser-side publishing form. To publish a daily entry:
 
-- `layout.ts` — which windows exist, which row they sit in, and their
-  relative width (`weight`). Reorder or resize sections here.
-- `projects.ts`, `certifications.ts`, `experience.ts` — the actual content.
-- `technologies.ts` — the 20 technologies in the Skills showcase: category,
-  description, which row they scroll in, and `usedIn` links to your projects
-  and labs. Only link work that is true; an empty list shows "No linked work
-  yet." There are no proficiency ratings by design.
-- `technologyIcons.ts` — maps each technology id to its logo in
-  `public/icons/technologies/` (sources and licences in the README there).
-  Set `plate: true` for a logo whose brand colour is too dark for the
-  charcoal background.
+1. Create a Markdown file in `docs/daily/` named with the date, for example `2026-12-21.md`.
+2. Start from `templates/daily-entry.md`.
+3. Replace the prompts with the day's notes. Keep it informal; it does not need to read like a finished article.
+4. Add a link to the new file under **Entries** in `docs/daily/index.md`, newest first.
+5. Commit and push the changes. Vercel will deploy the updated journal with the rest of the site.
 
-Each window's visual content is in `src/windows/*.tsx` — one file per
-section, no shared "God component."
+The **Add a daily entry** link on the Daily Log page opens GitHub's new-file editor for `docs/daily/`. It requires you to be signed in to GitHub and to commit the new Markdown file.
 
-## How the window mechanics work
+## Add assets
 
-- `src/store/windowStore.ts` — a Zustand store: one status
-  (`open` / `minimized` / `maximized` / `closed`) per window id.
-- `src/components/WindowManager.tsx` — renders rows from `layout.ts` as
-  flexbox rows. Each window gets `flex-grow: weight`. When a window's
-  status leaves `open`/`maximized`, it's removed from the row and its
-  siblings automatically grow to fill the space — this is just flexbox,
-  no manual grid math.
-- `src/components/Window.tsx` — the shell (titlebar + controls + content
-  slot). Handles the maximize overlay (`position: fixed` + backdrop).
-- `src/components/MinimizedDock.tsx` — sticky bottom strip; hovering a
-  minimized window's chip shows a slideshow from `previewImages` in
-  `layout.ts` (add PNG paths there per window once you've designed them).
+- `public/portrait.jpg` — portrait used in the profile and portrait window.
+- `public/projects/*.png` — project images, when available.
+- `public/icons/technologies/` — technology logos used by the Skills window.
 
-## Adding a new window/section
+## Edit portfolio content
 
-1. Add an entry to `WINDOWS` in `src/data/layout.ts` (id, title, row, weight).
-2. Create `src/windows/YourWindow.tsx`.
-3. Register it in the `CONTENT` map in `src/components/WindowManager.tsx`.
+Most portfolio content is held in `src/data/`:
 
-## Deploying to your .xyz domain
+- `layout.ts` — desktop windows, their order, row and relative width.
+- `projects.ts`, `certifications.ts`, `experience.ts` — project, credential and experience records.
+- `technologies.ts` — technology names, descriptions and links to verified work.
+- `technologyIcons.ts` — maps technology IDs to local logo assets.
+- `contact.ts` — profile and contact information.
 
-Push to GitHub, import the repo into Vercel or Cloudflare Pages (both
-auto-detect Vite), then add your domain in the project's Domains settings
-and point your registrar's DNS at the records they give you.
+Each workstation window has its own component in `src/windows/`. The shell and minimize/maximize/close controls live in `src/components/Window.tsx` and `src/components/WindowControls.tsx`.
+
+## Desktop window behaviour
+
+- `src/store/windowStore.ts` — Zustand state for open, minimized, maximized and closed windows.
+- `src/components/WindowManager.tsx` — lays out windows from `src/data/layout.ts`.
+- `src/components/MinimizedDock.tsx` — restores minimized windows.
+- `src/components/TopBar.tsx` — navigation, theme, reset, write-up and contact controls.
+
+## Documentation theme
+
+VitePress configuration and theme files live in `docs/.vitepress/`. Main articles are Markdown files under `docs/architecture/`, `docs/projects/` and `docs/labs/`. The Daily Log is kept in its own `docs/daily/` section.
+
+## Deploy
+
+Push to GitHub and let the connected Vercel project deploy the repository. The portfolio is served at the domain root and VitePress is served from `/docs/`.
