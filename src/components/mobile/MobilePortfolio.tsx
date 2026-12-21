@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Download, FileText, Mail, X } from 'lucide-react'
 import StarBorder from '../StarBorder'
+import Dither from './Dither'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS } from '../../data/projects'
@@ -254,6 +255,32 @@ export function MobilePortfolio() {
 
   return (
     <div className="mobile-portfolio dossier-portfolio">
+      <div className="dossier-dither-background" aria-hidden="true">
+        <Dither
+          waveColor="#bcbcbc"
+          backgroundColor="#0b0b0c"
+          ditherMode="bayer"
+          colorNum={4}
+          pixelSize={2}
+          waveSpeed={0.05}
+          waveFrequency={3}
+          waveAmplitude={0.3}
+          mouseEffect="erase"
+          mouseRadius={0.3}
+          palette={[]}
+          scale={1}
+          contrast={1}
+          brightness={0}
+          mouseStrength={1}
+          trail={0.5}
+          enableMouseInteraction
+          clickRipple
+          intro
+          disableAnimation={false}
+          dpr={1.5}
+          className="dossier-dither-canvas"
+        />
+      </div>
       <header className="dossier-header">
         <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><span>EB</span><strong>EISHIT / ARCHIVE</strong></a>
         <span className="dossier-header-status"><i/> SYSTEM ONLINE</span>
