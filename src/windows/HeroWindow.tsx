@@ -5,6 +5,7 @@ import { openWindow } from '../lib/navigate'
 import { useSound } from '../audio/useSound'
 import { Pixels } from '../components/Pixels'
 import { EB_MARK } from '../data/pixelArt'
+import StarBorder from '../components/StarBorder'
 
 const SWATCHES = ['bg-surface-elevated', 'bg-border-strong', 'bg-text-dim', 'bg-accent-dim', 'bg-accent', 'bg-text']
 
@@ -52,35 +53,55 @@ export function HeroWindow() {
         ))}
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => {
-            playSound('click')
-            openWindow('projects')
-          }}
-        >
-          view projects <ArrowRight size={13} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="btn"
-          onClick={() => {
-            playSound('windowOpen')
-            openWindow('terminal')
-          }}
-        >
-          open terminal
-        </button>
-        <a
-          className="btn"
-          href={CONTACT_INFO.resume}
-          download="Eishit_Balyan_Resume.pdf"
-          onClick={() => playSound('click')}
-        >
-          <Download size={13} aria-hidden="true" /> resume.pdf
-        </a>
+      <div className="mt-auto flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              playSound('click')
+              openWindow('projects')
+            }}
+          >
+            view projects <ArrowRight size={13} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              playSound('windowOpen')
+              openWindow('terminal')
+            }}
+          >
+            open terminal
+          </button>
+        </div>
+        <div className="flex justify-center">
+          <StarBorder
+            className="hero-resume-download w-full max-w-[270px]"
+            href={CONTACT_INFO.resume}
+            download="Eishit_Balyan_Resume.pdf"
+            aria-label="Download Eishit Balyan résumé PDF"
+            onClick={() => playSound('click')}
+            color="#d9f99d"
+            trailColor="#f4f8ec"
+            duration={4}
+            direction="clockwise"
+            stars={2}
+            trailLength={0.3}
+            thickness={1}
+            radius={12}
+            glow={0.7}
+            hover="lap"
+            sparkle={false}
+            clickPulse
+            theme="dark"
+          >
+            <Download size={15} aria-hidden="true" />
+            Download résumé
+            <ArrowRight size={14} aria-hidden="true" />
+          </StarBorder>
+        </div>
       </div>
     </div>
   )
