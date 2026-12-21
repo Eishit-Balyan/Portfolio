@@ -308,46 +308,58 @@ export function MobilePortfolio() {
           className="dossier-dither-canvas"
         />
       </div>
-      <AnimatePresence initial={false}>
-        {showWriteupsPrompt && (
-          <motion.a
-            layoutId="dossier-writeups-shortcut"
-            href="/docs/"
-            aria-label="Read my write-ups"
-            title="Read my write-ups"
-            target="_top"
-            className="dossier-floating-notes-prompt"
-            initial={reduceMotion ? false : { opacity: 0, x: -18, scale: 0.94 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, x: -8 }}
-            transition={reduceMotion
-              ? { duration: 0.1 }
-              : { type: 'spring', stiffness: 360, damping: 25, mass: 0.72 }}
+      {(showWriteupsPrompt || showWriteupsShortcut) && (
+        <motion.a
+          href="/docs/"
+          aria-label="Read my write-ups"
+          title="Read my write-ups"
+          target="_top"
+          className="dossier-floating-notes-prompt"
+          initial={reduceMotion ? false : {
+            opacity: 0,
+            x: -18,
+            width: 190,
+            height: 48,
+            paddingLeft: 14,
+            paddingRight: 14,
+            gap: 9,
+          }}
+          animate={{
+            opacity: 1,
+            x: 0,
+            width: showWriteupsShortcut ? 48 : 190,
+            height: 48,
+            paddingLeft: showWriteupsShortcut ? 0 : 14,
+            paddingRight: showWriteupsShortcut ? 0 : 14,
+            gap: showWriteupsShortcut ? 0 : 9,
+          }}
+          transition={reduceMotion
+            ? { duration: 0.01 }
+            : { type: 'spring', stiffness: 330, damping: 27, mass: 0.78 }}
+        >
+          <NotebookText size={19} strokeWidth={1.8} aria-hidden="true"/>
+          <motion.span
+            className="dossier-floating-notes-label"
+            animate={{
+              width: showWriteupsShortcut ? 0 : 104,
+              opacity: showWriteupsShortcut ? 0 : 1,
+            }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.28, ease: 'easeInOut' }}
           >
-            <NotebookText size={19} strokeWidth={1.8} aria-hidden="true"/>
-            <span>Read My Write-ups</span>
+            Read My Write-ups
+          </motion.span>
+          <motion.span
+            className="dossier-floating-notes-arrow"
+            animate={{
+              width: showWriteupsShortcut ? 0 : 14,
+              opacity: showWriteupsShortcut ? 0 : 1,
+            }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.2, ease: 'easeInOut' }}
+          >
             <ArrowUpRight size={14} aria-hidden="true"/>
-          </motion.a>
-        )}
-        {showWriteupsShortcut && (
-          <motion.a
-            layoutId="dossier-writeups-shortcut"
-            href="/docs/"
-            aria-label="Read my write-ups"
-            title="Read my write-ups"
-            target="_top"
-            className="dossier-floating-notes"
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.72 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82 }}
-            transition={reduceMotion
-              ? { duration: 0.1 }
-              : { type: 'spring', stiffness: 360, damping: 25, mass: 0.72 }}
-          >
-            <NotebookText size={20} strokeWidth={1.8} aria-hidden="true"/>
-          </motion.a>
-        )}
-      </AnimatePresence>
+          </motion.span>
+        </motion.a>
+      )}
 
       <header className="dossier-header">
         <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><Pixels rows={EB_MARK} className="dossier-wordmark-mark" title={CONTACT_INFO.name} /><strong>EISHIT / ARCHIVE</strong></a>
