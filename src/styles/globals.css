@@ -2352,64 +2352,61 @@ body {
   margin: 0 auto 30px;
 }
 
-/* Single-node Read My Write-ups pill-to-circle transition. */
-.dossier-floating-notes-prompt {
-  position: fixed;
-  z-index: 80;
-  top: calc(env(safe-area-inset-top) + 68px);
-  left: max(16px, env(safe-area-inset-left));
-  display: inline-flex;
-  min-width: 0;
-  min-height: 48px;
-  max-width: calc(100vw - 32px);
+/* Mobile Field Notes action sits with the résumé action, not over the identity card. */
+.dossier-featured-resume {
+  margin-bottom: 10px;
+}
+
+.dossier-featured-writeups {
+  display: flex;
+  width: min(100%, 280px);
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  overflow: hidden;
-  padding: 0 14px;
-  border: 1px solid rgba(159, 202, 158, .72);
-  border-radius: 24px;
-  background: linear-gradient(145deg, #203d29, #101b14);
-  color: #e7f3dd;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(235, 250, 225, .12);
-  font: 600 10px/1 var(--font-mono);
-  letter-spacing: .06em;
+  gap: 10px;
+  margin: 0 auto 30px;
+  padding: 10px 14px;
+  border: 1px solid rgba(159, 202, 158, .42);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(25, 43, 29, .94), rgba(12, 20, 15, .94));
+  color: #dcebd6;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(235, 250, 225, .08);
+  font: 600 9px/1 var(--font-mono);
+  letter-spacing: .075em;
   text-decoration: none;
-  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
-.dossier-floating-notes-prompt > svg {
-  flex: 0 0 19px;
-}
-
-.dossier-floating-notes-label,
-.dossier-floating-notes-arrow {
-  display: inline-flex;
+.dossier-featured-writeups svg {
   flex: 0 0 auto;
-  overflow: hidden;
-  white-space: nowrap;
+  color: #b8d7ae;
 }
 
-.dossier-floating-notes-arrow {
-  align-items: center;
-  justify-content: center;
-}
-
-.dossier-floating-notes-prompt:hover,
-.dossier-floating-notes-prompt:focus-visible {
+.dossier-featured-writeups:hover,
+.dossier-featured-writeups:focus-visible {
   border-color: #d9f99d;
   background: linear-gradient(145deg, #2c5137, #17291d);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, .4), 0 0 18px rgba(159, 202, 158, .2);
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .3), 0 0 16px rgba(159, 202, 158, .14);
 }
 
-.dossier-floating-notes-prompt:focus-visible {
+.dossier-featured-writeups:focus-visible {
   outline: 2px solid #d9f99d;
   outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dossier-floating-notes-prompt {
+  .dossier-featured-writeups {
     transition: none !important;
   }
+}
+
+/* Desktop animated circuit traces sit above the grain layer and below all windows. */
+.circuit-backdrop {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  opacity: .86;
+  pointer-events: none;
 }
