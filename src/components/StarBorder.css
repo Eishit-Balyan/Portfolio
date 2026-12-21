@@ -1,0 +1,132 @@
+.star-border {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: visible;
+  padding: 11px 21px;
+  border: var(--star-border-thickness, 1px) solid color-mix(in srgb, var(--star-border-color, #d9f99d) 76%, transparent);
+  border-radius: var(--star-border-radius, 12px);
+  background: linear-gradient(135deg, #244d34 0%, #172e21 100%);
+  color: #f4f8ec;
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .09),
+    0 0 0 1px rgba(197, 236, 157, .08);
+  font: 600 11px/1.2 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .055em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star-border::before {
+  position: absolute;
+  z-index: -1;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--star-border-color, #d9f99d) 25%, transparent);
+  border-radius: calc(var(--star-border-radius, 12px) + 5px);
+  content: "";
+  opacity: 0;
+  box-shadow: 0 0 calc(12px + 12px * var(--star-border-glow, .6)) color-mix(in srgb, var(--star-border-color, #d9f99d) 34%, transparent);
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+
+.star-border__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.star-border__track {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid rgba(219, 245, 197, .18);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.star-border__star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  color: var(--star-border-color, #d9f99d);
+  font-size: 12px;
+  line-height: 1;
+  offset-path: rect(0 100% 100% 0 round var(--star-border-radius, 12px));
+  offset-distance: 0%;
+  offset-rotate: 0deg;
+  animation: star-border-travel var(--star-border-duration, 4s) linear infinite;
+  animation-delay: calc(var(--star-border-duration, 4s) * var(--star-index, 0) / var(--star-count, 1) * -1);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--star-border-trail, #d9f99d) 85%, transparent));
+  text-shadow: 0 0 8px color-mix(in srgb, var(--star-border-trail, #d9f99d) 75%, transparent);
+  pointer-events: none;
+}
+
+.star-border[data-direction="counterclockwise"] .star-border__star {
+  animation-direction: reverse;
+}
+
+.star-border[data-hover="lap"]:hover .star-border__star,
+.star-border[data-hover="lap"]:focus-visible .star-border__star {
+  animation-duration: calc(var(--star-border-duration, 4s) * .58);
+}
+
+.star-border[data-hover="brighten"]:hover,
+.star-border[data-hover="brighten"]:focus-visible {
+  border-color: var(--star-border-color, #d9f99d);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--star-border-color, #d9f99d) 19%, transparent), 0 5px 18px rgba(0, 0, 0, .2);
+}
+
+.star-border[data-hover="reveal"] .star-border__star { opacity: 0; }
+.star-border[data-hover="reveal"]:hover .star-border__star,
+.star-border[data-hover="reveal"]:focus-visible .star-border__star { opacity: 1; }
+
+.star-border[data-hover="none"]:hover { transform: none; }
+.star-border[data-click-pulse="true"]:active {
+  transform: scale(.985);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--star-border-color, #d9f99d) 17%, transparent);
+}
+
+.star-border:hover {
+  transform: translateY(-2px);
+  border-color: var(--star-border-color, #d9f99d);
+  background: linear-gradient(135deg, #2d5c3d 0%, #1a3827 100%);
+}
+
+.star-border:hover::before,
+.star-border:focus-visible::before { opacity: 1; }
+
+.star-border:focus-visible {
+  outline: 2px solid var(--star-border-color, #d9f99d);
+  outline-offset: 4px;
+}
+
+.star-border:active { transform: translateY(0) scale(.985); }
+
+@keyframes star-border-travel {
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-border,
+  .star-border::before {
+    transition: none !important;
+  }
+  .star-border__star {
+    animation: none !important;
+    offset-distance: 0%;
+  }
+}
