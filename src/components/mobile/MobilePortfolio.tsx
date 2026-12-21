@@ -245,28 +245,22 @@ export function MobilePortfolio() {
   const reduceMotion = useReducedMotion()
   const [activeFile, setActiveFile] = useState<DossierFileId | null>(null)
   const [showInternshipStatus, setShowInternshipStatus] = useState(false)
-  const [showWriteupsPrompt, setShowWriteupsPrompt] = useState(false)
-  const [showWriteupsShortcut, setShowWriteupsShortcut] = useState(false)
+  const [showWriteupsButton, setShowWriteupsButton] = useState(false)
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
 
   useEffect(() => {
     if (reduceMotion) {
       setShowInternshipStatus(true)
-      setShowWriteupsShortcut(true)
+      setShowWriteupsButton(true)
       return
     }
 
     const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), 2000)
-    const promptTimer = window.setTimeout(() => setShowWriteupsPrompt(true), 2800)
-    const shortcutTimer = window.setTimeout(() => {
-      setShowWriteupsPrompt(false)
-      setShowWriteupsShortcut(true)
-    }, 7800)
+    const writeupsTimer = window.setTimeout(() => setShowWriteupsButton(true), 3200)
 
     return () => {
       window.clearTimeout(statusTimer)
-      window.clearTimeout(promptTimer)
-      window.clearTimeout(shortcutTimer)
+      window.clearTimeout(writeupsTimer)
     }
   }, [reduceMotion])
 
@@ -280,8 +274,7 @@ export function MobilePortfolio() {
   }, [activeFile])
 
   return (
-    <LayoutGroup id="dossier-availability-notes">
-      <div className="mobile-portfolio dossier-portfolio">
+    <div className="mobile-portfolio dossier-portfolio">
       <div className="dossier-dither-background" aria-hidden="true">
         <Dither
           waveColor="#bcbcbc"
@@ -308,59 +301,6 @@ export function MobilePortfolio() {
           className="dossier-dither-canvas"
         />
       </div>
-      {(showWriteupsPrompt || showWriteupsShortcut) && (
-        <motion.a
-          href="/docs/"
-          aria-label="Read my write-ups"
-          title="Read my write-ups"
-          target="_top"
-          className="dossier-floating-notes-prompt"
-          initial={reduceMotion ? false : {
-            opacity: 0,
-            x: -18,
-            width: 190,
-            height: 48,
-            paddingLeft: 14,
-            paddingRight: 14,
-            gap: 9,
-          }}
-          animate={{
-            opacity: 1,
-            x: 0,
-            width: showWriteupsShortcut ? 48 : 190,
-            height: 48,
-            paddingLeft: showWriteupsShortcut ? 0 : 14,
-            paddingRight: showWriteupsShortcut ? 0 : 14,
-            gap: showWriteupsShortcut ? 0 : 9,
-          }}
-          transition={reduceMotion
-            ? { duration: 0.01 }
-            : { type: 'spring', stiffness: 330, damping: 27, mass: 0.78 }}
-        >
-          <NotebookText size={19} strokeWidth={1.8} aria-hidden="true"/>
-          <motion.span
-            className="dossier-floating-notes-label"
-            animate={{
-              width: showWriteupsShortcut ? 0 : 104,
-              opacity: showWriteupsShortcut ? 0 : 1,
-            }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.28, ease: 'easeInOut' }}
-          >
-            Read My Write-ups
-          </motion.span>
-          <motion.span
-            className="dossier-floating-notes-arrow"
-            animate={{
-              width: showWriteupsShortcut ? 0 : 14,
-              opacity: showWriteupsShortcut ? 0 : 1,
-            }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.2, ease: 'easeInOut' }}
-          >
-            <ArrowUpRight size={14} aria-hidden="true"/>
-          </motion.span>
-        </motion.a>
-      )}
-
       <header className="dossier-header">
         <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><Pixels rows={EB_MARK} className="dossier-wordmark-mark" title={CONTACT_INFO.name} /><strong>EISHIT / ARCHIVE</strong></a>
       </header>
@@ -430,6 +370,24 @@ export function MobilePortfolio() {
           Download résumé
           <ArrowUpRight size={14} aria-hidden="true"/>
         </StarBorder>
+
+        {showWriteupsButton && (
+          <motion.a
+            href="/docs/"
+            target="_top"
+            aria-label="Read My Write-ups and technical notes"
+            className="dossier-featured-writeups"
+            initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={reduceMotion
+              ? { duration: 0.01 }
+              : { type: 'spring', stiffness: 300, damping: 25, mass: 0.8 }}
+          >
+            <NotebookText size={17} strokeWidth={1.8} aria-hidden="true"/>
+            <span>Read My Write-ups</span>
+            <ArrowUpRight size={15} aria-hidden="true"/>
+          </motion.a>
+        )}
 
         <section className="dossier-index" aria-labelledby="dossier-index-title">
           <motion.div
@@ -561,7 +519,6 @@ export function MobilePortfolio() {
 
         </footer>
       </main>
-      </div>
-    </LayoutGroup>
+    </div>
   )
 }
