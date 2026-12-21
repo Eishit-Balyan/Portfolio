@@ -245,6 +245,7 @@ export function MobilePortfolio() {
   const reduceMotion = useReducedMotion()
   const [activeFile, setActiveFile] = useState<DossierFileId | null>(null)
   const [showInternshipStatus, setShowInternshipStatus] = useState(false)
+  const [showWriteupsNotification, setShowWriteupsNotification] = useState(false)
   const [showWriteupsButton, setShowWriteupsButton] = useState(false)
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
 
@@ -256,11 +257,15 @@ export function MobilePortfolio() {
     }
 
     const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), 2000)
-    const writeupsTimer = window.setTimeout(() => setShowWriteupsButton(true), 3200)
+    const notificationTimer = window.setTimeout(() => setShowWriteupsNotification(true), 2800)
+    const dismissNotificationTimer = window.setTimeout(() => setShowWriteupsNotification(false), 7800)
+    const buttonTimer = window.setTimeout(() => setShowWriteupsButton(true), 8250)
 
     return () => {
       window.clearTimeout(statusTimer)
-      window.clearTimeout(writeupsTimer)
+      window.clearTimeout(notificationTimer)
+      window.clearTimeout(dismissNotificationTimer)
+      window.clearTimeout(buttonTimer)
     }
   }, [reduceMotion])
 
@@ -346,6 +351,23 @@ export function MobilePortfolio() {
             <span><small>DISCIPLINE</small><strong>CS / CYBER</strong></span>
           </div>
         </motion.section>
+
+        <AnimatePresence>
+          {showWriteupsNotification && (
+            <motion.div
+              className="dossier-writeups-notification"
+              role="status"
+              initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -7, scale: 0.97 }}
+              transition={reduceMotion ? { duration: 0.01 } : { duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <NotebookText size={15} strokeWidth={1.8} aria-hidden="true"/>
+              <span>Read My Write-ups</span>
+              <span className="dossier-writeups-notification-tag">FIELD NOTES</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <StarBorder
           className="dossier-featured-resume"
