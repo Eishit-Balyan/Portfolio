@@ -59,7 +59,6 @@ export function TopBar() {
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <div className="flex shrink-0 items-center gap-2.5">
           <Pixels rows={EB_MARK} className="h-[14px] w-auto text-accent" title={CONTACT_INFO.name} />
-          
         </div>
         <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
           {NAV_ITEMS.map((i) => navBtn(i.id, i.label))}
