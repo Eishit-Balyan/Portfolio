@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, FileText, Mail } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
+import { ArrowUpRight, FileText, Mail, X } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS } from '../../data/projects'
@@ -216,8 +216,25 @@ function DossierContents({ id }: { id: DossierFileId }) {
 }
 
 export function MobilePortfolio() {
-  const [activeFile, setActiveFile] = useState<DossierFileId | null>('about')
+  const [activeFile, setActiveFile] = useState<DossierFileId | null>(null)
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
+
+  useEffect(() => {
+    if (!activeFile) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveFile(null)
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [activeFile])
 
   return (
     <div className="mobile-portfolio dossier-portfolio">
@@ -253,65 +270,97 @@ export function MobilePortfolio() {
         <section className="dossier-index" aria-labelledby="dossier-index-title">
           <div className="dossier-index-heading">
             <div><span>FILE DIRECTORY / 09 ENTRIES</span><h2 id="dossier-index-title">Portfolio records</h2></div>
-            <span className="dossier-index-hint">TAP TO OPEN <ArrowDownRight size={13}/></span>
+            <span className="dossier-index-hint">PULL TO OPEN <ArrowUpRight size={13}/></span>
           </div>
 
-          <div className="dossier-workspace">
-            <div className="dossier-tab-stack" role="group" aria-label="Portfolio documents">
-              {DOSSIER_FILES.map((file, index) => (
-                <button
-                  type="button"
-                  id={`dossier-tab-${file.id}`}
-                  aria-controls="dossier-panel"
-                  aria-expanded={activeFile === file.id}
-                  data-active={activeFile === file.id}
-                  data-side={index % 2 === 0 ? 'left' : 'right'}
-                  className="dossier-tab"
-                  key={file.id}
-                  onClick={() => setActiveFile((current) => current === file.id ? null : file.id)}
-                >
-                  <span className="dossier-tab-number">{file.number}</span>
-                  <strong>{file.label}</strong>
-                  <span className="dossier-tab-code">{activeFile === file.id ? 'OPEN' : 'FILE'}</span>
-                  <ArrowUpRight className="dossier-tab-arrow" size={14}/>
-                </button>
-              ))}
-            </div>
-
-            <div
-              className="dossier-paper"
-              id="dossier-panel"
-              role="region"
-              aria-labelledby={selectedFile ? `dossier-tab-${selectedFile.id}` : undefined}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {selectedFile ? (
-                  <motion.div
-                    key={selectedFile.id}
-                    className="dossier-panel-content"
-                    initial={{ opacity: 0, y: 7 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    transition={{ duration: 0.16 }}
+          <LayoutGroup id="portfolio-dossier-files">
+            <div className="dossier-workspace">
+              <div className="dossier-tab-stack" role="group" aria-label="Portfolio documents">
+                {DOSSIER_FILES.filter((file) => file.id !== activeFile).map((file, index) => (
+                  <motion.button
+                    layoutId={`dossier-file-${file.id}`}
+                    layout="position"
+                    transition={{ type: 'spring', stiffness: 330, damping: 29 }}
+                    type="button"
+                    id={`dossier-tab-${file.id}`}
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    className="dossier-tab"
+                    key={file.id}
+                    onClick={() => setActiveFile(file.id)}
                   >
-                    <div className="dossier-paper-heading">
-                      <div><span>DOCUMENT / {selectedFile.number}</span><h2>{selectedFile.label}</h2></div>
-                      <span className="dossier-paper-stamp">EB<br/>ARCHIVE</span>
-                    </div>
-                    <div className="dossier-paper-rule"><span>{selectedFile.type}</span><span>ACCESS / PUBLIC</span></div>
-                    <DossierContents id={selectedFile.id}/>
-                    <div className="dossier-paper-footer"><span>END OF FILE / {selectedFile.number}</span><span>EISHIT BALYAN</span></div>
-                  </motion.div>
-                ) : (
-                  <motion.div className="dossier-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    <span>NO FILE SELECTED</span>
-                    <strong>Choose a document<br/>from the directory above.</strong>
-                    <small>Each file contains a different part of the portfolio.</small>
+                    <span className="dossier-tab-number">{file.number}</span>
+                    <strong>{file.label}</strong>
+                    <span className="dossier-tab-code">FILE</span>
+                    <ArrowUpRight className="dossier-tab-arrow" size={14}/>
+                  </motion.button>
+                ))}
+              </div>
+
+              <AnimatePresence initial={false}>
+                {selectedFile && (
+                  <motion.div
+                    key="dossier-pull-overlay"
+                    className="dossier-pull-overlay"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                    onClick={() => setActiveFile(null)}
+                  >
+                    <motion.section
+                      className="dossier-pull-sheet"
+                      role="dialog"
+                      aria-modal="true"
+                      aria-labelledby="dossier-pulled-title"
+                      initial={{ opacity: 0, y: 24, scale: 0.975 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 18, scale: 0.985 }}
+                      transition={{ type: 'spring', stiffness: 280, damping: 27 }}
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <motion.div
+                        layoutId={`dossier-file-${selectedFile.id}`}
+                        className="dossier-pull-folder"
+                        transition={{ type: 'spring', stiffness: 330, damping: 29 }}
+                      >
+                        <span className="dossier-tab-number">{selectedFile.number}</span>
+                        <strong id="dossier-pulled-title">{selectedFile.label}</strong>
+                        <span className="dossier-tab-code">OPEN FILE</span>
+                        <button type="button" aria-label="Return document to folder stack" onClick={() => setActiveFile(null)}>
+                          <X size={16}/>
+                        </button>
+                      </motion.div>
+
+                      <div className="dossier-paper dossier-pulled-paper" id="dossier-panel">
+                        <motion.div
+                          key={selectedFile.id}
+                          className="dossier-panel-content"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.2, delay: 0.08 }}
+                        >
+                          <div className="dossier-paper-heading">
+                            <div><span>DOCUMENT / {selectedFile.number}</span><h2>{selectedFile.label}</h2></div>
+                            <span className="dossier-paper-stamp">EB<br/>ARCHIVE</span>
+                          </div>
+                          <div className="dossier-paper-rule"><span>{selectedFile.type}</span><span>ACCESS / PUBLIC</span></div>
+                          <DossierContents id={selectedFile.id}/>
+                          <div className="dossier-paper-footer"><span>END OF FILE / {selectedFile.number}</span><span>EISHIT BALYAN</span></div>
+                        </motion.div>
+                      </div>
+
+                      <div className="dossier-pull-bottom">
+                        <span>DOCUMENT EXTRACTED FROM ARCHIVE</span>
+                        <button type="button" onClick={() => setActiveFile(null)}>RETURN TO FILES <ArrowUpRight size={12}/></button>
+                      </div>
+                    </motion.section>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
-          </div>
+          </LayoutGroup>
         </section>
 
         <footer className="dossier-footer">
