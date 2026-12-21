@@ -1,288 +1,327 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Mail, Menu, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, FileText, Mail } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
-import { PROJECTS, type Project } from '../../data/projects'
-import { RESUME_SKILLS, SECURITY_TOOLBOX } from '../../data/skills'
+import { PROJECTS } from '../../data/projects'
+import { RESUME_SKILLS, SECURITY_COVERED, SECURITY_TOOLBOX } from '../../data/skills'
 
-const NAV_ITEMS = [
-  { id: 'work', label: 'Work' },
-  { id: 'focus', label: 'Focus' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Journey' },
-  { id: 'contact', label: 'Contact' },
-]
+const DOSSIER_FILES = [
+  { id: 'about', number: '001', label: 'About', type: 'PROFILE / BIO' },
+  { id: 'projects', number: '002', label: 'Projects', type: 'SELECTED WORK' },
+  { id: 'security', number: '003', label: 'Cybersecurity', type: 'SECURITY PRACTICE' },
+  { id: 'development', number: '004', label: 'Development', type: 'SOFTWARE / BUILD' },
+  { id: 'experience', number: '005', label: 'Experience', type: 'WORK HISTORY' },
+  { id: 'education', number: '006', label: 'Education', type: 'ACADEMIC RECORD' },
+  { id: 'activities', number: '007', label: 'Activities', type: 'COMMUNITY / LEADERSHIP' },
+  { id: 'toolkit', number: '008', label: 'Toolkit', type: 'TECHNICAL INDEX' },
+  { id: 'contact', number: '009', label: 'Contact & Notes', type: 'CONNECTIONS / WRITING' },
+] as const
 
-function ProjectArtwork({ id }: { id: string }) {
-  if (id === 'finance-manager') {
-    return (
-      <div className="project-art project-art-finance" aria-hidden="true">
-        <div className="art-window-bar"><span className="art-window-dots"><i/><i/><i/></span><span>POCKET / FINANCE</span><span>01</span></div>
-        <div className="art-finance-body">
-          <div className="art-finance-heading"><span>PERSONAL FINANCE</span><b>OVERVIEW ↗</b></div>
-          <strong>Make every<br/>rupee count.</strong>
-          <div className="art-finance-total"><span>MONTHLY OVERVIEW</span><b>Budget / expenses / savings</b></div>
-          <div className="art-finance-bars"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-          <div className="art-finance-legend"><span><i/> Expenses</span><span><i/> Savings goal</span></div>
-          <div className="art-finance-bottom"><span>01 / TRACK</span><span>02 / PLAN</span><span>03 / SAVE</span></div>
-        </div>
-      </div>
-    )
-  }
+type DossierFileId = (typeof DOSSIER_FILES)[number]['id']
 
-  if (id === 'videosync') {
-    return (
-      <div className="project-art project-art-video" aria-hidden="true">
-        <div className="art-window-bar"><span className="art-window-dots"><i/><i/><i/></span><span>VIDEOSYNC / CONTROL</span><span>02</span></div>
-        <div className="art-video-body">
-          <div className="art-video-heading"><span>ACTIVE TABS</span><b>SYNC STATUS <i/></b></div>
-          <div className="art-video-grid">
-            <div className="art-video-tile art-video-active"><span> TAB 01 · ACTIVE</span><b>▶</b><small>PLAYING NOW</small></div>
-            <div className="art-video-tile"><span>TAB 02 · IDLE</span><b>Ⅱ</b><small>PAUSED</small></div>
-            <div className="art-video-tile"><span>TAB 03 · IDLE</span><b>Ⅱ</b><small>PAUSED</small></div>
-          </div>
-          <div className="art-video-rule"><span>ACTIVE TAB CHANGED</span><b>→</b><span>PLAYBACK SYNCED</span></div>
-        </div>
-      </div>
-    )
-  }
-
+function DossierField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="project-art project-art-topic" aria-hidden="true">
-      <div className="art-window-bar"><span className="art-window-dots"><i/><i/><i/></span><span>TOPICGUESSER / AI</span><span>03</span></div>
-      <div className="art-topic-body">
-        <div className="art-topic-file"><span>PDF / INPUT</span><b>research<br/>document.pdf</b><i>↗</i></div>
-        <div className="art-topic-flow"><span/><span/><span/></div>
-        <div className="art-topic-result">
-          <span>MODEL OUTPUT</span>
-          <b>Predicted topic</b>
-          <strong>TECHNOLOGY</strong>
-          <div><i/></div>
-          <small>TF-IDF · CLASSIFICATION</small>
-        </div>
-        <div className="art-topic-foot"><span>LOGISTIC REGRESSION</span><span>NAIVE BAYES</span></div>
-      </div>
+    <div className="dossier-field">
+      <span>{label}</span>
+      <strong>{value}</strong>
     </div>
   )
 }
 
-export function MobilePortfolio() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [activeSection, setActiveSection] = useState('home')
-  const [menuOpen, setMenuOpen] = useState(false)
+function DossierTags({ items }: { items: string[] }) {
+  return <div className="dossier-tags">{items.map((item) => <span key={item}>{item}</span>)}</div>
+}
 
-  useEffect(() => {
-    const sections = ['home', 'work', 'focus', 'about', 'experience', 'contact']
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null)
-    if (!('IntersectionObserver' in window)) return
+function DossierRecord({ index, eyebrow, title, description, points, stack }: {
+  index: string
+  eyebrow: string
+  title: string
+  description: string
+  points?: string[]
+  stack?: string[]
+}) {
+  return (
+    <article className="dossier-record">
+      <div className="dossier-record-top"><span>{index} / {eyebrow}</span><i>RECORD</i></div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      {points && <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>}
+      {stack && <DossierTags items={stack}/>}
+    </article>
+  )
+}
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActiveSection(visible.target.id)
-      },
-      { rootMargin: '-16% 0px -64% 0px', threshold: [0, 0.2, 0.45, 0.7] },
+function DossierContents({ id }: { id: DossierFileId }) {
+  if (id === 'about') {
+    return (
+      <>
+        <p className="dossier-lead">A computer science student interested in understanding how software is built, how systems fail, and how to make both easier to reason about.</p>
+        <p className="dossier-paragraph">I'm studying Computer Science at Jaypee Institute of Information Technology, Noida. My interests sit between cybersecurity and software engineering: tracing network behaviour, working in Linux environments, and building applications that solve practical problems.</p>
+        <div className="dossier-field-grid">
+          <DossierField label="CURRENT ROLE" value="Student · B.Tech CSE"/>
+          <DossierField label="INSTITUTE" value="JIIT, Noida"/>
+          <DossierField label="LOCATION" value={CONTACT_INFO.location}/>
+          <DossierField label="AVAILABILITY" value={CONTACT_INFO.status}/>
+        </div>
+      </>
     )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
+  }
 
-  useEffect(() => {
-    if (!selectedProject) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedProject(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedProject])
+  if (id === 'projects') {
+    return (
+      <>
+        <p className="dossier-lead">A selection of applications and tools, with the implementation details behind each build.</p>
+        {PROJECTS.map((project, index) => (
+          <DossierRecord
+            key={project.id}
+            index={String(index + 1).padStart(2, '0')}
+            eyebrow={project.tagline}
+            title={project.name}
+            description={project.points[0]}
+            points={project.points.slice(1)}
+            stack={project.stack}
+          />
+        ))}
+        <p className="dossier-footnote">Only projects with a verified public destination receive an external project link in this portfolio.</p>
+      </>
+    )
+  }
 
-  const jumpTo = (id: string) => {
-    setActiveSection(id)
-    setMenuOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (id === 'security') {
+    const internship = EXPERIENCE.find((entry) => entry.id === 'edulinkup')
+    return (
+      <>
+        <p className="dossier-lead">Hands-on cybersecurity learning focused on network discovery, vulnerability identification and practical security tooling.</p>
+        {internship && (
+          <DossierRecord
+            index="01"
+            eyebrow="INTERNSHIP"
+            title={internship.title}
+            description={`${internship.org} · ${internship.place} · ${internship.period}`}
+            points={internship.points}
+            stack={SECURITY_TOOLBOX}
+          />
+        )}
+        <div className="dossier-subheading"><span>AREAS COVERED</span><small>FROM RESUME</small></div>
+        <DossierTags items={SECURITY_COVERED}/>
+        <div className="dossier-subheading"><span>SECURITY TOOLBOX</span><small>TOOLS</small></div>
+        <DossierTags items={SECURITY_TOOLBOX}/>
+      </>
+    )
+  }
+
+  if (id === 'development') {
+    return (
+      <>
+        <p className="dossier-lead">Application development across Android, cross-platform UI and general-purpose programming.</p>
+        {RESUME_SKILLS.filter((group) => group.label !== 'tools').map((group, index) => (
+          <div className="dossier-skill-group" key={group.label}>
+            <div className="dossier-record-top"><span>0{index + 1} / {group.label}</span><i>SKILLS</i></div>
+            <DossierTags items={group.items}/>
+          </div>
+        ))}
+      </>
+    )
+  }
+
+  if (id === 'experience') {
+    return (
+      <>
+        <p className="dossier-lead">Practical exposure, collaborative work and ongoing learning.</p>
+        {EXPERIENCE.filter((entry) => entry.kind === 'work').map((entry, index) => (
+          <DossierRecord
+            key={entry.id}
+            index={String(index + 1).padStart(2, '0')}
+            eyebrow={entry.period}
+            title={entry.title}
+            description={`${entry.org} · ${entry.place}`}
+            points={entry.points}
+          />
+        ))}
+      </>
+    )
+  }
+
+  if (id === 'education') {
+    return (
+      <>
+        <p className="dossier-lead">Academic background and current study.</p>
+        {EXPERIENCE.filter((entry) => entry.kind === 'education').map((entry, index) => (
+          <DossierRecord
+            key={entry.id}
+            index={String(index + 1).padStart(2, '0')}
+            eyebrow={entry.period}
+            title={entry.title}
+            description={`${entry.org} · ${entry.place}`}
+            points={entry.points}
+          />
+        ))}
+      </>
+    )
+  }
+
+  if (id === 'activities') {
+    return (
+      <>
+        <p className="dossier-lead">Community roles and student-led activities across technology, volunteering and open source.</p>
+        {EXPERIENCE.filter((entry) => entry.kind === 'volunteer').map((entry, index) => (
+          <DossierRecord
+            key={entry.id}
+            index={String(index + 1).padStart(2, '0')}
+            eyebrow={entry.period}
+            title={entry.title}
+            description={`${entry.org} · ${entry.place}`}
+            points={entry.points}
+          />
+        ))}
+      </>
+    )
+  }
+
+  if (id === 'toolkit') {
+    return (
+      <>
+        <p className="dossier-lead">A practical index of languages, platforms and developer tools listed in the technical skills section.</p>
+        {RESUME_SKILLS.map((group, index) => (
+          <div className="dossier-skill-group" key={group.label}>
+            <div className="dossier-record-top"><span>0{index + 1} / {group.label}</span><i>INDEX</i></div>
+            <DossierTags items={group.items}/>
+          </div>
+        ))}
+        <div className="dossier-skill-group">
+          <div className="dossier-record-top"><span>05 / SECURITY</span><i>INDEX</i></div>
+          <DossierTags items={SECURITY_TOOLBOX}/>
+        </div>
+      </>
+    )
   }
 
   return (
-    <div className="mobile-portfolio">
-      <header className="mobile-site-header">
-        <a className="mobile-brand" href="#home" onClick={() => { setActiveSection('home'); setMenuOpen(false) }}>
-          <span className="mobile-brand-mark">EB</span>
-          <span className="mobile-brand-copy"><strong>Eishit Balyan</strong><small>CYBERSECURITY / SOFTWARE</small></span>
-        </a>
-        <div className="mobile-header-actions">
-          <a className="mobile-notes-link" href="/docs/">Field notes <ArrowUpRight size={13}/></a>
-          <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-            {menuOpen ? <X size={17}/> : <Menu size={17}/>}
-          </button>
-        </div>
-        {menuOpen && (
-          <nav className="mobile-menu-panel" aria-label="Page navigation">
-            {NAV_ITEMS.map((item, index) => (
-              <button type="button" key={item.id} data-active={activeSection === item.id} onClick={() => jumpTo(item.id)}>
-                <span>0{index + 1}</span>{item.label}<ArrowUpRight size={14}/>
-              </button>
-            ))}
-          </nav>
-        )}
+    <>
+      <p className="dossier-lead">For internship opportunities, collaboration, technical discussions and longer-form project notes.</p>
+      <div className="dossier-contact-list">
+        <a href={`mailto:${CONTACT_INFO.email}`}><span><small>EMAIL</small><strong>{CONTACT_INFO.email}</strong></span><Mail size={16}/></a>
+        <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer"><span><small>GITHUB</small><strong>github.com/Eishit-Balyan</strong></span><ArrowUpRight size={16}/></a>
+        <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer"><span><small>LINKEDIN</small><strong>Connect professionally</strong></span><ArrowUpRight size={16}/></a>
+        <a href={CONTACT_INFO.resume} download="Eishit_Balyan_Resume.pdf"><span><small>DOCUMENT</small><strong>Download résumé</strong></span><ArrowUpRight size={16}/></a>
+        <a href="/docs/"><span><small>FIELD NOTES</small><strong>Technical write-ups &amp; lab notes</strong></span><FileText size={16}/></a>
+      </div>
+      <div className="dossier-field-grid">
+        <DossierField label="LOCATION" value={CONTACT_INFO.location}/>
+        <DossierField label="STATUS" value={CONTACT_INFO.status}/>
+      </div>
+    </>
+  )
+}
+
+export function MobilePortfolio() {
+  const [activeFile, setActiveFile] = useState<DossierFileId | null>('about')
+  const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
+
+  return (
+    <div className="mobile-portfolio dossier-portfolio">
+      <header className="dossier-header">
+        <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><span>EB</span><strong>EISHIT / ARCHIVE</strong></a>
+        <span className="dossier-header-status"><i/> SYSTEM ONLINE</span>
       </header>
 
-      <main>
-        <section className="mobile-hero mobile-container" id="home">
-          <div className="mobile-hero-overline">
-            <span><i/> JIIT NOIDA · COMPUTER SCIENCE</span>
-            <span>PORTFOLIO / 2026</span>
-          </div>
-          <div className="mobile-hero-layout">
-            <div className="mobile-hero-copy">
-              <p className="mobile-eyebrow">CYBERSECURITY &amp; SOFTWARE DEVELOPMENT</p>
-              <h1>Building with<br/>curiosity.<br/><em>Thinking in systems.</em></h1>
-              <p className="mobile-hero-description">
-                I'm Eishit — a computer science student interested in how software is built, how systems fail, and how to make both easier to understand.
-              </p>
-              <div className="mobile-hero-actions">
-                <button type="button" className="mobile-button mobile-button-primary" onClick={() => jumpTo('work')}>Explore selected work <ArrowDown size={14}/></button>
-                <a className="mobile-text-link" href={CONTACT_INFO.resume} download="Eishit_Balyan_Resume.pdf">View résumé <ArrowUpRight size={14}/></a>
-              </div>
+      <main className="dossier-main">
+        <div className="dossier-topline"><span>PERSONAL PORTFOLIO / CLASSIFIED INDEX</span><span>NO. 001—009</span></div>
+
+        <section className="dossier-profile" aria-labelledby="dossier-name">
+          <div className="dossier-profile-tab"><span>000</span><strong>IDENTITY RECORD</strong><small>PRIMARY FILE</small></div>
+          <div className="dossier-profile-content">
+            <div className="dossier-profile-photo">
+              <img src="/portrait.jpg" alt="Portrait of Eishit Balyan" width="420" height="520" fetchPriority="high" decoding="async"/>
+              <span>SUBJECT / EB-01</span>
             </div>
-            <div className="mobile-portrait-wrap">
-              <div className="mobile-portrait-frame">
-                <img src="/portrait.jpg" alt="Portrait of Eishit Balyan" width="420" height="520" fetchPriority="high" decoding="async"/>
-                <span className="mobile-portrait-caption">NOIDA, INDIA <i>·</i> AVAILABLE FOR INTERNSHIPS</span>
-              </div>
-              <span className="mobile-portrait-index">EB / 01</span>
+            <div className="dossier-profile-copy">
+              <span className="dossier-field-label">NAME / SUBJECT</span>
+              <h1 id="dossier-name">{CONTACT_INFO.name}</h1>
+              <p>{CONTACT_INFO.title}</p>
+              <div className="dossier-status"><i/>{CONTACT_INFO.status.toUpperCase()}</div>
             </div>
           </div>
-          <div className="mobile-hero-bottom"><span>SCROLL TO EXPLORE</span><span className="mobile-scroll-line"/><span>01 — 06</span></div>
+          <div className="dossier-profile-footer">
+            <span><small>BASE</small><strong>{CONTACT_INFO.location}</strong></span>
+            <span><small>INSTITUTE</small><strong>JIIT / NOIDA</strong></span>
+            <span><small>DISCIPLINE</small><strong>CS / CYBER</strong></span>
+          </div>
         </section>
 
-        <section className="mobile-work-section" id="work">
-          <div className="mobile-container">
-            <div className="mobile-section-intro">
-              <div><span className="mobile-section-kicker">01 / SELECTED WORK</span><h2>Built, tested<br/><em>and documented.</em></h2></div>
-              <p>A small selection of software projects. Open a case to see the problem, implementation and tools behind it.</p>
-            </div>
-            <div className="mobile-project-list">
-              {PROJECTS.map((project, index) => (
-                <button type="button" className="mobile-work-card" key={project.id} onClick={() => setSelectedProject(project)} aria-label={`View details for ${project.name}`}>
-                  <ProjectArtwork id={project.id}/>
-                  <div className="mobile-work-card-info">
-                    <div className="mobile-work-card-title">
-                      <div><span>{String(index + 1).padStart(2, '0')} / {project.tagline}</span><h3>{project.name}</h3></div>
-                      <span className="mobile-work-arrow"><ArrowUpRight size={18}/></span>
-                    </div>
-                    <div className="mobile-work-tags">{project.stack.slice(0, 4).map((item) => <span key={item}>{item}</span>)}</div>
-                  </div>
+        <section className="dossier-index" aria-labelledby="dossier-index-title">
+          <div className="dossier-index-heading">
+            <div><span>FILE DIRECTORY / 09 ENTRIES</span><h2 id="dossier-index-title">Portfolio records</h2></div>
+            <span className="dossier-index-hint">TAP TO OPEN <ArrowDownRight size={13}/></span>
+          </div>
+
+          <div className="dossier-workspace">
+            <div className="dossier-tab-stack" role="tablist" aria-label="Portfolio documents">
+              {DOSSIER_FILES.map((file, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`dossier-tab-${file.id}`}
+                  aria-controls="dossier-panel"
+                  aria-selected={activeFile === file.id}
+                  aria-expanded={activeFile === file.id}
+                  data-active={activeFile === file.id}
+                  data-side={index % 2 === 0 ? 'left' : 'right'}
+                  className="dossier-tab"
+                  key={file.id}
+                  onClick={() => setActiveFile((current) => current === file.id ? null : file.id)}
+                >
+                  <span className="dossier-tab-number">{file.number}</span>
+                  <strong>{file.label}</strong>
+                  <span className="dossier-tab-code">{activeFile === file.id ? 'OPEN' : 'FILE'}</span>
+                  <ArrowUpRight className="dossier-tab-arrow" size={14}/>
                 </button>
               ))}
             </div>
-            <div className="mobile-work-footnote"><span>SELECTED PROJECTS</span><span>INTERFACE PREVIEWS ARE ILLUSTRATIVE</span></div>
-          </div>
-        </section>
 
-        <section className="mobile-focus-section mobile-container" id="focus">
-          <div className="mobile-section-heading-dark"><span className="mobile-section-kicker">02 / AREAS OF FOCUS</span><h2>Where curiosity<br/><em>turns into practice.</em></h2></div>
-          <div className="mobile-focus-grid">
-            <article className="mobile-focus-card"><span>01</span><h3>Security &amp; systems</h3><p>Exploring network behaviour, Linux environments, vulnerability assessment and defensive visibility.</p><div>{SECURITY_TOOLBOX.slice(0, 4).map((item) => <i key={item}>{item}</i>)}</div></article>
-            <article className="mobile-focus-card"><span>02</span><h3>Application development</h3><p>Building practical Android and web applications, with attention to data flow and usable interfaces.</p><div><i>Java</i><i>Kotlin</i><i>Flutter</i><i>JavaScript</i></div></article>
-            <article className="mobile-focus-card"><span>03</span><h3>Learning in public</h3><p>Turning experiments, debugging and technical reading into notes that can be revisited and explained.</p><a href="/docs/">Read field notes <ArrowUpRight size={13}/></a></article>
-          </div>
-        </section>
-
-        <section className="mobile-about-section" id="about">
-          <div className="mobile-container mobile-about-layout">
-            <div><span className="mobile-section-kicker">03 / ABOUT</span><h2>More interested<br/>in the <em>why.</em></h2></div>
-            <div className="mobile-about-copy">
-              <p>I'm studying Computer Science at Jaypee Institute of Information Technology, Noida. My interests sit between cybersecurity and software engineering.</p>
-              <p>I like understanding systems below the surface: tracing a network request, figuring out why an application behaves unexpectedly, or building a tool that makes a workflow clearer.</p>
-              <p>The goal is to keep moving from tutorials to practical work I can test, explain and improve.</p>
-              <div className="mobile-about-signoff"><span>EB.</span><span>COMPUTER SCIENCE / JIIT</span></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mobile-journey-section mobile-container" id="experience">
-          <div className="mobile-section-heading-dark"><span className="mobile-section-kicker">04 / THE JOURNEY</span><h2>Learning by<br/><em>doing the work.</em></h2></div>
-          <ol className="mobile-timeline">
-            {EXPERIENCE.map((entry, index) => (
-              <li key={entry.id}>
-                <span className="mobile-timeline-count">0{index + 1}</span>
-                <div className="mobile-timeline-content">
-                  <p className="mobile-timeline-period">{entry.period}</p>
-                  <h3>{entry.title}</h3>
-                  <p className="mobile-timeline-org">{entry.org} · {entry.place}</p>
-                  <ul>{entry.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="mobile-stack-section">
-          <div className="mobile-container">
-            <div className="mobile-stack-heading"><span className="mobile-section-kicker">05 / THE TOOLKIT</span><h2>Tools I work with.</h2></div>
-            <div className="mobile-stack-groups">
-              {RESUME_SKILLS.map((group) => (
-                <div className="mobile-stack-group" key={group.label}>
-                  <h3>{group.label}</h3>
-                  <div className="mobile-chip-list">{group.items.map((item) => <span className="mobile-chip" key={item}>{item}</span>)}</div>
-                </div>
-              ))}
-              <div className="mobile-stack-group">
-                <h3>security tools</h3>
-                <div className="mobile-chip-list">{SECURITY_TOOLBOX.map((item) => <span className="mobile-chip mobile-chip-security" key={item}>{item}</span>)}</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mobile-contact-section mobile-container" id="contact">
-          <div className="mobile-contact-card">
-            <span className="mobile-section-kicker">06 / START A CONVERSATION</span>
-            <h2>Have something<br/><em>worth building?</em></h2>
-            <p>For internships, collaboration or a technical conversation, reach out.</p>
-            <a className="mobile-contact-email" href={`mailto:${CONTACT_INFO.email}`}><Mail size={17}/>{CONTACT_INFO.email}<ArrowUpRight size={16}/></a>
-            <div className="mobile-social-links">
-              <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13}/></a>
-              <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13}/></a>
-              <a href={CONTACT_INFO.resume} download="Eishit_Balyan_Resume.pdf">Résumé <ArrowUpRight size={13}/></a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="mobile-footer mobile-container">
-        <span>© {new Date().getFullYear()} EISHIT BALYAN</span>
-        <a href="#home">BACK TO TOP ↑</a>
-        <span>BUILT WITH INTENT.</span>
-      </footer>
-
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div className="mobile-project-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
-            <motion.section
-              aria-labelledby="mobile-project-title"
-              aria-modal="true"
-              className="mobile-project-sheet"
-              role="dialog"
-              initial={{ y: 32, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 22, opacity: 0 }}
-              transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-              onClick={(event) => event.stopPropagation()}
+            <div
+              className="dossier-paper"
+              id="dossier-panel"
+              role="tabpanel"
+              aria-labelledby={selectedFile ? `dossier-tab-${selectedFile.id}` : undefined}
             >
-              <div className="mobile-sheet-top"><span>PROJECT NOTES / {selectedProject.tagline.toUpperCase()}</span><button type="button" aria-label="Close project details" onClick={() => setSelectedProject(null)}><X size={17}/></button></div>
-              <h2 id="mobile-project-title">{selectedProject.name}</h2>
-              <div className="mobile-chip-list">{selectedProject.stack.map((item) => <span className="mobile-chip" key={item}>{item}</span>)}</div>
-              <ul className="mobile-project-points">{selectedProject.points.map((point) => <li key={point}>{point}</li>)}</ul>
-              {selectedProject.link && <a className="mobile-button mobile-button-primary" href={selectedProject.link} target="_blank" rel="noreferrer">Open project <ArrowUpRight size={14}/></a>}
-            </motion.section>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <AnimatePresence mode="wait" initial={false}>
+                {selectedFile ? (
+                  <motion.div
+                    key={selectedFile.id}
+                    className="dossier-panel-content"
+                    initial={{ opacity: 0, y: 7 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -5 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <div className="dossier-paper-heading">
+                      <div><span>DOCUMENT / {selectedFile.number}</span><h2>{selectedFile.label}</h2></div>
+                      <span className="dossier-paper-stamp">EB<br/>ARCHIVE</span>
+                    </div>
+                    <div className="dossier-paper-rule"><span>{selectedFile.type}</span><span>ACCESS / PUBLIC</span></div>
+                    <DossierContents id={selectedFile.id}/>
+                    <div className="dossier-paper-footer"><span>END OF FILE / {selectedFile.number}</span><span>EISHIT BALYAN</span></div>
+                  </motion.div>
+                ) : (
+                  <motion.div className="dossier-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                    <span>NO FILE SELECTED</span>
+                    <strong>Choose a document<br/>from the directory above.</strong>
+                    <small>Each file contains a different part of the portfolio.</small>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+
+        <footer className="dossier-footer">
+          <span>© {new Date().getFullYear()} EISHIT BALYAN</span>
+          <a href={CONTACT_INFO.resume} download="Eishit_Balyan_Resume.pdf">RÉSUMÉ <ArrowUpRight size={12}/></a>
+          <span>END / EB-01</span>
+        </footer>
+      </main>
     </div>
   )
 }
