@@ -3,6 +3,8 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-m
 import { ArrowUpRight, Download, FileText, Mail, X } from 'lucide-react'
 import StarBorder from '../StarBorder'
 import Dither from './Dither'
+import { Pixels } from '../Pixels'
+import { EB_MARK } from '../../data/pixelArt'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS } from '../../data/projects'
@@ -282,8 +284,7 @@ export function MobilePortfolio() {
         />
       </div>
       <header className="dossier-header">
-        <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><span>EB</span><strong>EISHIT / ARCHIVE</strong></a>
-        <span className="dossier-header-status"><i/> SYSTEM ONLINE</span>
+        <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><Pixels rows={EB_MARK} className="dossier-wordmark-mark" title={CONTACT_INFO.name} /><strong>EISHIT / ARCHIVE</strong></a>
       </header>
 
       <main className="dossier-main">
@@ -304,7 +305,7 @@ export function MobilePortfolio() {
               <span className="dossier-field-label">NAME / SUBJECT</span>
               <h1 id="dossier-name">{CONTACT_INFO.name}</h1>
               <p>{CONTACT_INFO.title}</p>
-              <div className="dossier-status"><i/>{CONTACT_INFO.status.toUpperCase()}</div>
+              <div className="dossier-status">{CONTACT_INFO.status.toUpperCase()}</div>
             </div>
           </div>
           <div className="dossier-profile-footer">
