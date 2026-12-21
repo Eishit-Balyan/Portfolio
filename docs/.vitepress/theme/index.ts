@@ -4,17 +4,22 @@ import type { Theme } from 'vitepress'
 import ArticleMeta from './components/ArticleMeta.vue'
 import './notebook.css'
 
+const PORTFOLIO_URL = 'https://portfolio-ten-lemon-59.vercel.app/'
+
 const Layout = {
   setup() {
     return () =>
       h(DefaultTheme.Layout, null, {
         'doc-before': () =>
-          h('a', { class: 'fn-mobile-back', href: '/docs/', 'aria-label': 'Back to all notes' }, [
-            h('span', { 'aria-hidden': 'true' }, '‹'),
-            'All notes',
+          h('div', { class: 'fn-mobile-doc-nav' }, [
+            h('a', { class: 'fn-mobile-back', href: '/docs/', 'aria-label': 'Back to Field Notes overview' }, [
+              h('span', { 'aria-hidden': 'true' }, '‹'),
+              'Overview',
+            ]),
+            h('a', { class: 'fn-mobile-portfolio', href: PORTFOLIO_URL, 'aria-label': 'Return to the portfolio website' }, '← Portfolio'),
           ]),
         'nav-bar-content-after': () =>
-          h('a', { class: 'fn-portfolio-link', href: '/', 'aria-label': 'Return to portfolio' }, '← Portfolio'),
+          h('a', { class: 'fn-portfolio-link', href: PORTFOLIO_URL, 'aria-label': 'Return to portfolio' }, '← Portfolio'),
         'layout-bottom': () =>
           h('a', {
             class: 'fn-vitepress-credit',
