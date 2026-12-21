@@ -67,7 +67,7 @@ interface CircuitBackdropProps {
   className?: string
 }
 
-export function CircuitBackdrop({ className = 'fixed inset-0 z-[1]' }: CircuitBackdropProps) {
+export function CircuitBackdrop({ className = 'circuit-backdrop' }: CircuitBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
