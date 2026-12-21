@@ -19,15 +19,7 @@ The VitePress site lives in `docs/` and is deployed at `/docs/`.
 - **Field Notes** is the main library for finished technical write-ups, project documentation, architecture notes and lab reports.
 - **Daily Log** is a separate journal at `/docs/daily/`. It is intentionally not mixed into the main write-up index.
 
-The site is static. There is no database or browser-side publishing form. To publish a daily entry:
-
-1. Create a Markdown file in `docs/daily/` named with the date, for example `2026-12-21.md`.
-2. Start from `templates/daily-entry.md`.
-3. Replace the prompts with the day's notes. Keep it informal; it does not need to read like a finished article.
-4. Add a link to the new file under **Entries** in `docs/daily/index.md`, newest first.
-5. Commit and push the changes. Vercel will deploy the updated journal with the rest of the site.
-
-The **Add a daily entry** link on the Daily Log page opens GitHub's new-file editor for `docs/daily/`. It requires you to be signed in to GitHub and to commit the new Markdown file.
+Both sections are maintained as Markdown in the repository. To add a daily entry, create a dated Markdown file in `docs/daily/` using the code editor, then add its link under **Entries** in `docs/daily/index.md`. Use `templates/daily-entry.md` as the starting structure. Keep newest entries first. There is no public submission control on the website.
 
 ## Add assets
 
@@ -56,7 +48,7 @@ Each workstation window has its own component in `src/windows/`. The shell and m
 
 ## Documentation theme
 
-VitePress configuration and theme files live in `docs/.vitepress/`. Main articles are Markdown files under `docs/architecture/`, `docs/projects/` and `docs/labs/`. The Daily Log is kept in its own `docs/daily/` section.
+VitePress configuration and theme files live in `docs/.vitepress/`. Main articles are Markdown files under `docs/architecture/`, `docs/projects/` and `docs/labs/`. Daily entries live separately in `docs/daily/`.
 
 ## Deploy
 
