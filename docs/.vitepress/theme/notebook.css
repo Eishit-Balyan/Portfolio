@@ -378,9 +378,10 @@ body {
    Desktop keeps the three-column documentation architecture; mobile becomes
    a notes library + focused reading surface.
    ========================================================================== */
-.fn-mobile-home { display:none; }
 .fn-portfolio-link { display:inline-flex; margin-left:12px; padding:5px 10px; border:1px solid rgba(47,107,76,.3); border-radius:5px; color:var(--vp-c-brand-1); background:rgba(47,107,76,.06); font: .78rem var(--vp-font-family-mono); text-decoration:none; }
+.fn-mobile-doc-nav { display:none; }
 .fn-mobile-back { display:none; }
+.fn-mobile-portfolio { display:none; }
 
 @media (max-width: 767px) {
   :root {
@@ -445,15 +446,32 @@ body {
   .VPDocAside {
     display:none !important;
   }
-  .fn-mobile-back {
+  .fn-mobile-doc-nav {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    width:100%;
+    max-width:720px;
+    margin:16px auto 0;
+    padding:0 20px;
+    box-sizing:border-box;
+  }
+  .fn-mobile-back,
+  .fn-mobile-portfolio {
     display:inline-flex;
     align-items:center;
     gap:7px;
-    margin:18px 19px 0;
     color:#42664b;
     font-family:var(--vp-font-family-mono);
     font-size:11px;
     text-decoration:none;
+  }
+  .fn-mobile-portfolio {
+    padding:5px 8px;
+    border:1px solid rgba(47,107,76,.28);
+    border-radius:5px;
+    background:rgba(47,107,76,.055);
   }
   .fn-mobile-back span {
     font-size:20px;
@@ -667,22 +685,33 @@ body {
     pointer-events: auto;
   }
 
-  /* Only swap the docs landing page to the Notes inbox.
-     Keep the body of every actual write-up visible on mobile. */
-  body:has(.fn-mobile-home) .vp-doc > :not(.fn-mobile-home) {
-    display: none !important;
-  }
-
   .VPDocAside,
   .VPDocAsideOutline {
     display: none !important;
   }
 
-  .VPDoc .content,
+  .VPDoc .container {
+    box-sizing:border-box;
+    width:100%;
+    max-width:760px;
+    margin-inline:auto;
+  }
+
+  .VPDoc .content {
+    box-sizing:border-box;
+    min-width:0;
+    width:100%;
+    max-width:760px;
+    margin-inline:auto;
+    padding:0 20px !important;
+  }
+
   .VPDoc .content-container {
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
+    box-sizing:border-box;
+    min-width:0;
+    width:100%;
+    max-width:680px !important;
+    margin-inline:auto;
   }
 
   .vp-doc img,
