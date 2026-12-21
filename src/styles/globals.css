@@ -1448,8 +1448,6 @@ body {
   color: #b9d0b6;
   font: 600 8px var(--font-mono);
   letter-spacing: .07em;
-  opacity: 0;
-  animation: dossier-status-pop .52s cubic-bezier(.2,.8,.2,1) 2s both;
 }
 
 .dossier-profile-footer {
@@ -2338,24 +2336,53 @@ body {
   font-weight: 600;
 }
 
-.dossier-footer-resume {
-  align-self: center;
-  margin-inline: auto;
-}
 
 .dossier-contact-list a.star-border.dossier-contact-resume {
   align-self: center;
   margin-inline: auto;
 }
 
-@keyframes dossier-status-pop {
-  from { opacity: 0; transform: translateY(9px) scale(.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+
+
+/* Primary résumé action sits immediately before the records directory. */
+.dossier-featured-resume {
+  display: flex;
+  width: min(100%, 280px);
+  min-height: 48px;
+  margin: 0 auto 30px;
+}
+
+/* The internship notice and floating Field Notes shortcut share a Framer Motion layoutId. */
+.dossier-floating-notes {
+  position: fixed;
+  z-index: 80;
+  top: calc(env(safe-area-inset-top) + 68px);
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(159, 202, 158, .72);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #203d29, #101b14);
+  color: #d9f99d;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(235, 250, 225, .12);
+  -webkit-tap-highlight-color: transparent;
+  transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.dossier-floating-notes:hover,
+.dossier-floating-notes:focus-visible {
+  border-color: #d9f99d;
+  background: linear-gradient(145deg, #2c5137, #17291d);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .4), 0 0 18px rgba(159, 202, 158, .2);
+}
+
+.dossier-floating-notes:focus-visible {
+  outline: 2px solid #d9f99d;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dossier-status {
-    opacity: 1;
-    animation: none !important;
-  }
+  .dossier-floating-notes { transition: none !important; }
 }
