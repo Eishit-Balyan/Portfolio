@@ -245,13 +245,15 @@ export function MobilePortfolio() {
   const reduceMotion = useReducedMotion()
   const [activeFile, setActiveFile] = useState<DossierFileId | null>(null)
   const [showInternshipStatus, setShowInternshipStatus] = useState(false)
-  const [showWriteupsNotification, setShowWriteupsNotification] = useState(false)
-  const [showWriteupsButton, setShowWriteupsButton] = useState(false)
+  const [writeupsPhase, setWriteupsPhase] = useState<'hidden' | 'notification' | 'button'>('hidden')
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
 
   useEffect(() => {
     const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), reduceMotion ? 0 : 2000)
-    const notificationTimer = window.setTimeout(() => setShowWriteupsNotification(true), reduceMotion ? 0 : 2800)
+    const notificationTimer = window.setTimeout(
+      () => setWriteupsPhase(reduceMotion ? 'button' : 'notification'),
+      reduceMotion ? 0 : 2800,
+    )
 
     return () => {
       window.clearTimeout(statusTimer)
@@ -260,16 +262,12 @@ export function MobilePortfolio() {
   }, [reduceMotion])
 
   useEffect(() => {
-    if (!showWriteupsNotification) return
+    if (writeupsPhase !== 'notification') return
 
-    // Fallback dismissal in case CSS animation events are interrupted by a browser.
-    const fallbackTimer = window.setTimeout(() => {
-      setShowWriteupsNotification(false)
-      setShowWriteupsButton(true)
-    }, 5900)
-
-    return () => window.clearTimeout(fallbackTimer)
-  }, [showWriteupsNotification])
+    // State transition guarantees the notice is removed even if a visual animation is interrupted.
+    const dismissTimer = window.setTimeout(() => setWriteupsPhase('button'), 5600)
+    return () => window.clearTimeout(dismissTimer)
+  }, [writeupsPhase])
 
   useEffect(() => {
     if (!activeFile) return
@@ -354,20 +352,26 @@ export function MobilePortfolio() {
           </div>
         </motion.section>
 
-        {showWriteupsNotification && (
-          <div
+        {writeupsPhase === 'notification' && (
+          <motion.div
             className="dossier-writeups-notification"
             role="status"
-            onAnimationEnd={(event) => {
-              if (event.target !== event.currentTarget || event.animationName !== 'dossier-writeups-notice-lifecycle') return
-              setShowWriteupsNotification(false)
-              setShowWriteupsButton(true)
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
+            animate={{
+              opacity: [0, 1, 1, 0],
+              y: [8, 0, 0, -7],
+              scale: [0.97, 1, 1, 0.97],
+            }}
+            transition={{
+              duration: 5.5,
+              times: [0, 0.06, 0.91, 1],
+              ease: 'easeInOut',
             }}
           >
             <NotebookText size={15} strokeWidth={1.8} aria-hidden="true"/>
             <span>Read My Write-ups</span>
             <span className="dossier-writeups-notification-tag">FIELD NOTES</span>
-          </div>
+          </motion.div>
         )}
 
         <StarBorder
@@ -394,7 +398,7 @@ export function MobilePortfolio() {
           <ArrowUpRight size={14} aria-hidden="true"/>
         </StarBorder>
 
-        {showWriteupsButton && (
+        {writeupsPhase === 'button' && (
           <motion.a
             href="/docs/"
             target="_top"
