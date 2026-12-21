@@ -276,7 +276,7 @@ export function MobilePortfolio() {
           <LayoutGroup id="portfolio-dossier-files">
             <div className="dossier-workspace">
               <div className="dossier-tab-stack" role="group" aria-label="Portfolio documents">
-                {DOSSIER_FILES.filter((file) => file.id !== activeFile).map((file, index) => (
+                {DOSSIER_FILES.filter((file) => file.id !== activeFile).map((file) => (
                   <motion.button
                     layoutId={`dossier-file-${file.id}`}
                     layout="position"
