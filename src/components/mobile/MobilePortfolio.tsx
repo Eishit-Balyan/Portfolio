@@ -257,14 +257,12 @@ export function MobilePortfolio() {
           </div>
 
           <div className="dossier-workspace">
-            <div className="dossier-tab-stack" role="tablist" aria-label="Portfolio documents">
+            <div className="dossier-tab-stack" role="group" aria-label="Portfolio documents">
               {DOSSIER_FILES.map((file, index) => (
                 <button
                   type="button"
-                  role="tab"
                   id={`dossier-tab-${file.id}`}
                   aria-controls="dossier-panel"
-                  aria-selected={activeFile === file.id}
                   aria-expanded={activeFile === file.id}
                   data-active={activeFile === file.id}
                   data-side={index % 2 === 0 ? 'left' : 'right'}
@@ -283,7 +281,7 @@ export function MobilePortfolio() {
             <div
               className="dossier-paper"
               id="dossier-panel"
-              role="tabpanel"
+              role="region"
               aria-labelledby={selectedFile ? `dossier-tab-${selectedFile.id}` : undefined}
             >
               <AnimatePresence mode="wait" initial={false}>
