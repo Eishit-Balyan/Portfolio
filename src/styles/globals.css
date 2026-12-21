@@ -2188,3 +2188,52 @@ body {
     transform: none !important;
   }
 }
+
+
+/* Prominent résumé download actions on desktop and mobile. */
+.hero-resume-download {
+  min-height: 48px;
+}
+
+.dossier-contact-list a.star-border.dossier-contact-resume {
+  display: flex;
+  width: min(100%, 280px);
+  min-height: 46px;
+  justify-content: center;
+  margin: 14px auto;
+  padding: 11px 18px;
+  border: 1px solid color-mix(in srgb, #d9f99d 76%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #244d34 0%, #172e21 100%);
+  color: #f4f8ec;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .09);
+  text-decoration: none;
+}
+
+.dossier-footer {
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dossier-footer-meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dossier-footer-resume {
+  width: min(100%, 280px);
+  min-height: 46px;
+}
+
+@media (max-width: 350px) {
+  .dossier-footer-meta { font-size: 5px; }
+  .dossier-footer-resume,
+  .dossier-contact-list a.star-border.dossier-contact-resume {
+    width: 100%;
+    padding-inline: 12px;
+  }
+}
