@@ -2386,3 +2386,42 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dossier-floating-notes { transition: none !important; }
 }
+
+
+/* Read My Write-ups prompt morphs into a top-left circular Field Notes shortcut. */
+.dossier-floating-notes-prompt {
+  position: fixed;
+  z-index: 80;
+  top: calc(env(safe-area-inset-top) + 68px);
+  left: max(16px, env(safe-area-inset-left));
+  display: inline-flex;
+  min-height: 48px;
+  max-width: calc(100vw - 32px);
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid rgba(159, 202, 158, .72);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #203d29, #101b14);
+  color: #e7f3dd;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(235, 250, 225, .12);
+  font: 600 10px/1 var(--font-mono);
+  letter-spacing: .06em;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dossier-floating-notes {
+  left: max(16px, env(safe-area-inset-left));
+  right: auto;
+}
+
+.dossier-floating-notes-prompt:hover,
+.dossier-floating-notes-prompt:focus-visible,
+.dossier-floating-notes:hover,
+.dossier-floating-notes:focus-visible {
+  border-color: #d9f99d;
+  background: linear-gradient(145deg, #2c5137, #17291d);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .4), 0 0 18px rgba(159, 202, 158, .2);
+}
