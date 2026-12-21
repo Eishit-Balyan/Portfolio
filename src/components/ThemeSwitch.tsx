@@ -6,15 +6,14 @@ export function ThemeSwitch() {
   const setTheme = useThemeStore((s) => s.setTheme)
 
   return (
-    <div role="radiogroup" aria-label="Colour theme" className="flex items-center gap-1.5">
+    <div role="group" aria-label="Colour theme" className="flex items-center gap-1.5">
       {THEMES.map((t) => {
         const on = t.id === theme
         return (
           <button
             key={t.id}
             type="button"
-            role="radio"
-            aria-checked={on}
+            aria-pressed={on}
             aria-label={`${t.label} theme`}
             title={`${t.label} theme`}
             onClick={() => setTheme(t.id)}
