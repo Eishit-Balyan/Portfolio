@@ -15,6 +15,17 @@ const Layout = {
           ]),
         'nav-bar-content-after': () =>
           h('a', { class: 'fn-portfolio-link', href: '/', 'aria-label': 'Return to portfolio' }, '← Portfolio'),
+        'layout-bottom': () =>
+          h('a', {
+            class: 'fn-vitepress-credit',
+            href: 'https://vitepress.dev/',
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            'aria-label': 'Powered by VitePress',
+          }, [
+            h('span', { class: 'fn-vitepress-mark', 'aria-hidden': 'true' }, 'V'),
+            h('span', 'Powered by VitePress'),
+          ]),
       })
   },
 }
