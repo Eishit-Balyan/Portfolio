@@ -30,7 +30,9 @@ export default function StarBorder({
   thickness = 1,
   radius = 12,
   glow = 0.6,
+  trailLength = 0.3,
   hover = 'lap',
+  sparkle = false,
   clickPulse = true,
   theme = 'dark',
   ...anchorProps
@@ -45,6 +47,7 @@ export default function StarBorder({
     '--star-border-thickness': `${Math.max(0.5, thickness)}px`,
     '--star-border-radius': `${Math.max(0, radius)}px`,
     '--star-border-glow': Math.max(0, Math.min(1, glow)),
+    '--star-border-trail-length': Math.max(0, Math.min(1, trailLength)),
   } as CSSProperties
 
   return (
@@ -54,6 +57,7 @@ export default function StarBorder({
       data-direction={direction}
       data-hover={hover}
       data-click-pulse={clickPulse ? 'true' : 'false'}
+      data-sparkle={sparkle ? 'true' : 'false'}
       style={{ ...variables, ...style }}
     >
       <span className="star-border__content">{children}</span>
