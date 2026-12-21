@@ -2352,7 +2352,7 @@ body {
   margin: 0 auto 30px;
 }
 
-/* The internship notice and floating Field Notes shortcut share a Framer Motion layoutId. */
+/* The write-ups notification and Field Notes shortcut share a Framer Motion layoutId. */
 .dossier-floating-notes {
   position: fixed;
   z-index: 80;
