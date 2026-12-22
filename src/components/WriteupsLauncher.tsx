@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import { useSound } from '../audio/useSound'
+import { introDelay } from '../lib/intro'
 
 const WRITEUPS_URL = '/docs/'
 
@@ -24,7 +25,6 @@ function useIsMobile() {
 }
 
 export function WriteupsLauncher() {
-  const anchorRef = useRef<HTMLAnchorElement>(null)
   const [opening, setOpening] = useState(false)
   const [origin, setOrigin] = useState({ x: 0, y: 0 })
   const playSound = useSound()
@@ -36,7 +36,7 @@ export function WriteupsLauncher() {
   useEffect(() => {
     if (!isMobile || opening) return
 
-    const delay = Math.max(0, FADE_START_MS - performance.now())
+    const delay = Math.max(0, FADE_START_MS + introDelay - performance.now())
     const fadeTimer = window.setTimeout(
       () => setPhase((current) => current === 'shown' ? 'leaving' : current),
       delay,
@@ -55,22 +55,23 @@ export function WriteupsLauncher() {
   const showPill = !isMobile || phase !== 'gone'
   const leaving = isMobile && phase === 'leaving'
 
-  const openWriteups = (event: MouseEvent<HTMLAnchorElement>) => {
-    // Preserve normal browser behaviour for open-in-new-tab and modified clicks.
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    if (opening) return
+  // One handler for every /docs/ link, including the mobile dossier button.
+  useEffect(() => {
+    const openWriteups = (event: globalThis.MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const link = target.closest<HTMLAnchorElement>(`a[href="${WRITEUPS_URL}"]`)
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
-    const rect = anchorRef.current?.getBoundingClientRect()
-    if (rect) {
-      setOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
-    } else {
-      setOrigin({ x: window.innerWidth / 2, y: 72 })
+      event.preventDefault()
+      setOrigin({ x: link.getBoundingClientRect().left + link.getBoundingClientRect().width / 2, y: link.getBoundingClientRect().top + link.getBoundingClientRect().height / 2 })
+      playSound('windowOpen')
+      setOpening(true)
     }
 
-    playSound('windowOpen')
-    setOpening(true)
-  }
+    document.addEventListener('click', openWriteups, true)
+    return () => document.removeEventListener('click', openWriteups, true)
+  }, [playSound])
 
   const revealStyle = {
     '--writeups-origin-x': `${origin.x}px`,
@@ -81,11 +82,9 @@ export function WriteupsLauncher() {
     <>
       {showPill && (
         <a
-          ref={anchorRef}
           href={WRITEUPS_URL}
           className={leaving ? 'writeups-launcher writeups-launcher--leaving' : 'writeups-launcher'}
           aria-label="Read My Writeups & Docs"
-          onClick={openWriteups}
         >
           <span className="writeups-launcher__icon" aria-hidden="true">
             <BookOpen size={18} strokeWidth={1.8} />
