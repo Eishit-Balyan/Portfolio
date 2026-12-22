@@ -8,7 +8,8 @@ import { EB_MARK } from '../../data/pixelArt'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
 import { PROJECTS } from '../../data/projects'
-import { RESUME_SKILLS, SECURITY_COVERED, SECURITY_TOOLBOX } from '../../data/skills'
+import { CERTIFICATIONS, LEARNING_PATHS } from '../../data/certifications'
+import { DEV_HIGHLIGHTS, RESUME_SKILLS, SECURITY_HIGHLIGHTS, SECURITY_TOOLBOX } from '../../data/skills'
 
 const DOSSIER_FILES = [
   { id: 'about', number: '001', label: 'About', type: 'PROFILE / BIO' },
@@ -37,6 +38,39 @@ function DossierTags({ items }: { items: string[] }) {
   return <div className="dossier-tags">{items.map((item) => <span key={item}>{item}</span>)}</div>
 }
 
+function DossierSubheading({ title, note }: { title: string; note?: string }) {
+  return (
+    <div className="dossier-subheading">
+      <span>{title}</span>
+      {note && <small>{note}</small>}
+    </div>
+  )
+}
+
+interface DossierRowItem {
+  title: string
+  meta: string
+  tag?: string
+  tone?: 'progress'
+}
+
+/** Compact one-line-per-item list, built for quick scanning. */
+function DossierRows({ items }: { items: DossierRowItem[] }) {
+  return (
+    <ul className="dossier-rows">
+      {items.map((item) => (
+        <li key={`${item.title}-${item.meta}`}>
+          <div>
+            <strong>{item.title}</strong>
+            <small>{item.meta}</small>
+          </div>
+          {item.tag && <em data-tone={item.tone}>{item.tag}</em>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function DossierRecord({ index, eyebrow, title, description, points, stack }: {
   index: string
   eyebrow: string
@@ -60,8 +94,7 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'about') {
     return (
       <>
-        <p className="dossier-lead">A computer science student interested in understanding how software is built, how systems fail, and how to make both easier to reason about.</p>
-        <p className="dossier-paragraph">I'm studying Computer Science at Jaypee Institute of Information Technology, Noida. My interests sit between cybersecurity and software engineering: tracing network behaviour, working in Linux environments, and building applications that solve practical problems.</p>
+        <p className="dossier-paragraph">B.Tech CSE student at JIIT Noida. Cybersecurity intern (2024). Builds Android apps and browser tools.</p>
         <div className="dossier-field-grid">
           <DossierField label="CURRENT ROLE" value="Student · B.Tech CSE"/>
           <DossierField label="INSTITUTE" value="JIIT, Noida"/>
@@ -75,7 +108,6 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'projects') {
     return (
       <>
-        <p className="dossier-lead">A selection of applications and tools, with the implementation details behind each build.</p>
         {PROJECTS.map((project, index) => (
           <DossierRecord
             key={project.id}
@@ -87,7 +119,6 @@ function DossierContents({ id }: { id: DossierFileId }) {
             stack={project.stack}
           />
         ))}
-        <p className="dossier-footnote">Only projects with a verified public destination receive an external project link in this portfolio.</p>
       </>
     )
   }
@@ -96,20 +127,33 @@ function DossierContents({ id }: { id: DossierFileId }) {
     const internship = EXPERIENCE.find((entry) => entry.id === 'edulinkup')
     return (
       <>
-        <p className="dossier-lead">Hands-on cybersecurity learning focused on network discovery, vulnerability identification and practical security tooling.</p>
+        <DossierSubheading title="CERTIFICATE"/>
+        <DossierRows items={CERTIFICATIONS.map((c) => ({ title: c.name, meta: c.issuer, tag: c.year }))}/>
+
         {internship && (
-          <DossierRecord
-            index="01"
-            eyebrow="INTERNSHIP"
-            title={internship.title}
-            description={`${internship.org} · ${internship.place} · ${internship.period}`}
-            points={internship.points}
-            stack={SECURITY_TOOLBOX}
-          />
+          <>
+            <DossierSubheading title="INTERNSHIP" note="LAB ENVIRONMENTS"/>
+            <DossierRecord
+              index="01"
+              eyebrow={internship.period}
+              title={internship.title}
+              description={`${internship.org} · ${internship.place}`}
+              points={SECURITY_HIGHLIGHTS}
+            />
+          </>
         )}
-        <div className="dossier-subheading"><span>AREAS COVERED</span><small>FROM RESUME</small></div>
-        <DossierTags items={SECURITY_COVERED}/>
-        <div className="dossier-subheading"><span>SECURITY TOOLBOX</span><small>TOOLS</small></div>
+
+        <DossierSubheading title="LABS" note="TRYHACKME"/>
+        <DossierRows
+          items={LEARNING_PATHS.map((l) => ({
+            title: l.name,
+            meta: l.platform,
+            tag: l.status === 'ongoing' ? 'IN PROGRESS' : 'COMPLETED',
+            tone: l.status === 'ongoing' ? 'progress' : undefined,
+          }))}
+        />
+
+        <DossierSubheading title="TOOLS"/>
         <DossierTags items={SECURITY_TOOLBOX}/>
       </>
     )
@@ -118,13 +162,19 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'development') {
     return (
       <>
-        <p className="dossier-lead">Application development across Android, cross-platform UI and general-purpose programming.</p>
-        {RESUME_SKILLS.filter((group) => group.label !== 'tools').map((group, index) => (
-          <div className="dossier-skill-group" key={group.label}>
-            <div className="dossier-record-top"><span>0{index + 1} / {group.label}</span><i>SKILLS</i></div>
+        {DEV_HIGHLIGHTS.map((group) => (
+          <div key={group.label}>
+            <DossierSubheading title={group.label.toUpperCase()}/>
             <DossierTags items={group.items}/>
           </div>
         ))}
+        <DossierSubheading title="BUILT" note={`${PROJECTS.length} PROJECTS`}/>
+        <DossierRows
+          items={PROJECTS.map((p) => ({
+            title: p.name,
+            meta: `${p.tagline} · ${p.stack.slice(0, 3).join(' · ')}`,
+          }))}
+        />
       </>
     )
   }
@@ -132,8 +182,7 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'experience') {
     return (
       <>
-        <p className="dossier-lead">Practical exposure, collaborative work and ongoing learning.</p>
-        {EXPERIENCE.filter((entry) => entry.kind === 'work').map((entry, index) => (
+                {EXPERIENCE.filter((entry) => entry.kind === 'work').map((entry, index) => (
           <DossierRecord
             key={entry.id}
             index={String(index + 1).padStart(2, '0')}
@@ -150,8 +199,7 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'education') {
     return (
       <>
-        <p className="dossier-lead">Academic background and current study.</p>
-        {EXPERIENCE.filter((entry) => entry.kind === 'education').map((entry, index) => (
+                {EXPERIENCE.filter((entry) => entry.kind === 'education').map((entry, index) => (
           <DossierRecord
             key={entry.id}
             index={String(index + 1).padStart(2, '0')}
@@ -168,8 +216,7 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'activities') {
     return (
       <>
-        <p className="dossier-lead">Community roles and student-led activities across technology, volunteering and open source.</p>
-        {EXPERIENCE.filter((entry) => entry.kind === 'volunteer').map((entry, index) => (
+                {EXPERIENCE.filter((entry) => entry.kind === 'volunteer').map((entry, index) => (
           <DossierRecord
             key={entry.id}
             index={String(index + 1).padStart(2, '0')}
@@ -186,8 +233,7 @@ function DossierContents({ id }: { id: DossierFileId }) {
   if (id === 'toolkit') {
     return (
       <>
-        <p className="dossier-lead">A practical index of languages, platforms and developer tools listed in the technical skills section.</p>
-        {RESUME_SKILLS.map((group, index) => (
+                {RESUME_SKILLS.map((group, index) => (
           <div className="dossier-skill-group" key={group.label}>
             <div className="dossier-record-top"><span>0{index + 1} / {group.label}</span><i>INDEX</i></div>
             <DossierTags items={group.items}/>
@@ -203,8 +249,7 @@ function DossierContents({ id }: { id: DossierFileId }) {
 
   return (
     <>
-      <p className="dossier-lead">For internship opportunities, collaboration, technical discussions and longer-form project notes.</p>
-      <div className="dossier-contact-list">
+            <div className="dossier-contact-list">
         <a href={`mailto:${CONTACT_INFO.email}`}><span><small>EMAIL</small><strong>{CONTACT_INFO.email}</strong></span><Mail size={16}/></a>
         <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer"><span><small>GITHUB</small><strong>github.com/Eishit-Balyan</strong></span><ArrowUpRight size={16}/></a>
         <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer"><span><small>LINKEDIN</small><strong>Connect professionally</strong></span><ArrowUpRight size={16}/></a>
@@ -495,7 +540,6 @@ export function MobilePortfolio() {
                         </div>
                         <div className="dossier-paper-rule"><span>{selectedFile.type}</span><span>ACCESS / PUBLIC</span></div>
                         <DossierContents id={selectedFile.id}/>
-                        <div className="dossier-paper-footer"><span>END OF FILE / {selectedFile.number}</span><span>EISHIT BALYAN</span></div>
                       </motion.div>
                     </motion.div>
                     <div className="dossier-inline-footer">
