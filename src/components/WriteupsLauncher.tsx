@@ -57,14 +57,15 @@ export function WriteupsLauncher() {
 
   // One handler for every /docs/ link, including the mobile dossier button.
   useEffect(() => {
-    const openWriteups = (event: globalThis.MouseEvent) => {
+    const openWriteups = (event: MouseEvent) => {
       const target = event.target
       if (!(target instanceof Element)) return
       const link = target.closest<HTMLAnchorElement>(`a[href="${WRITEUPS_URL}"]`)
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
       event.preventDefault()
-      setOrigin({ x: link.getBoundingClientRect().left + link.getBoundingClientRect().width / 2, y: link.getBoundingClientRect().top + link.getBoundingClientRect().height / 2 })
+      const rect = link.getBoundingClientRect()
+      setOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
       playSound('windowOpen')
       setOpening(true)
     }
