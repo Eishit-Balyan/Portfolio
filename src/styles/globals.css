@@ -2445,3 +2445,58 @@ body {
   opacity: .86;
   pointer-events: none;
 }
+
+
+/* Compact scan-friendly rows used by the Cybersecurity and Development panels. */
+.dossier-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dossier-rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--dossier-line-soft);
+}
+.dossier-rows li:first-child {
+  border-top: 0;
+  padding-top: 8px;
+}
+.dossier-rows li > div {
+  min-width: 0;
+}
+.dossier-rows strong {
+  display: block;
+  color: #e4ebe0;
+  font: 500 12px/1.3 var(--font-sans);
+}
+.dossier-rows small {
+  display: block;
+  margin-top: 3px;
+  color: #8da58d;
+  font: 600 8px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.dossier-rows em {
+  flex: none;
+  padding: 3px 6px;
+  border: 1px solid rgba(153, 184, 151, 0.3);
+  color: #b3c9b0;
+  font: 600 8px/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.06em;
+}
+.dossier-rows em[data-tone='progress'] {
+  border-color: rgba(214, 170, 90, 0.45);
+  color: #d8b46c;
+}
+.dossier-subheading + .dossier-record {
+  margin-top: 0;
+  padding-top: 8px;
+  border-top: 0;
+}
