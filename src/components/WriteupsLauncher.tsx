@@ -52,6 +52,13 @@ export function WriteupsLauncher() {
     }
   }, [isMobile, opening])
 
+  // Pressing Back restores the page from cache: clear the overlay so it isn't stuck.
+  useEffect(() => {
+    const reset = () => setOpening(false)
+    window.addEventListener('pageshow', reset)
+    return () => window.removeEventListener('pageshow', reset)
+  }, [])
+
   const showPill = !isMobile || phase !== 'gone'
   const leaving = isMobile && phase === 'leaving'
 
