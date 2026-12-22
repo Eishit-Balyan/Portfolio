@@ -3,7 +3,8 @@ import { StatusBar } from './components/StatusBar'
 import { WindowManager } from './components/WindowManager'
 import { StaticBackdrop } from './components/StaticBackdrop'
 import { CircuitBackdrop } from './components/CircuitBackdrop'
-import { BootScreen } from './components/BootScreen'
+import { IntroScreen } from './components/IntroScreen'
+import { ScrollReveal } from './components/ScrollReveal'
 import { MobilePortfolio } from './components/mobile/MobilePortfolio'
 
 export default function App() {
@@ -22,7 +23,8 @@ export default function App() {
       <div className="md:hidden">
         <MobilePortfolio />
       </div>
-      <BootScreen />
+      <ScrollReveal />
+      <IntroScreen />
     </div>
   )
 }
