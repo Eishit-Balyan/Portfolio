@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Download, FileText, Mail, NotebookText, X } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Mail, NotebookText } from 'lucide-react'
 import StarBorder from '../StarBorder'
 import Dither from './Dither'
 import { Pixels } from '../Pixels'
