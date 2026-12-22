@@ -622,7 +622,7 @@ body {
     radial-gradient(circle at var(--writeups-origin-x) var(--writeups-origin-y), rgba(255,255,255,.96), transparent 22rem),
     #f5f2e8;
   clip-path: circle(0 at var(--writeups-origin-x) var(--writeups-origin-y));
-  animation: writeups-circle-reveal .72s cubic-bezier(.22,.8,.2,1) forwards;
+  animation: writeups-circle-reveal 2s cubic-bezier(.22,.8,.2,1) forwards;
 }
 @keyframes writeups-circle-reveal {
   to { clip-path: circle(150vmax at var(--writeups-origin-x) var(--writeups-origin-y)); }
@@ -2420,4 +2420,37 @@ body {
   margin-top: 0;
   padding-top: 8px;
   border-top: 0;
+}
+
+
+/* --- Intro ------------------------------------------------------------- */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #000;
+  color: #e8f5ee;
+  text-align: center;
+  cursor: pointer;
+  font: 400 clamp(1rem, 4.5vw, 1.6rem)/1.5 'IBM Plex Mono', monospace;
+}
+.intro-hello { font-weight: 700; font-size: 1.6em; }
+.intro-skip-hint {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  color: rgba(232, 245, 238, .42);
+  font: 8px/1 var(--font-mono);
+  letter-spacing: .12em;
+}
+
+/* --- Scroll reveal (filter/translate don't fight framer-motion) -------- */
+[data-reveal] { transition: filter .7s ease, translate .7s ease; }
+[data-reveal="out"]:not(:has(.fixed)),
+.intro-active [data-reveal]:not(:has(.fixed)) { filter: opacity(0); translate: 0 28px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { filter: none !important; translate: none !important; }
+  .intro-screen { transition: none !important; }
 }
