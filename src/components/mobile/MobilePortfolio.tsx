@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, FileText, Mail, NotebookText } from 'lucide-rea
 import StarBorder from '../StarBorder'
 import Dither from './Dither'
 import { Pixels } from '../Pixels'
+import { introDelay } from '../../lib/intro'
 import { EB_MARK } from '../../data/pixelArt'
 import { CONTACT_INFO } from '../../data/contact'
 import { EXPERIENCE } from '../../data/experience'
@@ -294,10 +295,13 @@ export function MobilePortfolio() {
   const selectedFile = DOSSIER_FILES.find((file) => file.id === activeFile)
 
   useEffect(() => {
-    const statusTimer = window.setTimeout(() => setShowInternshipStatus(true), reduceMotion ? 0 : 2000)
+    const statusTimer = window.setTimeout(
+      () => setShowInternshipStatus(true),
+      introDelay + (reduceMotion ? 0 : 2000),
+    )
     const notificationTimer = window.setTimeout(
       () => setWriteupsPhase(reduceMotion ? 'button' : 'notification'),
-      reduceMotion ? 0 : 2800,
+      introDelay + (reduceMotion ? 0 : 2800),
     )
 
     return () => {
