@@ -499,21 +499,6 @@ export function MobilePortfolio() {
                     style={{ transformOrigin: 'bottom center' }}
                   >
                     <motion.div
-                      layoutId={`dossier-file-${selectedFile.id}`}
-                      className="dossier-inline-file-tab"
-                      transition={reduceMotion
-                        ? { duration: 0.1 }
-                        : { type: 'spring', stiffness: 430, damping: 31, mass: 0.78 }}
-                    >
-                      <span className="dossier-tab-number">{selectedFile.number}</span>
-                      <strong id="dossier-open-file-title">{selectedFile.label}</strong>
-                      <span className="dossier-tab-code">OPEN FILE</span>
-                      <button type="button" aria-label="Return document to folder stack" onClick={() => setActiveFile(null)}>
-                        <X size={15}/>
-                      </button>
-                    </motion.div>
-
-                    <motion.div
                       className="dossier-inline-paper"
                       initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)', opacity: 0, y: 10, scaleY: 0.985 }}
                       animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1, y: 0, scaleY: 1 }}
@@ -535,7 +520,7 @@ export function MobilePortfolio() {
                         transition={{ duration: 0.2, delay: reduceMotion ? 0 : 0.34 }}
                       >
                         <div className="dossier-paper-heading">
-                          <div><span>DOCUMENT / {selectedFile.number}</span><h2>{selectedFile.label}</h2></div>
+                          <div><span>DOCUMENT / {selectedFile.number}</span><h2 id="dossier-open-file-title">{selectedFile.label}</h2></div>
                           <span className="dossier-paper-stamp">EB<br/>ARCHIVE</span>
                         </div>
                         <div className="dossier-paper-rule"><span>{selectedFile.type}</span><span>ACCESS / PUBLIC</span></div>
