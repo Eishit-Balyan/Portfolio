@@ -356,7 +356,7 @@ export function MobilePortfolio() {
         />
       </div>
       <header className="dossier-header">
-        <a className="dossier-wordmark" href="/" aria-label="Return to desktop portfolio"><Pixels rows={EB_MARK} className="dossier-wordmark-mark" title={CONTACT_INFO.name} /><strong>EISHIT / ARCHIVE</strong></a>
+        <a className="dossier-wordmark" href="/" aria-label="Eishit Balyan, home"><Pixels rows={EB_MARK} className="dossier-wordmark-mark" title={CONTACT_INFO.name} /><strong>EISHIT / ARCHIVE</strong></a>
       </header>
 
       <main className="dossier-main">
