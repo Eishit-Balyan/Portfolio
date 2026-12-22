@@ -19,7 +19,7 @@
  */
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties, useLayoutEffect } from 'react';
 import './Dither.css';
 
 export type DitherColor = string | [number, number, number];
@@ -419,7 +419,9 @@ const Dither = ({
     dpr
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  useLayoutEffect(() => {
+    settingsRef.current = settings;
+  });
 
   useEffect(() => {
     const container = containerRef.current;
