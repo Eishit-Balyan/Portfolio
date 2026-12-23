@@ -2,6 +2,7 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import ArticleMeta from './components/ArticleMeta.vue'
+import AnimatedThemeToggler from './components/AnimatedThemeToggler.vue'
 import './notebook.css'
 
 const PORTFOLIO_URL = 'https://portfolio-ten-lemon-59.vercel.app/'
@@ -24,9 +25,13 @@ const Layout = {
               'Overview',
             ]),
             h('a', { class: 'fn-mobile-portfolio', href: PORTFOLIO_URL, target: '_top', onClick: navigateToPortfolio, 'aria-label': 'Return to the portfolio website' }, '← Portfolio'),
+            h(AnimatedThemeToggler, { class: 'fn-theme-toggle fn-theme-toggle--mobile', variant: 'diamond', duration: 520 }),
           ]),
         'nav-bar-content-after': () =>
-          h('a', { class: 'fn-portfolio-link', href: PORTFOLIO_URL, target: '_top', onClick: navigateToPortfolio, 'aria-label': 'Return to portfolio' }, '← Portfolio'),
+          h('div', { class: 'fn-desktop-nav-actions' }, [
+            h(AnimatedThemeToggler, { class: 'fn-theme-toggle fn-theme-toggle--desktop', variant: 'diamond', duration: 520 }),
+            h('a', { class: 'fn-portfolio-link', href: PORTFOLIO_URL, target: '_top', onClick: navigateToPortfolio, 'aria-label': 'Return to portfolio' }, '← Portfolio'),
+          ]),
         'layout-bottom': () =>
           h('a', {
             class: 'fn-vitepress-credit',
