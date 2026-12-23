@@ -803,3 +803,335 @@ body {
 .vp-doc div[class*='language-'] {
   animation: none !important;
 }
+
+
+/* ==========================================================================
+   Field Notes theme control — desktop and mobile
+   The implementation follows Magic UI's diamond-shaped View Transitions
+   behavior, adapted to this VitePress/Vue theme.
+   ========================================================================== */
+.fn-desktop-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+}
+
+.fn-theme-toggle {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 9px;
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-1);
+  box-shadow: 0 2px 8px rgba(25, 29, 24, .07);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.fn-theme-toggle:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+.fn-theme-toggle:active {
+  transform: translateY(0) scale(.96);
+}
+
+.fn-theme-toggle:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+.fn-theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fn-theme-toggle--mobile {
+  display: none;
+}
+
+.fn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* View-transition pseudo-elements stay neutral; the new theme is revealed
+   by the diamond clip-path animation originating at the pressed control. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 520ms);
+}
+
+/* The dark palette is token-based so VitePress components and custom
+   notebook surfaces switch together without reloading the page. */
+html.dark {
+  color-scheme: dark;
+  --vp-c-bg: #0e1310;
+  --vp-c-bg-alt: #121a15;
+  --vp-c-bg-elv: #18211a;
+  --vp-c-bg-soft: #1b271f;
+
+  --vp-c-border: #2c3a30;
+  --vp-c-divider: #29372d;
+  --vp-c-gutter: #29372d;
+
+  --vp-c-text-1: #e8eee5;
+  --vp-c-text-2: #b1bcae;
+  --vp-c-text-3: #849181;
+
+  --vp-c-brand-1: #a4cba0;
+  --vp-c-brand-2: #8eb98b;
+  --vp-c-brand-3: #c0dfb9;
+  --vp-c-brand-soft: rgba(145, 190, 139, .13);
+
+  --vp-code-block-bg: #111a14;
+  --vp-code-tab-bg: #1b261e;
+  --vp-code-tab-active-text-color: #e8eee5;
+  --vp-code-line-highlight-color: rgba(145, 190, 139, .1);
+  --vp-code-color: #b0d7a8;
+  --vp-code-bg: #202c22;
+
+  --vp-custom-block-info-bg: #17211a;
+  --vp-custom-block-info-border: #344737;
+  --vp-custom-block-tip-bg: rgba(125, 176, 119, .1);
+  --vp-custom-block-tip-border: rgba(145, 190, 139, .38);
+}
+
+html.dark body {
+  background-color: var(--vp-c-bg);
+  background-image: radial-gradient(rgba(230, 242, 226, .045) 1px, transparent 1px);
+  color: var(--vp-c-text-1);
+}
+
+html.dark .VPNavBar {
+  background-color: rgba(14, 19, 16, .94) !important;
+  border-bottom-color: var(--vp-c-divider) !important;
+}
+
+html.dark .VPNavBarTitle .title,
+html.dark .VPNavBarMenuLink,
+html.dark .VPNavBarMenu .VPNavBarMenuLink {
+  color: var(--vp-c-text-1);
+}
+
+html.dark .VPSidebar {
+  background-color: var(--vp-c-bg-alt) !important;
+  border-right-color: var(--vp-c-divider) !important;
+}
+
+html.dark .VPSidebarItem.level-0 > .item > .text {
+  color: var(--vp-c-text-3);
+}
+
+html.dark .VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--vp-c-brand-1) !important;
+}
+
+html.dark .VPNavBarMenuLink[href="/"] {
+  color: var(--vp-c-brand-1) !important;
+  border-color: rgba(164, 203, 160, .3);
+  background-color: rgba(145, 190, 139, .09);
+}
+
+html.dark .VPNavBarMenuLink[href="/"]:hover {
+  background-color: rgba(145, 190, 139, .16);
+}
+
+html.dark .vp-doc h1,
+html.dark .vp-doc h2,
+html.dark .vp-doc h3,
+html.dark .vp-doc h4,
+html.dark .vp-doc strong {
+  color: var(--vp-c-text-1);
+}
+
+html.dark .vp-doc blockquote {
+  background-color: rgba(145, 190, 139, .06);
+  color: var(--vp-c-text-2);
+}
+
+html.dark .vp-doc th {
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+}
+
+html.dark .vp-doc div[class*='language-'] {
+  border-color: var(--vp-c-border);
+}
+
+html.dark .fn-portfolio-link {
+  color: var(--vp-c-brand-1);
+  border-color: rgba(164, 203, 160, .3);
+  background: rgba(145, 190, 139, .09);
+}
+
+html.dark .fn-vitepress-credit {
+  border-color: rgba(164, 203, 160, .25);
+  background: rgba(20, 28, 22, .94);
+  color: #9eaa9b;
+}
+
+html.dark .fn-vitepress-credit:hover {
+  background: #1b281e;
+  color: var(--vp-c-brand-1);
+}
+
+html.dark .fn-vitepress-mark {
+  background: #27372a;
+  color: var(--vp-c-brand-1);
+}
+
+/* Mobile navigation keeps the control beside Overview and Portfolio. */
+@media (max-width: 767px) {
+  .fn-desktop-nav-actions {
+    display: none;
+  }
+
+  .fn-mobile-theme-slot {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .fn-theme-toggle--mobile {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  html.dark body {
+    background-color: #0e1310;
+    background-image: none;
+  }
+
+  html.dark .VPNavBar {
+    background: rgba(14, 19, 16, .97) !important;
+    border-bottom-color: #29372d !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .22);
+  }
+
+  html.dark .VPNavBarHamburger {
+    color: #b6d3ae;
+  }
+
+  html.dark .VPSidebar {
+    border-right-color: #2c3a30 !important;
+    background: #121a15 !important;
+    box-shadow: 14px 0 35px rgba(0, 0, 0, .28);
+  }
+
+  html.dark .VPSidebar.open {
+    box-shadow: 14px 0 40px rgba(0, 0, 0, .38);
+  }
+
+  html.dark .fn-mobile-back,
+  html.dark .fn-mobile-portfolio {
+    color: #b2d2ac;
+  }
+
+  html.dark .fn-mobile-portfolio {
+    border-color: rgba(164, 203, 160, .32);
+    background: rgba(145, 190, 139, .08);
+  }
+
+  html.dark .fn-mobile-home {
+    background: #0e1310;
+    color: var(--vp-c-text-1);
+  }
+
+  html.dark .fn-mobile-home h1 {
+    color: #e8eee5;
+  }
+
+  html.dark .fn-mobile-eyebrow,
+  html.dark .fn-mobile-home-top a,
+  html.dark .fn-mobile-back-to-site {
+    color: #a4cba0 !important;
+  }
+
+  html.dark .fn-mobile-intro {
+    color: #a4afa1 !important;
+  }
+
+  html.dark .fn-mobile-home-top > span,
+  html.dark .fn-mobile-folder-heading {
+    color: #849181;
+  }
+
+  html.dark .fn-mobile-folder {
+    border-bottom-color: #29372d;
+    color: #e1e9dd;
+  }
+
+  html.dark .fn-mobile-folder-icon,
+  html.dark .fn-mobile-note-mark {
+    background: #243128;
+    color: #b4d4ad;
+  }
+
+  html.dark .fn-mobile-folder strong,
+  html.dark .fn-mobile-note strong {
+    color: #e5ece1;
+  }
+
+  html.dark .fn-mobile-folder small,
+  html.dark .fn-mobile-note small,
+  html.dark .fn-mobile-folder-count,
+  html.dark .fn-mobile-chevron {
+    color: #929d8e;
+  }
+
+  html.dark .fn-mobile-note-list {
+    border-color: #2c3a30;
+    background: #141d17;
+  }
+
+  html.dark .fn-mobile-note {
+    border-bottom-color: #29372d;
+  }
+
+  html.dark .fn-mobile-note:active {
+    background: #202c22;
+  }
+
+  html.dark .fn-vitepress-credit {
+    background: rgba(20, 28, 22, .96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-theme-toggle {
+    transition: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
