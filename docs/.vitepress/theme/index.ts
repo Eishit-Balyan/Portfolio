@@ -25,7 +25,9 @@ const Layout = {
               'Overview',
             ]),
             h('a', { class: 'fn-mobile-portfolio', href: PORTFOLIO_URL, target: '_top', onClick: navigateToPortfolio, 'aria-label': 'Return to the portfolio website' }, '← Portfolio'),
-            h(AnimatedThemeToggler, { class: 'fn-theme-toggle fn-theme-toggle--mobile', variant: 'diamond', duration: 520 }),
+            h('div', { class: 'fn-mobile-theme-slot' }, [
+              h(AnimatedThemeToggler, { class: 'fn-theme-toggle fn-theme-toggle--mobile', variant: 'diamond', duration: 520 }),
+            ]),
           ]),
         'nav-bar-content-after': () =>
           h('div', { class: 'fn-desktop-nav-actions' }, [
