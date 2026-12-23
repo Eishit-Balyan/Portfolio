@@ -1,7 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { motion, useDragControls, useReducedMotion } from 'framer-motion'
 import { WindowControls } from './WindowControls'
-import { StaticBackdrop } from './StaticBackdrop'
 import { useWindowStore } from '../store/windowStore'
 import { useSound } from '../audio/useSound'
 import { WINDOWS } from '../data/layout'
@@ -131,8 +130,8 @@ export function Window({ id, title, status, children, statusText }: Props) {
   if (isMaximized) {
     return (
       <>
-        <StaticBackdrop
-          className="fixed inset-0 z-40"
+        <div
+          className="fixed inset-0 z-40 bg-bg/90"
           onClick={() => {
             playSound('restore')
             restore(id)
